@@ -1,4 +1,4 @@
-const CACHE = 'exam-app-v34';
+const CACHE = 'exam-app-v36';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon192.png', './icon512.png'];
 
 self.addEventListener('install', e => {

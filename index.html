@@ -23,14 +23,49 @@
   * { -webkit-tap-highlight-color: transparent; }
   body { padding-bottom: 90px; font-family: sans-serif; background: #eef2ff; padding: 0; margin: 0; min-height: 100vh; }
   
-  body.dark-mode { background-color: #121212 !important; color: #ffffff !important; }
-  body.dark-mode div:not(.modal-content):not(.chart-container) { background-color: #1e1e1e !important; color: #ffffff !important; border-color: #333 !important; }
-  body.dark-mode p, body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode span, body.dark-mode small, body.dark-mode b { color: #ffffff !important; }
-  body.dark-mode button:not(.no-dark) { background-color: #333 !important; color: #ffffff !important; border: 1px solid #555 !important; }
-  body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background-color: #2d2d2d !important; color: #ffffff !important; border-color: #444 !important; }
+  /* --- DARK MODE ENHANCEMENTS --- */
+  body.dark-mode { background-color: #121212 !important; color: #e2e8f0 !important; }
+  body.dark-mode div:not(.modal-content):not(.chart-container):not(.vocab-card) { background-color: #1e1e1e !important; color: #e2e8f0 !important; border-color: #333 !important; }
+  body.dark-mode p, body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode span, body.dark-mode small, body.dark-mode b, body.dark-mode label { color: #f8fafc !important; }
+  body.dark-mode button:not(.no-dark):not(.exam-opt-btn) { background-color: #2d2d2d !important; color: #ffffff !important; border: 1px solid #444 !important; }
+  body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background-color: #252525 !important; color: #ffffff !important; border-color: #444 !important; }
   body.dark-mode a { color: #60a5fa !important; }
   body.dark-mode .notice-container { background-color: #2d2d2d !important; color: #f59e0b !important; }
   
+  body.dark-mode .vocab-card { background-color: #1a1a1a !important; border-color: #333 !important; color: #f1f5f9 !important; }
+  body.dark-mode .vocab-example { background-color: #262626 !important; color: #cbd5e1 !important; border-left: 3px solid #3b82f6 !important; }
+
+  /* --- EXAM OPTION BUTTONS (LIGHT & DARK MODE SAFE) --- */
+  .exam-opt-btn {
+    width: 100%;
+    padding: 13px;
+    margin: 6px 0;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    background-color: #f8f9ff;
+    color: #0f172a;
+    font-size: 16px;
+    text-align: left;
+    box-sizing: border-box;
+  }
+  body.dark-mode .exam-opt-btn {
+    background-color: #252525;
+    color: #ffffff;
+    border-color: #444444;
+  }
+  .exam-opt-btn.selected-opt {
+    background-color: #fee2e2 !important;
+    border-color: #ef4444 !important;
+    color: #b91c1c !important;
+    font-weight: bold !important;
+  }
+  body.dark-mode .exam-opt-btn.selected-opt {
+    background-color: #7f1d1d !important;
+    border-color: #ef4444 !important;
+    color: #fecaca !important;
+    font-weight: bold !important;
+  }
+
   button { transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), filter 0.2s ease, background-color 0.2s ease; cursor: pointer; }
   button:active { transform: scale(0.94); filter: brightness(0.85); }
   
@@ -126,14 +161,24 @@
     <p style="opacity:0.9; margin:5px 0 0;" data-bn="শব্দার্থ শিখুন এবং প্র্যাকটিস করুন" data-en="Learn and practice words">শব্দার্থ শিখুন এবং প্র্যাকটিস করুন</p>
   </div>
   <button onclick="showVocabReadPage()" style="width:100%; padding:16px; margin-bottom:12px; border:none; border-radius:12px; background:#3b82f6; color:white; font-weight:bold; font-size:16px;" data-bn="📚 শব্দ পড়ুন (Read Mode)" data-en="📚 Read Words">📚 শব্দ পড়ুন (Read Mode)</button>
-  <button onclick="showVocabPracticeSetup()" style="width:100%; padding:16px; border:none; border-radius:12px; background:#f59e0b; color:white; font-weight:bold; font-size:16px;" data-bn="✍️ ভোকেবুলারি পরীক্ষা দিন (Practice)" data-en="✍️ Practice Vocabulary">✍️ ভোকেবুলারি পরীক্ষা দিন (Practice)</button>
+  <button onclick="showVocabPracticeSetup()" style="width:100%; padding:16px; margin-bottom:12px; border:none; border-radius:12px; background:#f59e0b; color:white; font-weight:bold; font-size:16px;" data-bn="✍️ ভোকেবুলারি পরীক্ষা দিন (Practice)" data-en="✍️ Practice Vocabulary">✍️ ভোকেবুলারি পরীক্ষা দিন (Practice)</button>
+  <button onclick="startLetterBasedExam()" style="width:100%; padding:16px; border:none; border-radius:12px; background:#8b5cf6; color:white; font-weight:bold; font-size:16px;" data-bn="🔤 লেটার ভিত্তিক পরীক্ষা (Letter Exam)" data-en="🔤 Letter-Based Exam">🔤 লেটার ভিত্তিক পরীক্ষা (Letter Exam)</button>
 </div>
 
-<!-- VOCAB READ SCREEN -->
+<!-- VOCAB READ SCREEN WITH SORT & SEARCH -->
 <div id="vocabReadScreen" class="page-screen">
   <button onclick="showVocabularyHome()" style="padding:8px 12px;border:1px solid #eee;border-radius:12px;background:#f8f9ff;margin-bottom:15px" data-bn="⬅️ ভোকেবুলারি মেনু" data-en="⬅️ Vocab Menu">⬅️ ভোকেবুলারি মেনু</button>
   <h2 style="text-align:center; color:#10b981;" data-bn="📚 শব্দ তালিকা ও অর্থ" data-en="📚 Word List & Meanings">📚 শব্দ তালিকা ও অর্থ</h2>
-  <input type="text" id="vocabSearch" class="search-box" placeholder="🔍 শব্দ খুঁজুন..." oninput="filterVocabReadList()" data-bn-placeholder="🔍 শব্দ খুঁজুন..." data-en-placeholder="🔍 Search word...">
+  
+  <div style="display:flex; gap:6px; margin-bottom:10px;">
+    <input type="text" id="vocabSearch" class="search-box" placeholder="🔍 শব্দ খুঁজুন..." oninput="filterAndSortVocabReadList()" style="margin:0; flex:1;" data-bn-placeholder="🔍 শব্দ খুঁজুন..." data-en-placeholder="🔍 Search word...">
+    <select id="vocabSortSelect" onchange="filterAndSortVocabReadList()" style="padding:10px; border:1px solid #ddd; border-radius:8px; font-weight:bold;">
+      <option value="az">A-Z (ক্রমানুসারে)</option>
+      <option value="za">Z-A</option>
+      <option value="newest">নতুন সংযোজন</option>
+    </select>
+  </div>
+  
   <div id="vocabReadListContainer">লোড হচ্ছে...</div>
 </div>
 
@@ -193,7 +238,7 @@
     <h2 style="color:#4a00e0; margin-top:0;" data-bn="পরীক্ষার নির্দেশনা" data-en="Exam Instructions">পরীক্ষার নির্দেশনা</h2>
     <div id="instDetails" style="text-align:left; margin-bottom:20px; background:#f8f9ff; padding:15px; border-radius:12px; border:1px solid #eee;"></div>
     <button onclick="startExamFromInstructions()" style="width:100%;padding:13px;border:none;border-radius:12px;background:#28a745;color:white;font-weight:bold;font-size:16px;" data-bn="পরীক্ষা শুরু করুন 🚀" data-en="Start Exam 🚀">পরীক্ষা শুরু করুন 🚀</button>
-    <button onclick="goToUserPage()" style="width:100%;padding:13px;margin-top:10px;border:1px solid #eee;border-radius:12px;background:#f8f9ff;font-weight:bold;" data-bn="বাতিল করুন" data-en="Cancel">বাতিল করুন</button>
+    <button onclick="cancelInstructions()" style="width:100%;padding:13px;margin-top:10px;border:1px solid #eee;border-radius:12px;background:#f8f9ff;font-weight:bold;" data-bn="বাতিল করুন" data-en="Cancel">বাতিল করুন</button>
   </div>
 </div>
 
@@ -249,7 +294,7 @@
 
   <h2 style="text-align:center; color:#4a00e0">MCQ Solutions & Explanation</h2>
   <div id="reviewList" style="margin-bottom:15px; max-height: 500px; overflow-y: auto;"></div>
-  <button onclick="goToUserPage()" style="width:100%;padding:13px;border:none;border-radius:12px;background:#28a745;color:white;font-weight:bold;font-size:16px" data-bn="হোম পেজে ফিরে যান 🏠" data-en="Back to Home 🏠">হোম পেজে ফিরে যান 🏠</button>
+  <button onclick="goHome()" style="width:100%;padding:13px;border:none;border-radius:12px;background:#28a745;color:white;font-weight:bold;font-size:16px" data-bn="হোম পেজে ফিরে যান 🏠" data-en="Back to Home 🏠">হোম পেজে ফিরে যান 🏠</button>
 </div>
 
 <!-- LEADERBOARD SCREEN -->
@@ -357,8 +402,8 @@
   <p id="loginMsg" style="color:red;text-align:center"></p>
 </div>
 
-<!-- ADMIN DASHBOARD (FIXED SINGLE ONCLICK) -->
-<divivvv id="adminPanel" class="page-screen">
+<!-- ADMIN DASHBOARD -->
+<div id="adminPanel" class="page-screen">
   <button onclick="goHome()" style="padding:8px 12px;border:1px solid #eee;border-radius:12px;background:#f8f9ff; margin-bottom:10px;" data-bn="⬅️ ফিরে যান" data-en="⬅️ Back">⬅️ ফিরে যান</button>
   <h2 style="text-align:center; margin-top:0;" data-bn="অ্যাডমিন ড্যাশবোর্ড ✅" data-en="Admin Dashboard ✅">অ্যাডমিন ড্যাশবোর্ড ✅</h2>
   <div style="display:flex; gap:10px; margin-bottom:15px;">
@@ -389,7 +434,7 @@
     <button onclick="doLogout()" style="padding:10px 20px;border:none;border-radius:12px;background:#ff4757;color:white; font-weight:bold;" data-bn="লগআউট 🚪" data-en="Logout 🚪">লগআউট 🚪</button>
   </div>
 </div>
-  <!-- ================= FIREBASE & APP LOGIC ================= -->
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
@@ -428,29 +473,58 @@ let examTime = 10;
 let examMode = 'normal';
 let isExamActive = false;
 
-// Navigation History Stack
-let pageHistory = ['homeScreen'];
-window.showPage = function(pageId, pushHistory = true) {
+// ================= SMART HIERARCHICAL BACK NAVIGATION =================
+let currentActivePage = 'homeScreen';
+
+window.showPage = function(pageId) {
   document.querySelectorAll('.page-screen').forEach(p => p.classList.remove('active-page'));
-  if (pageId) { 
-    document.getElementById(pageId).classList.add('active-page'); 
-    window.scrollTo(0, 0);
-    if(pushHistory && pageHistory[pageHistory.length - 1] !== pageId) {
-      pageHistory.push(pageId);
-      history.pushState({page: pageId}, '', '');
-    }
+  if (!pageId) return;
+
+  document.getElementById(pageId).classList.add('active-page');
+  window.scrollTo(0, 0);
+
+  if (pageId !== 'homeScreen' && currentActivePage === 'homeScreen') {
+    history.pushState({ inApp: true }, '', '');
   }
+  currentActivePage = pageId;
 };
 
 window.addEventListener('popstate', () => {
-  if(pageHistory.length > 1) {
-    pageHistory.pop();
-    const prevPage = pageHistory[pageHistory.length - 1];
-    window.showPage(prevPage, false);
+  if (currentActivePage === 'examScreen') {
+    history.pushState({ inApp: true }, '', '');
+    confirmExitExam();
+    return;
+  }
+
+  if (currentActivePage === 'adminChatScreen') {
+    showAdminPage('messagesBox');
+    history.pushState({ inApp: true }, '', '');
+  } else if (currentActivePage === 'adminSubPage') {
+    goToAdminPage();
+    history.pushState({ inApp: true }, '', '');
+  } else if (currentActivePage === 'vocabReadScreen') {
+    showVocabularyHome();
+    history.pushState({ inApp: true }, '', '');
+  } else if (currentActivePage === 'instructionsScreen') {
+    cancelInstructions();
+    history.pushState({ inApp: true }, '', '');
+  } else if (['userChatScreen', 'reviewScreen'].includes(currentActivePage)) {
+    goToUserPage();
+    history.pushState({ inApp: true }, '', '');
+  } else if (currentActivePage !== 'homeScreen') {
+    goHome();
   }
 });
 
 if(history.state === null) history.replaceState({page: 'homeScreen'}, '', '');
+
+window.cancelInstructions = function() {
+  if (pendingExamMode === 'vocab_practice' || pendingExamMode === 'letter_practice') {
+    showVocabularyHome();
+  } else {
+    goToUserPage();
+  }
+};
 
 window.getCorrectAnswer = function (q) {
   for (let k in q) { if (k.trim().toLowerCase() === "correct") { const v = String(q[k] || "").trim().toUpperCase(); const m = v.match(/[A-D]/); return m ? m[0] : v; } } return "";
@@ -480,7 +554,7 @@ function applyLanguage() {
   });
 }
 
-// ================= NOTIFICATIONS & BADGES (FIXED) =================
+// ================= NOTIFICATIONS & BADGES =================
 let seenCounts = JSON.parse(localStorage.getItem("seenCounts") || '{"pending":0,"chat":0,"users":0,"reports":0}');
 
 window.clearAdminNotif = function(key) {
@@ -620,7 +694,7 @@ async function loadAll() {
     window._allQ = all;
 
     vocabReadList = [];
-    vReadSnap.forEach(d => vocabReadList.push(d.data()));
+    vReadSnap.forEach(d => vocabReadList.push({ id: d.id, ...d.data() }));
 
     vocabPracticeQuestions = [];
     vPracSnap.forEach(d => vocabPracticeQuestions.push(d.data()));
@@ -633,20 +707,31 @@ async function loadAll() {
   loadTimerSetting();
 }
 
-// ================= VOCABULARY MODULE =================
+// ================= VOCABULARY MODULE (QUANTITY + LETTER/ANS FOCUSED EXAM) =================
 window.showVocabularyHome = function() { showPage('vocabHomeScreen'); };
 window.showVocabReadPage = function() {
   showPage('vocabReadScreen');
   renderVocabReadList(vocabReadList);
 };
 
-window.filterVocabReadList = function() {
+window.filterAndSortVocabReadList = function() {
   const keyword = (document.getElementById("vocabSearch").value || "").toLowerCase();
-  const filtered = vocabReadList.filter(v => 
+  const sortBy = document.getElementById("vocabSortSelect").value;
+
+  let filtered = vocabReadList.filter(v => 
     (v.word || "").toLowerCase().includes(keyword) || 
     (v.meaning || "").toLowerCase().includes(keyword) ||
     (v.synonym || "").toLowerCase().includes(keyword)
   );
+
+  if (sortBy === 'az') {
+    filtered.sort((a, b) => (a.word || "").localeCompare(b.word || ""));
+  } else if (sortBy === 'za') {
+    filtered.sort((a, b) => (b.word || "").localeCompare(a.word || ""));
+  } else if (sortBy === 'newest') {
+    filtered.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }
+
   renderVocabReadList(filtered);
 };
 
@@ -655,24 +740,35 @@ function renderVocabReadList(arr) {
   if(!arr || arr.length === 0) { container.innerHTML = "<p style='text-align:center;color:#666;'>কোনো ভোকেবুলারি পাওয়া যায়নি।</p>"; return; }
   let html = "";
   arr.forEach(v => {
-    html += `<div style="background:white; padding:15px; border-radius:12px; margin-bottom:12px; border:1px solid #eee; border-left:4px solid #10b981;">
+    html += `<div class="vocab-card" style="background:white; padding:15px; border-radius:12px; margin-bottom:12px; border:1px solid #eee; border-left:4px solid #10b981;">
       <h3 style="margin:0 0 5px; color:#10b981;">${window.esc(v.word)} <small style="color:#666; font-size:14px;">(${window.esc(v.meaning || '')})</small></h3>
       <p style="margin:4px 0;"><b>Synonyms:</b> ${window.esc(v.synonym || '-')}</p>
       <p style="margin:4px 0;"><b>Antonyms:</b> ${window.esc(v.antonym || '-')}</p>
-      <p style="margin:4px 0; color:#555; background:#f8f9ff; padding:8px; border-radius:8px;"><b>Example:</b> ${window.esc(v.example || '-')}</p>
+      <p class="vocab-example" style="margin:6px 0 0; color:#334155; background:#f8f9ff; padding:10px; border-radius:8px; border-left:3px solid #3b82f6;"><b>Example:</b> ${window.esc(v.example || '-')}</p>
     </div>`;
   });
   container.innerHTML = html;
 }
 
+// Vocabulary Practice with MCQ Quantity Selection
 window.showVocabPracticeSetup = function() {
   if(!vocabPracticeQuestions || vocabPracticeQuestions.length === 0) {
     if(window.showToast) showToast("কোনো ভোকেবুলারি প্র্যাকটিস প্রশ্ন নেই!", 'warn');
     return;
   }
-  currentSubject = "Vocabulary";
-  pendingExamQuestions = [...vocabPracticeQuestions].sort(() => Math.random() - 0.5);
+
+  const availableCount = vocabPracticeQuestions.length;
+  let limitStr = prompt(`মোট ${availableCount} টি ভোকেবুলারি প্রশ্ন আছে। কতটি নিয়ে পরীক্ষা দিতে চান?`, availableCount);
+  if (limitStr === null) return;
+  let limit = parseInt(limitStr);
+  if (isNaN(limit) || limit <= 0) return;
+  if (limit > availableCount) limit = availableCount;
+
+  currentSubject = "Vocabulary Practice";
+  let shuffled = [...vocabPracticeQuestions].sort(() => Math.random() - 0.5);
+  pendingExamQuestions = shuffled.slice(0, limit);
   pendingExamMode = 'vocab_practice';
+
   document.getElementById("instDetails").innerHTML = `
     <p><b>মোট প্রশ্ন:</b> ${pendingExamQuestions.length} টি</p>
     <p><b>মোড:</b> ভোকেবুলারি প্র্যাকটিস পরীক্ষা</p>
@@ -681,7 +777,47 @@ window.showVocabPracticeSetup = function() {
   showPage('instructionsScreen');
 };
 
-// ================= EXAM ENGINE =================
+// Letter/Answer Focused Exam (Correct answer starting with letter/word)
+window.startLetterBasedExam = function() {
+  let letterInput = prompt("সঠিক উত্তর কোন লেটার বা শব্দ দিয়ে শুরু হওয়া প্রশ্ন চান? (যেমন: A বা নির্দিষ্ট কোনো শব্দ যেমন 'Apple'):");
+  if (!letterInput || !letterInput.trim()) return;
+  const target = letterInput.trim().toUpperCase();
+
+  const pool = vocabPracticeQuestions.length > 0 ? vocabPracticeQuestions : (window._allQ || []);
+  let filtered = pool.filter(q => {
+    let correctLetter = window.getCorrectAnswer(q); // A, B, C বা D
+    let correctOptText = (q["option" + correctLetter] || "").trim().toUpperCase(); // সঠিক অপশনের ভেتরের লেখা
+    let questionText = (q.question || q.word || "").trim().toUpperCase(); // প্রশ্ন বা শব্দ
+
+    return correctLetter === target || correctOptText.startsWith(target) || questionText.startsWith(target);
+  });
+
+  if (filtered.length === 0) {
+    if(window.showToast) showToast(`'${target}' দিয়ে শুরু কোনো সঠিক উত্তর বা প্রশ্ন পাওয়া যায়নি!`, 'warn');
+    return;
+  }
+
+  const availableCount = filtered.length;
+  let limitStr = prompt(`মোট ${availableCount} টি প্রশ্ন পাওয়া গেছে। কতটি নিয়ে পরীক্ষা দিতে চান?`, availableCount);
+  if (limitStr === null) return;
+  let limit = parseInt(limitStr);
+  if (isNaN(limit) || limit <= 0) return;
+  if (limit > availableCount) limit = availableCount;
+
+  currentSubject = `Letter (${target}) Exam`;
+  filtered.sort(() => Math.random() - 0.5);
+  pendingExamQuestions = filtered.slice(0, limit);
+  pendingExamMode = 'letter_practice';
+
+  document.getElementById("instDetails").innerHTML = `
+    <p><b>ফিল্টার:</b> ${target}</p>
+    <p><b>নির্বাচিত প্রশ্ন:</b> ${pendingExamQuestions.length} টি (মোট ${availableCount} টি থেকে)</p>
+    <p style="font-size:13px; color:red; margin-top:10px;">* পরীক্ষা শুরু করতে নিচের বাটনে ক্লিক করুন।</p>
+  `;
+  showPage('instructionsScreen');
+};
+
+// ================= EXAM ENGINE (CLEAR RED SELECTION IN LIGHT & DARK MODE) =================
 window.startExamFromInstructions = function() {
   showPage('examScreen'); isExamActive = true;
   window.startExamFromInstFn(pendingExamQuestions, pendingExamMode);
@@ -728,6 +864,8 @@ function showQuestion() {
   if (current >= questions.length) { showReviewPage(); return; }
   const q = questions[current];
   document.getElementById("question").innerText = (current + 1) + ". " + q.question;
+  document.getElementById("bar").style.width = (((current + 1) / questions.length) * 100) + "%";
+
   const imgBox = document.getElementById("questionImageBox");
   if (q.image) imgBox.innerHTML = `<img src="${window.esc(q.image)}" onerror="this.style.display='none'" style="max-width:100%; border-radius:12px; max-height:200px;">`;
   else imgBox.innerHTML = "";
@@ -740,17 +878,29 @@ function showQuestion() {
   answered = false;
   ["A", "B", "C", "D"].forEach(letter => {
     const btn = document.createElement("button");
+    btn.className = "exam-opt-btn";
     btn.innerText = letter + ". " + (q["option" + letter] || '');
-    btn.style.cssText = "width:100%;padding:13px;margin:6px 0;border:1px solid #eee;border-radius:12px;background:#f8f9ff;font-size:16px;text-align:left;box-sizing:border-box;";
-    if (previousAnswer === letter) btn.style.background = "#e2e8f0";
+    
+    if (previousAnswer === letter) {
+      btn.classList.add("selected-opt");
+    }
     
     btn.onclick = () => {
       userAnswers[current] = letter;
-      Array.from(optDiv.children).forEach(child => child.style.background = "#f8f9ff");
-      btn.style.background = "#e2e8f0";
+      Array.from(optDiv.children).forEach(child => { 
+        child.classList.remove("selected-opt");
+      });
       
-      if (current === questions.length - 1) { document.getElementById("reviewBtn").style.display = "block"; document.getElementById("next").style.display = "none"; }
-      else { document.getElementById("next").style.display = "block"; document.getElementById("reviewBtn").style.display = "none"; }
+      // ✅ স্পষ্ট লাল রঙ হাইলাইট (Light ও Dark উভয় মোডে কাজ করবে)
+      btn.classList.add("selected-opt");
+      
+      if (current === questions.length - 1) { 
+        document.getElementById("reviewBtn").style.display = "block"; 
+        document.getElementById("next").style.display = "none"; 
+      } else { 
+        document.getElementById("next").style.display = "block"; 
+        document.getElementById("reviewBtn").style.display = "none"; 
+      }
       window.saveResumeState();
     };
     optDiv.appendChild(btn);
@@ -883,7 +1033,7 @@ function updateStreak() {
   localStorage.setItem("lastExamDate", today); localStorage.setItem("streakCount", streak);
 }
 
-// ================= MEANINGFUL DASHBOARD =================
+// ================= DASHBOARD & PROFILE =================
 window.loadDashboardFn = function () {
   const arr = JSON.parse(localStorage.getItem("myResults") || "[]");
   const totalExams = arr.length;
@@ -1065,7 +1215,7 @@ async function saveResult(timeTakenSec = 0) {
   const name = localStorage.getItem("studentName") || "Unknown"; const code = (localStorage.getItem("studentCode") || "").toUpperCase();
   const pic = localStorage.getItem("studentPic") || ""; const cls = localStorage.getItem("studentClass") || "HSC"; const grp = localStorage.getItem("studentGroup") || "Science";
   const my = JSON.parse(localStorage.getItem("myResults") || "[]");
-  my.push({ subject: currentSubject, marks, total: questions.length, code, pic, class: cls, group: grp, time: new Date().toLocaleString("bn-BD") });
+  my.push({ subject: currentSubject, marks, total: questions.length, code, pic, class: cls, group: grp, time: new Date().toLocaleString("bn-BD"), timestamp: Date.now() });
   try { localStorage.setItem("myResults", JSON.stringify(my)); } catch (e) {}
   
   try {
@@ -1074,7 +1224,7 @@ async function saveResult(timeTakenSec = 0) {
   } catch (e) {}
 }
 
-// ================= MISTAKE BOOK (FIXED) =================
+// ================= MISTAKE BOOK =================
 window.showMistakePage = function() {
   showPage('mistakeScreen');
   updateMistakeSubjects();
@@ -1177,7 +1327,7 @@ window.clearAllMistakes = function() {
   }
 };
 
-// ================= ADMIN EDIT/DELETE & COPY/MOVE (FIXED FILTER) =================
+// ================= ADMIN & CHAT LOGIC =================
 window.loadListFn = async () => {
   const fClass = (document.getElementById("filterClass").value || "").trim().toLowerCase(); 
   const fGroup = (document.getElementById("filterGroup").value || "").trim().toLowerCase(); 
@@ -1277,7 +1427,9 @@ window.executeBulkCopyMove = async function(action) {
       }
       await batch.commit();
     }
-    if(window.showToast) showToast(`সফলভাবে ${action === 'copy' ? 'কপি' : 'মুভ'} করা হয়েছে ✅`, 'success');
+    if(window.showToast) {
+      showToast(`সফলভাবে ${cbs.length} টি প্রশ্ন ${action === 'copy' ? 'কপি' : 'মুভ'} করা হয়েছে! (${tClass} - ${tGroup})`, 'success', 4000);
+    }
     window.loadListFn(); loadAll();
   } catch(e) {
     if(window.showToast) showToast("ত্রুটি: " + e.message, 'error');
@@ -1390,7 +1542,7 @@ window.deleteRepeatedQ = async function (id) {
   catch (e) {}
 };
 
-// ================= ADMIN USERS =================
+// ================= ADMIN USERS & CHAT =================
 window.loadUsersFn = async function () {
   const search = (document.getElementById('searchUsers')?.value || '').toLowerCase(); 
   const sortBy = document.getElementById('sortUsersBy')?.value || 'newest';
@@ -1417,7 +1569,6 @@ window.loadUsersFn = async function () {
   } catch (e) { listDiv.innerHTML = "<span style='color:red;'>লোড ব্যর্থ</span>"; }
 };
 
-// ================= WHATSAPP STYLE CHAT =================
 window.showUserChat = function() {
   const code = localStorage.getItem("studentCode");
   if (!code) { showToast("আগে লগইন করুন!", 'warn'); return; }
@@ -1435,9 +1586,24 @@ async function sendUserChatMessage() {
 }
 window.sendUserChatMessage = sendUserChatMessage;
 
-window.openAdminChat = function(userCode, userName) {
+window.openAdminChat = async function(userCode, userName) {
   showPage('adminChatScreen');
   document.getElementById("adminChatTitle").innerText = `💬 ${userName} (${userCode})`;
+  
+  try {
+    const chatRef = collection(db, "messages", userCode, "chat");
+    const snap = await getDocs(chatRef);
+    const batch = writeBatch(db);
+    snap.forEach(d => {
+      const m = d.data();
+      if(m.sender === 'user' && !m.read) {
+        batch.update(doc(db, "messages", userCode, "chat", d.id), { read: true });
+      }
+    });
+    await batch.commit();
+    checkAdminNotifications();
+  } catch(e) {}
+
   listenAdminChat(userCode);
 };
 
@@ -1471,10 +1637,13 @@ function listenUserChat(userCode) {
   if (userChatUnsubscribe) userChatUnsubscribe();
   const chatRef = collection(db, "messages", userCode, "chat");
   const q = query(chatRef, orderBy("timestamp", "asc"));
-  userChatUnsubscribe = onSnapshot(q, (snap) => {
+  userChatUnsubscribe = onSnapshot(q, async (snap) => {
     const msgDiv = document.getElementById("userChatMessages");
     if(!msgDiv) return;
     msgDiv.innerHTML = "";
+    const batch = writeBatch(db);
+    let hasUnread = false;
+
     snap.forEach(d => {
       const m = d.data();
       const isMe = m.sender === 'user';
@@ -1482,7 +1651,19 @@ function listenUserChat(userCode) {
         ${window.esc(m.text)}
         <div style="font-size:10px; opacity:0.7; text-align:right; margin-top:3px;">${m.timeString} ${isMe ? '✓✓' : ''}</div>
       </div>`;
+      
+      if(!isMe && !m.read) {
+        batch.update(doc(db, "messages", userCode, "chat", d.id), { read: true });
+        hasUnread = true;
+      }
     });
+
+    if(hasUnread) {
+      await batch.commit();
+      const uBadge = document.getElementById("userChatBadge");
+      if(uBadge) uBadge.style.display = "none";
+    }
+
     msgDiv.scrollTop = msgDiv.scrollHeight;
     checkUserNotifications(userCode);
   });
@@ -1589,7 +1770,7 @@ window.renderFilteredResults = function() {
   listDiv.innerHTML = html;
 };
 
-// ================= VOCABULARY BULK & SINGLE =================
+// ================= VOCABULARY IMPORT =================
 window.saveVocabReadBulkFn = async function() {
   const jsonText = document.getElementById("vocabReadJSON").value.trim();
   const msgEl = document.getElementById("vocabReadMsg");
@@ -1763,7 +1944,6 @@ window.registerUser = function() {
   msg.innerText = ""; goToUserPage();
 };
 
-// FIXED: Added ICT and GK to Arts
 window.getSubjects = function(cls, grp) {
   let subjects = ["Bangla", "English"];
   if (cls === 'HSC') {
@@ -1786,7 +1966,7 @@ window.renderUserSubjects = function() {
   const allQ = window._allQ || [];
   let html = "";
   window.getSubjects(cls, grp).forEach(sub => {
-    const count = allQ.filter(q => q.subject === sub && q.class === cls && q.group === grp).length;
+    const count = allQ.filter(q => q.subject === sub && (!q.class || q.class === cls) && (!q.group || q.group === grp)).length;
     html += `<button onclick="prepareExam('${esc(sub)}')" style="width:100%;padding:15px;margin:6px 0;border:none;border-radius:12px;background:#e3f2fd;text-align:left;font-weight:bold;color:#333">
       ${esc(sub)} <span style="float:right;color:#007bff">${count > 0 ? count + " টি প্রশ্ন" : ""}</span>
     </button>`;
@@ -1796,10 +1976,11 @@ window.renderUserSubjects = function() {
 
 window.prepareExam = function(sub) {
   currentSubject = sub;
+  pendingExamMode = 'normal';
   const cls = localStorage.getItem("studentClass") || "HSC";
   const grp = localStorage.getItem("studentGroup") || "Science";
   const all = window._allQ || [];
-  const availableCount = all.filter(q => q.subject === sub && q.class === cls && q.group === grp).length;
+  const availableCount = all.filter(q => q.subject === sub && (!q.class || q.class === cls) && (!q.group || q.group === grp)).length;
   if (availableCount === 0) { if(window.showToast) showToast("এই সাবজেক্টে কোনো প্রশ্ন নেই!", 'warn'); return; }
   
   let limitStr = prompt(`মোট ${availableCount} টি প্রশ্ন আছে। কতটি দিতে চান?`, availableCount);
@@ -1808,7 +1989,7 @@ window.prepareExam = function(sub) {
   if (isNaN(limit) || limit <= 0) return;
   if (limit > availableCount) limit = availableCount;
   
-  let filtered = all.filter(q => q.subject === sub && q.class === cls && q.group === grp);
+  let filtered = all.filter(q => q.subject === sub && (!q.class || q.class === cls) && (!q.group || q.group === grp));
   filtered.sort(() => Math.random() - 0.5);
   const questionsToExam = filtered.slice(0, limit);
   
@@ -1827,7 +2008,7 @@ window.showMixedSetup = function() {
   const allQ = window._allQ || [];
   let html = "";
   window.getSubjects(cls, grp).forEach(sub => {
-    const count = allQ.filter(q => q.subject === sub && q.class === cls && q.group === grp).length;
+    const count = allQ.filter(q => q.subject === sub && (!q.class || q.class === cls) && (!q.group || q.group === grp)).length;
     if (count > 0) {
       html += `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; background:#f8f9ff; padding:10px; border-radius:8px;">
         <span style="font-weight:bold; color:#333;">${esc(sub)} <small style="color:#666;">(${count})</small></span>
@@ -1849,7 +2030,7 @@ window.startMixedExamSetup = function() {
     const sub = input.id.replace("mix_", "");
     let count = parseInt(input.value);
     if (count > 0) {
-      let subQs = allQ.filter(q => q.subject === sub && q.class === cls && q.group === grp);
+      let subQs = allQ.filter(q => q.subject === sub && (!q.class || q.class === cls) && (!q.group || q.group === grp));
       subQs.sort(() => Math.random() - 0.5);
       if (count > subQs.length) count = subQs.length;
       mixedQuestions.push(...subQs.slice(0, count));
@@ -1857,7 +2038,13 @@ window.startMixedExamSetup = function() {
   });
   if (mixedQuestions.length === 0) { if(window.showToast) showToast("কমপক্ষে ১টি বিষয়ে সংখ্যা দিন!", 'warn'); return; }
   currentSubject = "Mixed Exam";
+  pendingExamMode = 'mixed';
   pendingExamQuestions = mixedQuestions;
+  document.getElementById("instDetails").innerHTML = `
+    <p><b>মোট প্রশ্ন:</b> ${mixedQuestions.length} টি</p>
+    <p><b>মোড:</b> মিশ্র পরীক্ষা (Mixed Exam)</p>
+    <p style="font-size:13px; color:red; margin-top:10px;">* পরীক্ষা শেষে সঠিক উত্তর ও ব্যাখ্যা দেখতে পাবেন।</p>
+  `;
   document.getElementById("mixedModal").style.display = "none";
   showPage('instructionsScreen');
 };
@@ -2147,7 +2334,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
-<!-- UI MODALS AND SCREENS -->
+<!-- MODALS & UI SCREENS -->
 <div id="suggestModal" class="modal">
   <div class="modal-content">
     <h3 style="margin-top:0">💡 প্রশ্ন সাজেশন</h3>
@@ -2386,6 +2573,8 @@ document.addEventListener('DOMContentLoaded', () => {
       <button onclick="sendAdminReply()" style="padding:10px 20px;background:#00a884;color:white;border:none;border-radius:8px;font-weight:bold;">রিপ্লাই</button>
     </div>
   </div>
+</div>
+
 </div>
 
 <script>
