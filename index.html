@@ -53,6 +53,11 @@
   input, select, textarea { transition: all 0.2s ease; }
   input:focus, select:focus, textarea:focus { outline: none; border-color: #2563eb !important; box-shadow: 0 0 8px rgba(37,99,235,0.3) !important; }
   
+  .login-gate { max-width:460px; margin:8vh auto 24px; padding:24px 18px; background:#fff; border-radius:24px; box-shadow:0 14px 38px rgba(15,23,42,.10); text-align:center; }
+  .login-choice { width:100%; padding:17px 16px; border:0; border-radius:14px; color:#fff; font-size:17px; font-weight:800; margin-top:13px; }
+  .login-choice.admin { background:linear-gradient(135deg,#2563eb,#4f46e5); }
+  .login-choice.user { background:linear-gradient(135deg,#0d9488,#059669); }
+  .login-help { color:#64748b; font-size:13px; line-height:1.5; }
   .page-screen { display: none; }
   .active-page { display: block; animation: fadeIn 0.35s ease-out; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -125,7 +130,7 @@
 </head>
 <body>
 
-<button id="pwaInstallBtn" onclick="installOrUpdatePWA()" style="display:flex;">📥 Install / Update</button>
+<button id="pwaInstallBtn" onclick="installPWA()" style="display:none;">📥 Install App</button>
 
 <div style="background:#2563eb;padding:16px 12px 20px;text-align:center;color:white;border-radius:0 0 20px 20px; position: relative;">
   <div style="position: absolute; left: 15px; top: 15px;">
@@ -142,11 +147,26 @@
 
 <div id="noticeBoard" class="notice-container" style="display:none;"><span id="noticeText"></span></div>
 
-<div id="authChoiceScreen" class="page-screen active-page">
-  <div style="background:white;padding:24px;border-radius:20px;margin:24px auto;max-width:420px;text-align:center;box-shadow:0 8px 28px rgba(15,23,42,.08)">
-    <div style="font-size:48px">📗</div><h2>Simple Exam App</h2><p style="color:#64748b">লগইন পদ্ধতি নির্বাচন করুন</p>
-    <button onclick="openStudentLogin()" style="width:100%;padding:15px;margin:8px 0;border:0;border-radius:12px;background:#2563eb;color:white;font-weight:bold">👨‍🎓 User Login</button>
-    <button onclick="goToAdminLoginPage()" style="width:100%;padding:15px;margin:8px 0;border:0;border-radius:12px;background:#7c3aed;color:white;font-weight:bold">🔐 Admin Login</button>
+<div id="loginGate" class="page-screen active-page">
+  <div class="login-gate">
+    <div style="font-size:54px;margin-bottom:8px">📗</div>
+    <h1 style="margin:0;color:#0f172a;font-size:27px">Simple Exam App</h1>
+    <p style="margin:7px 0 20px;color:#64748b">by SOUROV • Welcome</p>
+    <button class="login-choice admin" onclick="goToAdminLoginPage()">🔐 Admin Login <small style="display:block;font-size:12px;font-weight:500;margin-top:4px">Continue with Google</small></button>
+    <button class="login-choice user" onclick="goToStudentLoginPage()">🎓 User Login <small style="display:block;font-size:12px;font-weight:500;margin-top:4px">Name + Unique Code</small></button>
+    <p class="login-help" style="margin:18px 0 0">শিক্ষার্থীরা আগের নাম ও Unique Code দিয়েই প্রবেশ করবে।</p>
+  </div>
+</div>
+
+<div id="studentLoginScreen" class="page-screen">
+  <button onclick="showLoginGate()" style="padding:8px 12px;border:1px solid #eee;border-radius:12px;background:#f8f9ff;margin-bottom:15px">⬅️ ফিরে যান</button>
+  <div style="background:#fff;padding:22px;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.06)">
+    <h2 style="text-align:center;margin-top:0">🎓 User Login</h2>
+    <input id="studentLoginName" autocomplete="name" placeholder="তোমার নাম" style="width:100%;box-sizing:border-box;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px">
+    <input id="studentLoginCode" autocomplete="off" placeholder="Unique Code" style="width:100%;box-sizing:border-box;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px;text-transform:uppercase">
+    <button onclick="loginStudent()" style="width:100%;padding:14px;margin-top:8px;border:0;border-radius:12px;background:#0d9488;color:#fff;font-weight:bold">Login</button>
+    <p id="studentLoginMsg" style="text-align:center;color:#dc2626;font-weight:600"></p>
+    <button onclick="showPage('registerScreen')" style="width:100%;padding:11px;border:1px solid #0d9488;border-radius:12px;background:#fff;color:#0d9488;font-weight:bold">নতুন User? Registration করুন</button>
   </div>
 </div>
 
@@ -158,10 +178,10 @@
     <button id="homeExamBtn" onclick="goToUserPage()" style="margin-top:16px;padding:12px 22px;border:none;border-radius:12px;background:#2563eb;color:white;font-weight:bold;font-size:17px">পরীক্ষা দিতে যান</button>
   </div>
   <div style="background:white;padding:18px;border-radius:20px;margin-top:14px">
-    <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="homeMenuTitle" style="margin:0 0 12px">আমার মেনু</h2><button id="userLogoutBtn" onclick="studentLogout()" style="display:none;padding:8px 12px;background:#ef4444;color:white;border:0;border-radius:9px">Logout</button></div>
+    <h2 id="homeMenuTitle" style="margin:0 0 12px">আমার মেনু</h2>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
-      <button id="menuUserBtn" onclick="goToUserPage()" style="padding:12px 14px;border:none;border-radius:12px;background:#3b82f6;color:white;font-weight:bold;flex:1 1 45%">👨‍🎓 ইউজার</button>
-      <button id="menuAdminBtn" onclick="goToAdminPage()" style="padding:12px 14px;border:none;border-radius:12px;background:#ef4444;color:white;font-weight:bold;flex:1 1 45%; position:relative;"><span id="menuAdminText">🔐 অ্যাডমিন</span> <span id="adminBadge" class="notif-badge" style="display:none;">0</span></button>
+      <button id="menuUserBtn" onclick="goToUserPage()" style="display:none;padding:12px 14px;border:none;border-radius:12px;background:#3b82f6;color:white;font-weight:bold;flex:1 1 45%">👨‍🎓 ইউজার</button>
+      <button onclick="goToAdminLoginPage()" style="display:none;padding:12px 14px;border:none;border-radius:12px;background:#ef4444;color:white;font-weight:bold;flex:1 1 45%; position:relative;"><span id="menuAdminText">🔐 অ্যাডমিন</span> <span id="adminBadge" class="notif-badge" style="display:none;">0</span></button>
       <button id="menuVocabBtn" onclick="showVocabularyHome()" style="padding:12px 14px;border:none;border-radius:12px;background:#10b981;color:white;font-weight:bold;flex:1 1 45%">📖 ভোকেবুলারি</button>
       <button id="menuLeaderboardBtn" onclick="showLeaderboardPage()" style="padding:12px 14px;border:none;border-radius:12px;background:#f59e0b;color:white;font-weight:bold;flex:1 1 45%">🏆 লিডারবোর্ড</button>
       <button id="menuProfileBtn" onclick="showProfilePage()" style="padding:12px 14px;border:none;border-radius:12px;background:#0ea5e9;color:white;font-weight:bold;flex:1 1 45%">👤 প্রোফাইল</button>
@@ -170,6 +190,7 @@
       <button id="menuMistakeBtn" onclick="showMistakePage()" style="padding:12px 14px;border:none;border-radius:12px;background:#f43f5e;color:white;font-weight:bold;flex:1 1 45%">📕 ভুলের খাতা</button>
       <button id="menuRoutineBtn" onclick="showRoutineListForUser()" style="padding:12px 14px;border:none;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:white;font-weight:bold;flex:1 1 100%"><span id="menuRoutineText">📅 রুটিন পরীক্ষা</span> <span id="routineDot" class="blink-dot" style="display:none;"></span></button>
       <button id="menuDashboardBtn" onclick="showDashboardPage()" style="padding:12px 14px;border:none;border-radius:12px;background:#6366f1;color:white;font-weight:bold;flex:1 1 100%">📊 ড্যাশবোর্ড</button>
+      <button onclick="studentLogout()" style="padding:12px 14px;border:none;border-radius:12px;background:#ef4444;color:white;font-weight:bold;flex:1 1 100%">🚪 Logout</button>
     </div>
   </div>
 </div>
@@ -198,8 +219,8 @@
 </div>
 
 <div id="registerScreen" class="page-screen">
-  <button onclick="goHome()" style="padding:8px 12px;border:1px solid #eee;border-radius:12px;background:#f8f9ff;margin-bottom:15px">⬅️ ফিরে যান</button>
-  <h2 style="text-align:center">User Login / Registration</h2><p style="text-align:center;color:#64748b">আগের নাম ও Unique Code দিয়েই প্রবেশ করুন</p>
+  <button onclick="goToStudentLoginPage()" style="padding:8px 12px;border:1px solid #eee;border-radius:12px;background:#f8f9ff;margin-bottom:15px">⬅️ ফিরে যান</button>
+  <h2 style="text-align:center">নতুন রেজিস্ট্রেশন</h2>
   <div style="background:white;padding:20px;border-radius:20px;">
     <input id="regName" placeholder="তোমার নাম লিখো" style="width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:12px;">
     <input id="regCode" placeholder="ইউনিক কোড" maxlength="20" style="width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:12px;">
@@ -226,6 +247,7 @@
   <h3 id="chooseSubTitle" style="text-align:center">কোন সাবজেক্টে পরীক্ষা দিবা?</h3>
   <button id="mixedExamBtn" onclick="showMixedSetup()" style="width:100%;padding:15px;margin-bottom:10px;border:none;border-radius:12px;background:#f59e0b;color:white;font-weight:bold;font-size:16px;">🎲 মিশ্র পরীক্ষা</button>
   <div id="subjectListContainer"></div>
+  <button onclick="studentLogout()" style="width:100%;padding:12px;margin-top:14px;border:0;border-radius:12px;background:#ef4444;color:#fff;font-weight:bold">🚪 Logout</button>
   <div style="display:flex; gap:5px; margin-top:15px;">
     <button id="suggestBtn" onclick="showSuggestModal()" style="flex:1;padding:13px;border:1px dashed #4a00e0;border-radius:12px;background:#f4e8ff;color:#4a00e0;font-weight:bold">💡 সাজেশন দিন</button>
     <button onclick="showUserChat()" style="flex:1;padding:13px;border:1px dashed #0ea5e9;border-radius:12px;background:#e0f2fe;color:#0284c7;font-weight:bold; position:relative;">
@@ -322,7 +344,7 @@
       <option value="HSC">HSC</option><option value="SSC">SSC</option>
     </select>
     <select id="ldrGroupFilter" onchange="window.loadLeaderboardFn()" style="width:50%;padding:10px;border:1px solid #ddd;border-radius:8px;">
-      <option value="Science">Science</option><option value="Arts">Arts</option><option value="Commerce">Commerce</option>
+      <option value="Science">Science</option><option value="Arts">Arts</option>
     </select>
   </div>
   <select id="leaderboardFilter" onchange="window.loadLeaderboardFn()" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:8px;">
@@ -361,7 +383,7 @@
         <option value="SSC">SSC</option><option value="HSC">HSC</option>
       </select>
       <select id="editGroup" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:8px;">
-        <option value="Science">Science</option><option value="Arts">Arts</option><option value="Commerce">Commerce</option>
+        <option value="Science">Science</option><option value="Arts">Arts</option>
       </select>
       <button onclick="saveProfileEdit()" style="width:100%;padding:10px;border:none;border-radius:8px;background:#28a745;color:white;font-weight:bold">সেভ</button>
       <button onclick="toggleEditProfile()" style="width:100%;padding:10px;margin-top:5px;border:none;border-radius:8px;background:#ccc;color:#333;font-weight:bold">বাতিল</button>
@@ -380,7 +402,7 @@
       <option value="All">সকল Class</option><option value="HSC">HSC</option><option value="SSC">SSC</option>
     </select>
     <select id="mistakeGroupFilter" onchange="updateMistakeSubjects()" style="flex:1; padding:10px; border:1px solid #ddd; border-radius:8px;">
-      <option value="All">সকল Group</option><option value="Science">Science</option><option value="Arts">Arts</option><option value="Commerce">Commerce</option>
+      <option value="All">সকল Group</option><option value="Science">Science</option><option value="Arts">Arts</option>
     </select>
   </div>
   <select id="mistakeSubjectFilter" onchange="renderMistakeBook()" style="width:100%; padding:10px; margin-bottom:12px; border:1px solid #ddd; border-radius:8px;"></select>
@@ -398,11 +420,11 @@
 </div>
 
 <div id="adminLoginScreen" class="page-screen">
-  <button onclick="goHome()" style="padding:8px 12px;border:1px solid #eee;border-radius:12px;background:#f8f9ff;margin-bottom:15px">⬅️ ফিরে যান</button>
+  <button onclick="showLoginGate()" style="padding:8px 12px;border:1px solid #eee;border-radius:12px;background:#f8f9ff;margin-bottom:15px">⬅️ ফিরে যান</button>
   <h2>অ্যাডমিন লগইন 🔐</h2>
-  <p style="color:#64748b">অনুমোদিত Google Account দিয়ে প্রবেশ করুন</p>
-  <button onclick="adminGoogleLogin()" style="width:100%;padding:14px;border:none;border-radius:12px;background:#2563eb;color:white;font-weight:bold">🔵 Continue with Google</button>
-  <p id="loginMsg" style="color:#dc2626;text-align:center"></p>
+  <p style="text-align:center;color:#64748b;">অনুমোদিত Google অ্যাকাউন্ট দিয়ে প্রবেশ করুন</p>
+  <button onclick="doLogin()" style="width:100%;padding:14px;border:none;border-radius:12px;background:#2563eb;color:white;font-weight:bold">Continue with Google</button>
+  <p id="loginMsg" style="color:red;text-align:center"></p>
 </div>
 
 <div id="adminPanel" class="page-screen">
@@ -434,7 +456,7 @@
     <button onclick="showAdminPage('routineBox')" class="admin-btn" style="background:#8b5cf6; grid-column: span 2;">📅<br>রুটিন এক্সাম</button>
   </div>
   <div style="margin-bottom:15px; text-align:center;">
-    <button id="adminLogoutBtn" onclick="doLogout()" style="padding:10px 20px;border:none;border-radius:12px;background:#ff4757;color:white; font-weight:bold;">লগআউট 🚪</button>
+    <button onclick="doLogout()" style="padding:10px 20px;border:none;border-radius:12px;background:#ff4757;color:white; font-weight:bold;">লগআউট 🚪</button>
   </div>
 </div>
 
@@ -479,13 +501,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDDdMIl2hdxVOrIpLouJvs_tLxPtPlyIsc",
+  apiKey: "AIzaSyDDqMilZhdXVorIpLoUvJs_tLxPtPlyIsc",
   authDomain: "simple-exam-app-sourov.firebaseapp.com",
   projectId: "simple-exam-app-sourov",
   storageBucket: "simple-exam-app-sourov.firebasestorage.app",
   messagingSenderId: "29147224189",
   appId: "1:29147224189:web:af1b89529e010b97a73914",
-  measurementId: "G-CPTBBV8MYS"
+  measurementId: "G-CPTBBV0MYS"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -505,7 +527,7 @@ window.addEventListener('unhandledrejection', (event) => {
   console.error('App async error:', event.reason);
 });
 
-// Admin password removed; Google Authentication is used instead.
+
 
 let questions = [], current = 0, marks = 0;
 let timer = null, timeLeft = 0, totalTime = 0, answered = false;
@@ -522,7 +544,7 @@ let pendingExamMode = 'normal';
 let currentSubject = 'Physics';
 let examTime = 10;
 let isExamActive = false;
-let currentActivePage = 'homeScreen';
+let currentActivePage = 'loginGate';
 let routineExamCurrentId = null;
 let routineExamDoc = null;
 let normalNegativeMark = 0;
@@ -645,17 +667,40 @@ window.showPage = function(pageId) {
   currentActivePage = pageId;
 };
 
-window.goHome = function() { showPage('homeScreen'); updateRoleUI(); };
-window.openStudentLogin = function() { showPage('registerScreen'); };
-window.updateRoleUI = function() {
-  const role = localStorage.getItem('appRole');
-  const adminBtn = document.querySelector('#menuAdminBtn');
-  if (adminBtn) adminBtn.style.display = role === 'admin' ? '' : 'none';
-  const ul = document.getElementById('userLogoutBtn'); if (ul) ul.style.display = role === 'user' ? 'inline-block' : 'none';
+window.showLoginGate = function() { showPage('loginGate'); };
+window.goHome = function() {
+  if (localStorage.getItem('studentCode') || (auth.currentUser && (auth.currentUser.email || '').toLowerCase() === ADMIN_EMAIL)) showPage('homeScreen');
+  else showPage('loginGate');
+};
+window.goToStudentLoginPage = function() { showPage('studentLoginScreen'); };
+window.loginStudent = async function() {
+  const name = (document.getElementById('studentLoginName')?.value || '').trim();
+  const code = (document.getElementById('studentLoginCode')?.value || '').trim().toUpperCase();
+  const msg = document.getElementById('studentLoginMsg');
+  if (!name || !code) { msg.textContent = 'নাম ও Unique Code দিন।'; return; }
+  msg.textContent = 'যাচাই করা হচ্ছে...';
+  try {
+    const snap = await getDoc(doc(db, 'users', code));
+    if (!snap.exists()) { msg.textContent = 'এই Code পাওয়া যায়নি। নাম ও Code যাচাই করুন।'; return; }
+    const u = snap.data();
+    if (String(u.name || '').trim().toLowerCase() !== name.toLowerCase()) { msg.textContent = 'নাম ও Code মিলছে না।'; return; }
+    localStorage.setItem('studentName', u.name || name);
+    localStorage.setItem('studentCode', code);
+    localStorage.setItem('studentClass', u.class || 'HSC');
+    localStorage.setItem('studentGroup', u.group || 'Science');
+    msg.textContent = '';
+    document.getElementById('studentLoginCode').value = '';
+    showPage('homeScreen');
+    showToast('সফলভাবে Login হয়েছে।', 'success');
+  } catch (e) { msg.textContent = 'Login failed: ' + (e.message || 'আবার চেষ্টা করুন'); }
+};
+window.studentLogout = function() {
+  ['studentName','studentCode','studentClass','studentGroup'].forEach(k => localStorage.removeItem(k));
+  showPage('loginGate');
+  showToast('Logout হয়েছে।', 'info');
 };
 window.goToUserPage = function() {
-  if (!localStorage.getItem('studentCode')) { showPage('registerScreen'); return; }
-  if (auth.currentUser?.email?.toLowerCase() !== ADMIN_EMAIL) localStorage.setItem('appRole','user'); updateRoleUI();
+  if (!localStorage.getItem('studentCode')) { showPage('studentLoginScreen'); return; }
   showPage('userScreen');
   renderUserSubjects();
   checkUserNotifications(localStorage.getItem('studentCode'));
@@ -665,7 +710,7 @@ window.goToUserPage = function() {
   if (banner) banner.style.display = resume && resume.active ? 'block' : 'none';
 };
 window.goToAdminLoginPage = function() { showPage('adminLoginScreen'); };
-window.goToAdminPage = function() { if (localStorage.getItem('appRole') === 'admin' && auth.currentUser?.email === ADMIN_EMAIL) showPage('adminPanel'); else showPage('adminLoginScreen'); };
+window.goToAdminPage = function() { if (auth.currentUser && (auth.currentUser.email || '').toLowerCase() === ADMIN_EMAIL) showPage('adminPanel'); else showPage('adminLoginScreen'); };
 window.showDashboardPage = function() { showPage('dashboardScreen'); window.loadDashboardFn(); };
 window.showLeaderboardPage = function() { showPage('leaderboardScreen'); window.loadLeaderboardFn(); };
 
@@ -679,7 +724,7 @@ window.addEventListener('popstate', () => {
   if (['userChatScreen', 'reviewScreen'].includes(currentActivePage)) { goToUserPage(); history.pushState({ inApp: true }, '', ''); return; }
   if (currentActivePage !== 'homeScreen') goHome();
 });
-if (history.state === null) history.replaceState({ page: 'homeScreen' }, '', '');
+if (history.state === null) history.replaceState({ page: 'loginGate' }, '', '');
 
 window.toggleLanguage = function() {
   currentLang = currentLang === 'bn' ? 'en' : 'bn';
@@ -722,38 +767,26 @@ window.toggleTheme = function() {
 if (localStorage.getItem('darkMode') === '1') document.body.classList.add('dark-mode');
 
 let deferredPrompt = null;
-let appRegistration = null;
-let updateAvailable = false;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
+  updateInstallButtonState();
   const btn = document.getElementById('pwaInstallBtn');
-  if (btn) { btn.style.display = 'flex'; btn.innerText = '📥 Install App'; }
+  if (btn) btn.style.display = 'flex';
 });
 window.installPWA = async function() {
-  if (!deferredPrompt) { showToast('Browser menu থেকে Add to Home Screen ব্যবহার করুন','info'); return; }
+  if (!deferredPrompt) { if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) { await checkAppUpdate(); } else { showToast('এই ব্রাউজারে Install prompt এখন পাওয়া যাচ্ছে না। Chrome মেনু থেকে Install app ব্যবহার করো।','info',5000); } return; }
   deferredPrompt.prompt();
   const { outcome } = await deferredPrompt.userChoice;
   if (outcome === 'accepted') { const btn = document.getElementById('pwaInstallBtn'); if (btn) btn.style.display = 'none'; }
   deferredPrompt = null;
 };
-window.installOrUpdatePWA = async function() {
-  if (deferredPrompt) { await window.installPWA(); return; }
-  if (!('serviceWorker' in navigator)) { showToast('এই Browser-এ PWA support নেই','warn'); return; }
-  try {
-    const reg = appRegistration || await navigator.serviceWorker.getRegistration();
-    if (reg) { await reg.update(); if (reg.waiting) { reg.waiting.postMessage({action:'SKIP_WAITING'}); showToast('Update install হচ্ছে…','info'); return; } if (reg.installing) { showToast('নতুন Update পাওয়া গেছে, ইনস্টল হচ্ছে…','info'); reg.installing.addEventListener('statechange',()=>{if(reg.installing && reg.installing.state==='installed') window.location.reload();}); return; } }
-    if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) showToast('This is updated version','success');
-    else showToast('Install করতে Browser menu → Add to Home Screen চাপুন','info',5000);
-  } catch(e) { showToast('Update check failed: '+e.message,'error'); }
-};
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').then(reg=>{
-  appRegistration = reg; if(reg.waiting) { updateAvailable = true; const b=document.getElementById('pwaInstallBtn'); if(b)b.innerText='🔄 Update App'; }
-  reg.addEventListener('updatefound',()=>{ const w=reg.installing; if(w) w.addEventListener('statechange',()=>{ if(w.state==='installed' && navigator.serviceWorker.controller){ updateAvailable=true; const b=document.getElementById('pwaInstallBtn'); if(b)b.innerText='🔄 Update App'; } }); });
-}).catch(()=>{});
-navigator.serviceWorker?.addEventListener('controllerchange',()=>window.location.reload());
-window.addEventListener('appinstalled',()=>{const b=document.getElementById('pwaInstallBtn');if(b)b.innerText='🔄 Update App';showToast('App installed successfully','success');});
-if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) { const b=document.getElementById('pwaInstallBtn'); if(b)b.innerText='🔄 Update App'; }
+let appSwRegistration = null;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').then(reg=>{ appSwRegistration=reg; updateInstallButtonState(); }).catch(()=>{});
+function updateInstallButtonState(){ const b=document.getElementById('pwaInstallBtn'); if(!b)return; if(window.matchMedia('(display-mode: standalone)').matches || navigator.standalone){ b.style.display='flex'; b.innerText='🔄 Update App'; } else if(deferredPrompt){ b.style.display='flex'; b.innerText='📥 Install App'; } }
+window.checkAppUpdate = async function(){ try { const reg=appSwRegistration || (await navigator.serviceWorker?.getRegistration()); if(!reg){showToast('Update service পাওয়া যায়নি।','info');return;} await reg.update(); if(reg.waiting){reg.waiting.postMessage({action:'SKIP_WAITING'});window.addEventListener('controllerchange',()=>location.reload(),{once:true});showToast('নতুন ভার্সন পাওয়া গেছে—আপডেট হচ্ছে।','success');} else {showToast('এটাই সর্বশেষ ভার্সন।','success');} }catch(e){showToast('Update check ব্যর্থ: '+e.message,'error');} };
+window.addEventListener('appinstalled',()=>{const b=document.getElementById('pwaInstallBtn');if(b){b.style.display='flex';b.innerText='🔄 Update App';}});
+
 
 function requestNotifPermission() {
   if ('Notification' in window && Notification.permission === 'default') {
@@ -762,39 +795,41 @@ function requestNotifPermission() {
 }
 requestNotifPermission();
 
-window.adminGoogleLogin = async function() {
+window.doLogin = async function() {
   const msg = document.getElementById('loginMsg');
   try {
     const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
     const result = await signInWithPopup(auth, provider);
-    if ((result.user.email || '').toLowerCase() !== ADMIN_EMAIL || !result.user.emailVerified) {
+    const email = (result.user.email || '').toLowerCase();
+    if (email !== ADMIN_EMAIL) {
       await signOut(auth);
-      if (msg) msg.innerText = 'এই Google account অনুমোদিত নয়।';
+      msg.innerText = '❌ এই Google অ্যাকাউন্টটি Admin হিসেবে অনুমোদিত নয়।';
       return;
     }
-    localStorage.setItem('appRole','admin'); localStorage.removeItem('isAdmin');
-    updateRoleUI(); showPage('homeScreen');
-    window.loadAdminDashboardFn?.(); checkAdminNotifications();
-  } catch (e) { if (msg) msg.innerText = 'Login failed: ' + (e.message || e.code); }
+    localStorage.setItem('isAdmin', '1');
+    showPage('adminPanel');
+    window.loadAdminDashboardFn();
+    checkAdminNotifications();
+  } catch (e) { msg.innerText = '❌ Login failed: ' + (e.message || 'আবার চেষ্টা করুন'); }
 };
 window.doLogout = async function() {
-  try { await signOut(auth); } catch(e) { console.warn(e); }
-  localStorage.removeItem('appRole'); localStorage.removeItem('isAdmin');
-  ['studentName','studentCode','studentClass','studentGroup'].forEach(k=>localStorage.removeItem(k));
-  showPage('authChoiceScreen'); updateRoleUI(); showToast('লগআউট হয়েছে','info');
+  try { await signOut(auth); } catch(e) { console.warn('Admin sign-out:', e); }
+  localStorage.removeItem('isAdmin');
+  showPage('loginGate');
+  showToast(currentLang === 'en' ? 'Logged out' : 'লগআউট হয়েছে', 'info');
 };
-window.studentLogout = function() {
-  ['studentName','studentCode','studentClass','studentGroup'].forEach(k=>localStorage.removeItem(k));
-  if (auth.currentUser?.email?.toLowerCase() === ADMIN_EMAIL) { localStorage.setItem('appRole','admin'); showPage('homeScreen'); }
-  else { localStorage.removeItem('appRole'); showPage('authChoiceScreen'); }
-  updateRoleUI(); showToast('লগআউট হয়েছে','info');
-};
-onAuthStateChanged(auth, user => {
-  if (user && (user.email || '').toLowerCase() === ADMIN_EMAIL) {
-    localStorage.setItem('appRole','admin'); showPage('homeScreen'); updateRoleUI();
-    window.loadAdminDashboardFn?.(); checkAdminNotifications();
-  } else if (localStorage.getItem('appRole') === 'admin') {
-    localStorage.removeItem('appRole'); showPage('authChoiceScreen'); updateRoleUI();
+onAuthStateChanged(auth, (user) => {
+  const validAdmin = !!user && (user.email || '').toLowerCase() === ADMIN_EMAIL;
+  if (validAdmin) {
+    localStorage.setItem('isAdmin', '1');
+    if (currentActivePage === 'loginGate' || currentActivePage === 'homeScreen' || currentActivePage === 'adminLoginScreen') {
+      showPage('adminPanel'); window.loadAdminDashboardFn(); checkAdminNotifications();
+    }
+  } else {
+    localStorage.removeItem('isAdmin');
+    if (user) signOut(auth).catch(()=>{});
+    if (!localStorage.getItem('studentCode') && (currentActivePage === 'homeScreen' || currentActivePage === 'adminLoginScreen')) showPage('loginGate');
   }
 });
 
@@ -809,24 +844,22 @@ window.registerUser = async function() {
   msg.innerText = currentLang === 'en' ? 'Please wait...' : 'অপেক্ষা করুন...';
   try {
     const existing = await getDoc(doc(db, 'users', code));
-    let finalUser = { name, code, class: cls, group: grp };
     if (existing.exists()) {
       const u = existing.data();
-      if ((u.name || '').trim().toLowerCase() !== name.trim().toLowerCase()) { msg.innerText = currentLang === 'en' ? '❌ Name/code did not match!' : '❌ নাম ও কোড মিলছে না!'; return; }
-      finalUser = { name: u.name || name, code, class: u.class || cls, group: u.group || grp };
-    } else {
-      await setDoc(doc(db, 'users', code), { ...finalUser, time: new Date().toLocaleString('bn-BD'), timestamp: Date.now() });
+      if (u.name !== name) { msg.innerText = currentLang === 'en' ? '❌ Code belongs to someone else!' : '❌ এই কোড অন্য কারো!'; return; }
     }
-    if (auth.currentUser?.email?.toLowerCase() !== ADMIN_EMAIL) localStorage.setItem('appRole','user');
-    localStorage.setItem('studentName', finalUser.name);
+    await setDoc(doc(db, 'users', code), {
+      name, code, class: cls, group: grp,
+      time: new Date().toLocaleString('bn-BD'), timestamp: Date.now()
+    });
+    localStorage.setItem('studentName', name);
     localStorage.setItem('studentCode', code);
-    localStorage.setItem('studentClass', finalUser.class);
-    localStorage.setItem('studentGroup', finalUser.group);
-    updateRoleUI();
+    localStorage.setItem('studentClass', cls);
+    localStorage.setItem('studentGroup', grp);
     msg.style.color = 'green';
     msg.innerText = currentLang === 'en' ? '✅ Success!' : '✅ সফল!';
     setupRoutineNotificationListener();
-    setTimeout(() => { showPage('homeScreen'); updateRoleUI(); }, 600);
+    setTimeout(() => goToUserPage(), 600);
   } catch (e) { msg.innerText = '❌ ' + e.message; }
 };
 
@@ -1264,45 +1297,45 @@ window.loadLeaderboardFn = async function () {
   } catch (e) { ld.innerHTML = '<p style="color:red;">ব্যর্থ</p>'; }
 };
 
-window.loadDashboardFn = async function () {
-  const box=document.getElementById('dashboardContent'); if(!box) return;
-  box.innerHTML='<p style="text-align:center;padding:24px">ড্যাশবোর্ড লোড হচ্ছে…</p>';
-  let arr=[];
-  const code=localStorage.getItem('studentCode')||'';
-  try {
-    if(code) {
-      const snap=await getDocs(query(collection(db,'results'),where('code','==',code)));
-      snap.forEach(d=>arr.push(d.data()));
-      arr.sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));
-      try { localStorage.setItem('myResults',JSON.stringify(arr)); } catch(e) {}
-    }
-  } catch(e) { console.warn('Dashboard cloud history unavailable; using local history',e); }
-  if(!arr.length) arr=JSON.parse(localStorage.getItem('myResults')||'[]');
-  const total=arr.length; let earned=0, possible=0;
-  const bySubject={};
-  arr.forEach(r=>{
-    const m=Number(r.marks)||0, t=Number(r.total)||0; earned+=m; possible+=t;
-    const key=r.subject||'অন্যান্য'; if(!bySubject[key]) bySubject[key]={m:0,t:0,n:0};
-    bySubject[key].m+=m; bySubject[key].t+=t; bySubject[key].n++;
-  });
-  const avg=possible?Math.round(earned/possible*100):0;
-  const best=arr.reduce((v,r)=>Math.max(v,Number(r.total)>0?Number(r.marks)/Number(r.total)*100:0),0);
-  const unearned=Math.max(0,possible-earned);
-  const subjectRows=Object.entries(bySubject).sort((a,b)=>(b[1].t?b[1].m/b[1].t:0)-(a[1].t?a[1].m/a[1].t:0));
-  const recent=arr.slice().sort((a,b)=>(b.timestamp||0)-(a.timestamp||0)).slice(0,6);
-  box.innerHTML=`
-    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px">
-      <div style="background:linear-gradient(135deg,#dbeafe,#eff6ff);padding:16px;border-radius:15px;text-align:center"><div style="font-size:26px;font-weight:800;color:#1d4ed8">${total}</div><small style="color:#334155;font-weight:700">মোট পরীক্ষা</small></div>
-      <div style="background:linear-gradient(135deg,#dcfce7,#f0fdf4);padding:16px;border-radius:15px;text-align:center"><div style="font-size:26px;font-weight:800;color:#15803d">${avg}%</div><small style="color:#334155;font-weight:700">সামগ্রিক গড়</small></div>
-      <div style="background:linear-gradient(135deg,#fef3c7,#fffbeb);padding:16px;border-radius:15px;text-align:center"><div style="font-size:26px;font-weight:800;color:#b45309">${Math.round(best)}%</div><small style="color:#78350f;font-weight:700">সর্বোচ্চ স্কোর</small></div>
-      <div style="background:linear-gradient(135deg,#e0e7ff,#eef2ff);padding:16px;border-radius:15px;text-align:center"><div style="font-size:26px;font-weight:800;color:#4338ca">${earned}/${possible}</div><small style="color:#3730a3;font-weight:700">মোট প্রাপ্ত নম্বর</small></div>
+window.loadDashboardFn = function () {
+  const arr = JSON.parse(localStorage.getItem('myResults') || '[]');
+  const total = arr.length;
+  let tc = 0, tq = 0;
+  arr.forEach(r => { tc += r.marks; tq += r.total; });
+  const avg = tq ? Math.round((tc/tq)*100) : 0;
+  let best = 0;
+  arr.forEach(r => { const p = r.total > 0 ? (r.marks/r.total)*100 : 0; if (p > best) best = p; });
+  const wrong = Math.max(0, tq - tc); // Historical records do not store skipped counts separately.
+  document.getElementById('dashboardContent').innerHTML = `
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px;">
+      <div style="background:#e3f2fd; padding:15px; border-radius:12px; text-align:center;">
+         <h3 style="margin:0; color:#007bff; font-size:24px;">${total}</h3><small style="font-weight:bold; color:#555;">মোট পরীক্ষা</small>
+      </div>
+      <div style="background:#e8f5e9; padding:15px; border-radius:12px; text-align:center;">
+         <h3 style="margin:0; color:#28a745; font-size:24px;">${avg}%</h3><small style="font-weight:bold; color:#555;">গড়</small>
+      </div>
+      <div style="background:#fef08a; padding:15px; border-radius:12px; text-align:center; grid-column:span 2;">
+         <h3 style="margin:0; color:#b45309; font-size:24px;">${Math.round(best)}%</h3><small style="font-weight:bold; color:#555;">সর্বোচ্চ</small>
+      </div>
     </div>
-    <div style="background:white;padding:15px;border-radius:15px;margin-bottom:14px;border:1px solid #e2e8f0"><h4 style="margin:0 0 12px;text-align:center">নম্বরের সারাংশ</h4><div style="display:flex;justify-content:center"><canvas id="doughnutChart" style="max-height:190px;max-width:220px"></canvas></div><small style="display:block;text-align:center;color:#64748b">প্রাপ্ত নম্বর বনাম বাকি নম্বর</small></div>
-    <div style="background:white;padding:15px;border-radius:15px;margin-bottom:14px;border:1px solid #e2e8f0"><h4 style="margin:0 0 10px">📚 বিষয়ভিত্তিক পারফরম্যান্স</h4>${subjectRows.map(([name,v])=>{const pct=v.t?Math.round(v.m/v.t*100):0;return `<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><b>${esc(name)}</b><b>${pct}% (${v.n} পরীক্ষা)</b></div><div style="height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin-top:5px"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#2563eb,#06b6d4);border-radius:20px"></div></div></div>`}).join('')||'<p style="color:#64748b">এখনো বিষয়ভিত্তিক ফলাফল নেই।</p>'}</div>
-    <div style="background:white;padding:15px;border-radius:15px;border:1px solid #e2e8f0"><h4 style="margin:0 0 10px">🕘 সাম্প্রতিক পরীক্ষার ইতিহাস</h4>${recent.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f1f5f9"><div style="min-width:0"><b>${esc(r.subject||'পরীক্ষা')}</b><br><small style="color:#64748b">${esc(r.time||'')}</small></div><b style="white-space:nowrap;color:#0f766e">${Number(r.marks)||0}/${Number(r.total)||0}</b></div>`).join('')||'<p style="color:#64748b">এখনো কোনো পরীক্ষা দেওয়া হয়নি।</p>'}</div>`;
-  if(window._dashboardChart){try{window._dashboardChart.destroy()}catch(e){}}
-  if(total>0 && window.Chart && document.getElementById('doughnutChart')) {
-    window._dashboardChart=new Chart(document.getElementById('doughnutChart').getContext('2d'),{type:'doughnut',data:{labels:['প্রাপ্ত নম্বর','বাকি নম্বর'],datasets:[{data:[Math.max(0,earned),unearned],backgroundColor:['#10b981','#e2e8f0'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+    <div style="background:white;padding:15px;border-radius:12px;margin-bottom:12px;border:1px solid #eee;">
+      <h4 style="margin:0 0 10px;">📚 বিষয়ভিত্তিক পারফরম্যান্স</h4>
+      ${Object.entries(arr.reduce((o,r)=>{const k=r.subject||'অন্যান্য';o[k]=o[k]||{m:0,t:0,n:0};o[k].m+=Number(r.marks)||0;o[k].t+=Number(r.total)||0;o[k].n++;return o;},{})).map(([k,v])=>`<div style="margin:8px 0;"><div style="display:flex;justify-content:space-between;"><b>${esc(k)}</b><span>${v.t?Math.round(v.m/v.t*100):0}% · ${v.n} পরীক্ষা</span></div><div style="height:8px;background:#e5e7eb;border-radius:8px;overflow:hidden;"><div style="height:100%;width:${v.t?Math.min(100,Math.max(0,v.m/v.t*100)):0}%;background:#2563eb;"></div></div></div>`).join('') || '<p>এখনো ডেটা নেই</p>'}
+    </div>
+    <div style="background:white;padding:15px;border-radius:12px;margin-bottom:12px;border:1px solid #eee;">
+      <h4 style="margin:0 0 10px;">🕘 পরীক্ষার ইতিহাস</h4>
+      ${arr.slice().sort((a,b)=>(b.timestamp||0)-(a.timestamp||0)).slice(0,10).map(r=>`<div style="padding:9px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:8px;"><div><b>${esc(r.subject||'পরীক্ষা')}</b><br><small>${esc(r.date||r.time||'')}</small></div><b>${Number(r.marks)||0}/${Number(r.total)||0}</b></div>`).join('') || '<p>এখনো কোনো পরীক্ষা দেওয়া হয়নি।</p>'}
+    </div>
+    <div style="background:white; padding:15px; border-radius:12px; margin-bottom:20px; border:1px solid #eee;">
+       <h4 style="margin-top:0; text-align:center; color:#333;">সঠিক বনাম ভুল</h4>
+       <div style="display:flex; justify-content:center;"><canvas id="doughnutChart" style="max-height:200px; max-width:200px;"></canvas></div>
+    </div>`;
+  if (total > 0 && window.Chart) {
+    new Chart(document.getElementById('doughnutChart').getContext('2d'), {
+      type: 'doughnut',
+      data: { labels: ['সঠিক', 'ভুল'], datasets: [{ data: [tc, wrong], backgroundColor: ['#10b981', '#ef4444'], borderWidth: 0 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+    });
   }
 };
 
@@ -1641,7 +1674,7 @@ window.showAdminPage = function(pageId) {
       <div style="background:white;padding:15px;border-radius:12px;margin-bottom:12px;">
         <h4 style="margin:0 0 10px;color:#28a745;">📝 MCQ প্রশ্ন</h4>
         <select id="adminClass" onchange="updateAdminSubjects()" style="width:100%;padding:10px;margin-bottom:6px;border:1px solid #ddd;border-radius:8px;"><option value="HSC">HSC</option><option value="SSC">SSC</option></select>
-        <select id="adminGroup" style="width:100%;padding:10px;margin-bottom:6px;border:1px solid #ddd;border-radius:8px;"><option value="Science">Science</option><option value="Arts">Arts</option><option value="Commerce">Commerce</option></select>
+        <select id="adminGroup" onchange="updateAdminSubjects()" style="width:100%;padding:10px;margin-bottom:6px;border:1px solid #ddd;border-radius:8px;"><option value="Science">Science</option><option value="Arts">Arts</option><option value="Commerce">Commerce</option></select>
         <select id="subjectSelect" style="width:100%;padding:10px;margin-bottom:6px;border:1px solid #ddd;border-radius:8px;"><option>লোড...</option></select>
         <select id="difficultySelect" style="width:100%;padding:10px;margin-bottom:6px;border:1px solid #ddd;border-radius:8px;"><option value="Easy">Easy</option><option value="Medium" selected>Medium</option><option value="Hard">Hard</option></select>
         <textarea id="qText" placeholder="প্রশ্ন *" style="width:100%;padding:10px;margin-bottom:6px;border:1px solid #ddd;border-radius:8px;min-height:60px;"></textarea>
@@ -1743,9 +1776,10 @@ window.showAdminPage = function(pageId) {
     reportsBox: { title: '🚩 রিপোর্ট', html: `<div id="reportsList">লোড...</div>` },
     noticeBox: { title: '📢 নোটিশ', html: `
       <div style="background:white;padding:15px;border-radius:12px;">
-        <h4>সাধারণ নোটিশ</h4><textarea id="noticeInput" placeholder="নোটিশ..." style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;min-height:90px;"></textarea>
-        <h4>Routine Exam-এ নির্বাচিত নয় এমন User-দের নোটিশ</h4><textarea id="nonSelectedNoticeInput" placeholder="শুধু non-selected user-দের জন্য বার্তা..." style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;min-height:90px;"></textarea>
-        <button onclick="saveNonSelectedNoticeFn()" style="width:100%;padding:10px;margin-top:8px;background:#7c3aed;color:white;border:0;border-radius:8px;font-weight:bold;">Non-selected Notice সেভ</button>
+        <textarea id="noticeInput" placeholder="নোটিশ..." style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;min-height:120px;"></textarea>
+        <h4 style="margin:14px 0 6px;color:#b45309;">🚫 নির্বাচিত নয় এমন শিক্ষার্থীদের জন্য নোটিশ</h4>
+        <textarea id="nonSelectedNoticeInput" placeholder="যাদের এই রুটিন পরীক্ষায় নির্বাচন করা হয়নি, তারা পরীক্ষায় চাপ দিলে এই বার্তা দেখবে..." style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;min-height:90px;"></textarea>
+        <button onclick="saveNonSelectedNoticeFn()" style="width:100%;padding:12px;margin-top:8px;background:#b45309;color:white;border:none;border-radius:8px;font-weight:bold;">নির্বাচিত নয় নোটিশ সেভ</button>
         <button onclick="saveNoticeFn()" style="width:100%;padding:12px;margin-top:10px;background:#ea580c;color:white;border:none;border-radius:8px;font-weight:bold;">সেভ ✅</button>
         <button onclick="clearNoticeFn()" style="width:100%;padding:10px;margin-top:6px;background:#ef4444;color:white;border:none;border-radius:8px;font-weight:bold;">মুছুন 🗑️</button>
       </div>` },
@@ -1776,7 +1810,7 @@ window.showAdminPage = function(pageId) {
   if (pageId === 'usersBox') loadUsersFn();
   if (pageId === 'notesBox') loadNotesFn();
   if (pageId === 'reportsBox') loadReportsFn();
-  if (pageId === 'noticeBox') loadNoticeFn();
+  if (pageId === 'noticeBox') { loadNoticeFn(); loadNonSelectedNoticeFn(); }
   if (pageId === 'addBox') { if (window.updateAdminSubjects) window.updateAdminSubjects(); }
 };
 
@@ -1786,8 +1820,8 @@ window.updateAdminSubjects = function() {
   const ss = document.getElementById('subjectSelect');
   if (!ss) return;
   const subjects = {
-    HSC: { Science: ['Physics','Chemistry','Biology','Higher Math','ICT','English','Bangla'], Arts: ['History','Geography','Civics','Logic','Islamic History','English','Bangla'], Commerce: ['Accounting','Business Organization & Management','Finance, Banking & Insurance','ICT','GK','English','Bangla'] },
-    SSC: { Science: ['Physics','Chemistry','Biology','Higher Math','Math','ICT','English','Bangla'], Arts: ['History','Geography','Civics','English','Bangla'], Commerce: ['Accounting','Business Entrepreneurship','Finance & Banking','ICT','English','Bangla'] }
+    HSC: { Science: ['Physics','Chemistry','Biology','Higher Math','ICT','English','Bangla'], Arts: ['History','Geography','Civics','Logic','Islamic History','English','Bangla'], Commerce: ['Accounting','Business Organization & Management','Finance, Banking & Insurance','ICT','English','Bangla','General Knowledge'] },
+    SSC: { Science: ['Physics','Chemistry','Biology','Higher Math','Math','ICT','English','Bangla'], Arts: ['History','Geography','Civics','English','Bangla'], Commerce: ['Accounting','Business Entrepreneurship','Finance & Banking','ICT','English','Bangla','General Knowledge'] }
   };
   const arr = (subjects[cls] && subjects[cls][grp]) || ['Physics','Chemistry','Biology','Math','English','Bangla'];
   ss.innerHTML = arr.map(s => `<option value="${s}">${s}</option>`).join('');
@@ -2431,9 +2465,8 @@ window.deleteReportFn = async function(id) {
   try { await deleteDoc(doc(db, 'reports', id)); loadReportsFn(); checkAdminNotifications(); } catch (e) {}
 };
 window.loadNoticeFn = async function() {
-  try { const s = await getDoc(doc(db, 'settings', 'notice')); if (s.exists() && s.data().text) document.getElementById('noticeInput').value = s.data().text; const ns = await getDoc(doc(db,'settings','nonSelectedNotice')); if(ns.exists()) document.getElementById('nonSelectedNoticeInput').value = ns.data().text || ''; } catch (e) {}
+  try { const s = await getDoc(doc(db, 'settings', 'notice')); if (s.exists() && s.data().text) document.getElementById('noticeInput').value = s.data().text; } catch (e) {}
 };
-window.saveNonSelectedNoticeFn = async function() { const text = document.getElementById('nonSelectedNoticeInput').value.trim(); try { await setDoc(doc(db,'settings','nonSelectedNotice'),{text,updatedAt:Date.now()}); showToast('Non-selected notice saved','success'); } catch(e) { showToast('Save failed: '+e.message,'error'); } };
 window.saveNoticeFn = async function() {
   const text = document.getElementById('noticeInput').value.trim();
   try {
@@ -2441,6 +2474,15 @@ window.saveNoticeFn = async function() {
     showToast('সেভ ✅', 'success');
     if (text) { document.getElementById('noticeText').innerText = text; document.getElementById('noticeBoard').style.display = 'block'; }
   } catch (e) { showToast('ব্যর্থ', 'error'); }
+};
+
+window.loadNonSelectedNoticeFn = async function() {
+  try { const s = await getDoc(doc(db, 'settings', 'nonSelectedRoutineNotice')); const el = document.getElementById('nonSelectedNoticeInput'); if (el && s.exists()) el.value = s.data().text || ''; } catch(e) {}
+};
+window.saveNonSelectedNoticeFn = async function() {
+  const text = (document.getElementById('nonSelectedNoticeInput')?.value || '').trim();
+  try { await setDoc(doc(db, 'settings', 'nonSelectedRoutineNotice'), { text, updatedAt: Date.now() }); showToast('নির্বাচিত নয় নোটিশ সেভ হয়েছে', 'success'); }
+  catch(e) { showToast('সেভ হয়নি: ' + e.message, 'error'); }
 };
 window.clearNoticeFn = function() {
   if (!confirm('মুছবেন?')) return;
@@ -2712,8 +2754,8 @@ async function renderRoutineList(body) {
         <h4 style="margin:0 0 4px;color:#8b5cf6;">${esc(ex.title || ex.subject)}</h4>
         <small style="color:#666;">${esc(ex.class)} - ${esc(ex.group)} | ${esc(ex.subject)}</small><br>
         <small style="color:#999;">${ex.questions.length} প্রশ্ন • ${ex.examDuration} মিনিট • <b style="color:${sc};">${st}</b></small>
+        <button onclick="manageRoutineUsers('${ex._id}')" style="width:100%;padding:9px;margin-top:8px;background:#0ea5e9;color:white;border:0;border-radius:8px;font-weight:bold;">👥 পরীক্ষার্থী নির্বাচন / পরিবর্তন</button>
         <div style="display:flex;gap:5px;margin-top:8px;">
-          <button onclick="manageRoutineUsers('${ex._id}')" style="flex:1;padding:8px;background:#7c3aed;color:white;border:none;border-radius:6px;font-weight:bold;font-size:12px;">👥 Select User</button>
           <button onclick="viewRoutineResults('${ex._id}')" style="flex:1;padding:8px;background:#0ea5e9;color:white;border:none;border-radius:6px;font-weight:bold;font-size:12px;">📊 ফলাফল</button>
           <button onclick="openRoutineEditModal('${ex._id}')" style="padding:8px 12px;background:#f59e0b;color:white;border:none;border-radius:6px;font-weight:bold;font-size:12px;">✏️ এডিট</button>
           <button onclick="deleteRoutineExam('${ex._id}')" style="padding:8px 12px;background:#ef4444;color:white;border:none;border-radius:6px;font-weight:bold;font-size:12px;">🗑️</button>
@@ -2806,43 +2848,6 @@ window.deleteRoutineExam = async function(id) {
     checkRoutineDot();
   } catch (e) { showToast('ব্যর্থ', 'error'); }
 };
-window.manageRoutineUsers = async function(examId) {
-  try {
-    const exSnap = await getDoc(doc(db,'routine_exams',examId));
-    if (!exSnap.exists()) { showToast('Routine exam পাওয়া যায়নি','error'); return; }
-    const ex = exSnap.data();
-    const userSnap = await getDocs(collection(db,'users'));
-    const users=[]; userSnap.forEach(d=>{ const u=d.data(); users.push({code:d.id,name:u.name||d.id,group:u.group||'Science',cls:u.class||'HSC'}); });
-    users.sort((a,b)=>a.name.localeCompare(b.name));
-    const allExamSnap = await getDocs(collection(db,'routine_exams'));
-    let allowed = Array.isArray(ex.allowedUsers) ? ex.allowedUsers : [];
-    const overlay=document.createElement('div'); overlay.id='routineUserPicker'; overlay.className='modal'; overlay.style.display='flex';
-    overlay.innerHTML=`<div class="modal-content" style="max-width:480px"><h3>👥 Routine Exam User Selection</h3><p><b>${esc(ex.title||ex.subject)}</b> — ${esc(ex.class)} / ${esc(ex.group)}</p><input id="routineUserSearch" class="search-box" placeholder="নাম বা কোড খুঁজুন"><div style="display:flex;gap:8px;margin:8px 0"><button type="button" onclick="document.querySelectorAll('.routine-user-check').forEach(x=>x.checked=true)">সব Select</button><button type="button" onclick="document.querySelectorAll('.routine-user-check').forEach(x=>x.checked=false)">সব বাদ</button></div><div id="routineUserChoices" style="max-height:45vh;overflow:auto">${users.map(u=>`<label class="routine-user-row" style="display:flex;gap:10px;align-items:center;padding:9px;border-bottom:1px solid #eee"><input class="routine-user-check" type="checkbox" value="${esc(u.code)}" ${allowed.includes(u.code)?'checked':''}><span><b>${esc(u.name)}</b><br><small>${esc(u.code)} • ${esc(u.cls)} - ${esc(u.group)}</small></span></label>`).join('')||'<p>কোনো User পাওয়া যায়নি</p>'}</div><button onclick="saveRoutineUsers('${examId}')" style="width:100%;padding:12px;margin-top:12px;background:#16a34a;color:white;border:0;border-radius:9px;font-weight:bold">Save Selection</button><button onclick="document.getElementById('routineUserPicker').remove()" style="width:100%;padding:10px;margin-top:6px">Cancel</button></div>`;
-    document.body.appendChild(overlay);
-    document.getElementById('routineUserSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.routine-user-row').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'flex':'none');});
-  } catch(e) { showToast('User list load failed: '+e.message,'error'); }
-};
-window.saveRoutineUsers = async function(examId) {
-  const selected=Array.from(document.querySelectorAll('.routine-user-check:checked')).map(x=>x.value);
-  try {
-    const target=await getDoc(doc(db,'routine_exams',examId)); if(!target.exists()) return;
-    const data=target.data(); const snap=await getDocs(collection(db,'routine_exams')); const batch=writeBatch(db);
-    snap.forEach(d=>{const v=d.data(); if((data.examGroupId && v.examGroupId===data.examGroupId) || d.id===examId) batch.update(d.ref,{allowedUsers:selected,allowedUsersUpdatedAt:Date.now()});});
-    await batch.commit(); document.getElementById('routineUserPicker')?.remove(); showToast(`${selected.length} জন User নির্বাচিত হয়েছে`,'success');
-  } catch(e) { showToast('Save failed: '+e.message,'error'); }
-};
-async function routineUserIsAllowed(examId, code) {
-  const s=await getDoc(doc(db,'routine_exams',examId)); if(!s.exists()) return false;
-  const a=s.data().allowedUsers;
-  // Legacy exams without an allow-list remain available to preserve existing behavior.
-  return !Array.isArray(a) || a.includes(code);
-}
-async function showNonSelectedRoutineNotice() {
-  try { const n=await getDoc(doc(db,'settings','nonSelectedNotice')); const msg=n.exists()?(n.data().text||'এই Routine Exam দেওয়ার জন্য Admin আপনাকে নির্বাচন করেননি।'):'';
-    alert(msg || 'এই Routine Exam দেওয়ার জন্য Admin আপনাকে নির্বাচন করেননি।');
-  } catch(e) { alert('এই Routine Exam দেওয়ার জন্য Admin আপনাকে নির্বাচন করেননি।'); }
-}
-
 window.viewRoutineResults = async function(examId) {
   showPage('adminSubPage');
   const content = document.getElementById('adminSubContent');
@@ -2901,6 +2906,29 @@ window.publishRoutineResult = async function(examId) {
   } catch (e) { showToast('ব্যর্থ', 'error'); }
 };
 
+window.manageRoutineUsers = async function(examId) {
+  try {
+    const [examSnap, usersSnap] = await Promise.all([getDoc(doc(db, 'routine_exams', examId)), getDocs(collection(db, 'users'))]);
+    if (!examSnap.exists()) return showToast('পরীক্ষাটি পাওয়া যায়নি', 'error');
+    const ex = examSnap.data();
+    const users = []; usersSnap.forEach(d => { const u=d.data(); if ((u.class||'HSC') === ex.class && (u.group||'Science') === ex.group) users.push({code:d.id, name:u.name||d.id}); });
+    users.sort((a,b)=>a.name.localeCompare(b.name));
+    const selected = new Set(Array.isArray(ex.allowedUsers) ? ex.allowedUsers : users.map(u=>u.code));
+    const modal = document.createElement('div'); modal.className='modal'; modal.style.display='flex'; modal.id='routineUsersModal';
+    modal.innerHTML = `<div class="modal-content"><h3>👥 পরীক্ষার্থী নির্বাচন</h3><p>${esc(ex.title||ex.subject)} — ${esc(ex.group)}</p><div style="display:flex;gap:8px;margin-bottom:10px;"><button id="rtSelectAll" style="flex:1;padding:8px;background:#0ea5e9;color:white;border:0;border-radius:8px;">সব নির্বাচন</button><button id="rtSelectNone" style="flex:1;padding:8px;background:#64748b;color:white;border:0;border-radius:8px;">সব বাদ</button></div><div id="rtUserChoices" style="max-height:45vh;overflow:auto;">${users.map(u=>`<label style="display:flex;gap:8px;padding:8px;border-bottom:1px solid #eee;"><input type="checkbox" value="${esc(u.code)}" ${selected.has(u.code)?'checked':''}><span>${esc(u.name)} <small>(${esc(u.code)})</small></span></label>`).join('') || 'এই গ্রুপে কোনো ইউজার নেই।'}</div><button id="rtSaveUsers" style="width:100%;padding:12px;margin-top:12px;background:#16a34a;color:white;border:0;border-radius:8px;font-weight:bold;">নির্বাচন সেভ</button><button onclick="document.getElementById('routineUsersModal')?.remove()" style="width:100%;padding:10px;margin-top:6px;">বন্ধ</button></div>`;
+    document.body.appendChild(modal);
+    modal.querySelector('#rtSelectAll').onclick=()=>modal.querySelectorAll('#rtUserChoices input').forEach(x=>x.checked=true);
+    modal.querySelector('#rtSelectNone').onclick=()=>modal.querySelectorAll('#rtUserChoices input').forEach(x=>x.checked=false);
+    modal.querySelector('#rtSaveUsers').onclick=async()=>{ const codes=Array.from(modal.querySelectorAll('#rtUserChoices input:checked')).map(x=>x.value); await updateDoc(doc(db,'routine_exams',examId),{allowedUsers:codes, accessUpdatedAt:Date.now()}); modal.remove(); showToast(`${codes.length} জন নির্বাচিত হয়েছে`, 'success'); };
+  } catch(e) { showToast('ইউজার তালিকা লোড হয়নি: '+e.message,'error'); }
+};
+
+window.showNonSelectedRoutineNotice = async function() {
+  let message = 'এই রুটিন পরীক্ষার জন্য অ্যাডমিন তোমাকে নির্বাচন করেনি।';
+  try { const snap=await getDoc(doc(db,'settings','nonSelectedRoutineNotice')); if(snap.exists() && snap.data().text) message=snap.data().text; } catch(e) {}
+  const modal=document.createElement('div'); modal.className='modal'; modal.style.display='flex'; modal.innerHTML=`<div class="modal-content"><h3 style="color:#b45309;">🔒 রুটিন পরীক্ষা</h3><p style="white-space:pre-wrap;">${esc(message)}</p><button onclick="this.closest('.modal').remove()" style="width:100%;padding:11px;background:#2563eb;color:white;border:0;border-radius:8px;">ঠিক আছে</button></div>`; document.body.appendChild(modal);
+};
+
 window.showRoutineListForUser = function() {
   const code = localStorage.getItem('studentCode');
   if (!code) { showPage('registerScreen'); return; }
@@ -2924,6 +2952,7 @@ async function loadRoutineListForUser() {
       const st = now < ex.startTime ? 'upcoming' : now > ex.endTime ? 'ended' : 'active';
       const sb = st === 'active' ? '<span class="routine-window-badge routine-active-badge">🟢 চলছে</span>' : st === 'ended' ? '<span class="routine-window-badge routine-ended-badge">🔴 শেষ</span>' : '<span class="routine-window-badge routine-upcoming-badge">🟡 আসন্ন</span>';
       const att = localStorage.getItem('routineAttended_' + ex._id) === '1';
+      const allowed = !Array.isArray(ex.allowedUsers) || ex.allowedUsers.includes(code);
       h += `<div class="routine-card">
         <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:6px;">
           <div style="flex:1;"><h3 style="margin:0 0 4px;color:#8b5cf6;">${esc(ex.title)}</h3><small style="color:#666;">${esc(ex.subject)}</small></div>${sb}
@@ -2932,7 +2961,7 @@ async function loadRoutineListForUser() {
           <div>🕐 <b>${formatDateTime(ex.startTime)}</b> → <b>${formatDateTime(ex.endTime)}</b></div>
           <div>⏱️ ${ex.examDuration} মিনিট • ${ex.questions.length} প্রশ্ন</div>
         </div>
-        ${st === 'active' && !att ? `<button onclick="startRoutineExamForUser('${ex._id}')" style="width:100%;padding:12px;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:white;border:none;border-radius:8px;font-weight:bold;font-size:15px;">▶️ শুরু করুন</button>` : att ? `<button onclick="showRoutineResultForUser('${ex._id}')" style="width:100%;padding:12px;background:#0ea5e9;color:white;border:none;border-radius:8px;font-weight:bold;font-size:15px;">📊 ফলাফল</button>` : `<button disabled style="width:100%;padding:12px;background:#ccc;color:#666;border:none;border-radius:8px;font-weight:bold;font-size:15px;">${st === 'ended' ? '❌ শেষ' : '⏳ আসেনি'}</button>`}
+        ${!allowed ? `<button onclick="showNonSelectedRoutineNotice()" style="width:100%;padding:12px;background:#b45309;color:white;border:none;border-radius:8px;font-weight:bold;font-size:15px;">🔒 পরীক্ষার জন্য নির্বাচিত নও</button>` : st === 'active' && !att ? `<button onclick="startRoutineExamForUser('${ex._id}')" style="width:100%;padding:12px;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:white;border:none;border-radius:8px;font-weight:bold;font-size:15px;">▶️ শুরু করুন</button>` : att ? `<button onclick="showRoutineResultForUser('${ex._id}')" style="width:100%;padding:12px;background:#0ea5e9;color:white;border:none;border-radius:8px;font-weight:bold;font-size:15px;">📊 ফলাফল</button>` : `<button disabled style="width:100%;padding:12px;background:#ccc;color:#666;border:none;border-radius:8px;font-weight:bold;font-size:15px;">${st === 'ended' ? '❌ শেষ' : '⏳ আসেনি'}</button>`}
       </div>`;
     });
     ld.innerHTML = h;
@@ -2943,8 +2972,8 @@ window.startRoutineExamForUser = async function(examId) {
     const snap = await getDoc(doc(db, 'routine_exams', examId));
     if (!snap.exists()) { showToast('পাওয়া যায়নি', 'error'); return; }
     const ex = snap.data(); ex._id = examId;
-    const studentCode = localStorage.getItem('studentCode');
-    if (!studentCode || (Array.isArray(ex.allowedUsers) && !ex.allowedUsers.includes(studentCode))) { await showNonSelectedRoutineNotice(); return; }
+    const currentCode = localStorage.getItem('studentCode');
+    if (Array.isArray(ex.allowedUsers) && !ex.allowedUsers.includes(currentCode)) { showNonSelectedRoutineNotice(); return; }
     if (!Array.isArray(ex.questions) || ex.questions.length === 0) {
       showToast('এই পরীক্ষায় প্রশ্ন নেই।', 'error'); return;
     }
@@ -3173,8 +3202,8 @@ window.checkRoutineDot = async function() {
 window.__SIMPLE_EXAM_APP_READY__ = true;
 fetchNotice().catch(e => { console.error('Notice load failed:', e); });
 loadAll().catch(e => { console.error('Initial data load failed:', e); showToast('ডেটা লোড হয়নি। ইন্টারনেট/Firestore Rules চেক করুন।', 'error', 5000); });
-if (localStorage.getItem('appRole') === 'user' && localStorage.getItem('studentCode')) { showPage('homeScreen'); updateRoleUI(); } else if (!auth.currentUser) { showPage('authChoiceScreen'); }
-if (localStorage.getItem('appRole') === 'admin' && auth.currentUser?.email === ADMIN_EMAIL) { showPage('homeScreen'); updateRoleUI(); window.loadAdminDashboardFn?.(); }
+if (localStorage.getItem('studentCode')) showPage('homeScreen');
+else if (!auth.currentUser) showPage('loginGate');
 setInterval(() => {
   if (localStorage.getItem('studentCode')) checkUserNotifications(localStorage.getItem('studentCode'));
   checkRoutineDot();
