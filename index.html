@@ -181,7 +181,7 @@
     <h2 id="homeMenuTitle" style="margin:0 0 12px">আমার মেনু</h2>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
       <button id="menuUserBtn" onclick="goToUserPage()" style="display:none;padding:12px 14px;border:none;border-radius:12px;background:#3b82f6;color:white;font-weight:bold;flex:1 1 45%">👨‍🎓 ইউজার</button>
-      <button onclick="goToAdminLoginPage()" style="display:none;padding:12px 14px;border:none;border-radius:12px;background:#ef4444;color:white;font-weight:bold;flex:1 1 45%; position:relative;"><span id="menuAdminText">🔐 অ্যাডমিন</span> <span id="adminBadge" class="notif-badge" style="display:none;">0</span></button>
+      <button id="menuAdminBtn" onclick="goToAdminPage()" style="display:none;padding:12px 14px;border:none;border-radius:12px;background:#ef4444;color:white;font-weight:bold;flex:1 1 45%;position:relative;"><span id="menuAdminText">🔐 অ্যাডমিন</span> <span id="adminBadge" class="notif-badge" style="display:none;">0</span></button>
       <button id="menuVocabBtn" onclick="showVocabularyHome()" style="padding:12px 14px;border:none;border-radius:12px;background:#10b981;color:white;font-weight:bold;flex:1 1 45%">📖 ভোকেবুলারি</button>
       <button id="menuLeaderboardBtn" onclick="showLeaderboardPage()" style="padding:12px 14px;border:none;border-radius:12px;background:#f59e0b;color:white;font-weight:bold;flex:1 1 45%">🏆 লিডারবোর্ড</button>
       <button id="menuProfileBtn" onclick="showProfilePage()" style="padding:12px 14px;border:none;border-radius:12px;background:#0ea5e9;color:white;font-weight:bold;flex:1 1 45%">👤 প্রোফাইল</button>
@@ -668,6 +668,13 @@ window.showPage = function(pageId) {
 };
 
 window.showLoginGate = function() { showPage('loginGate'); };
+window.syncHomeRoleUI = function() {
+  const isAdmin = !!auth.currentUser && (auth.currentUser.email || '').toLowerCase() === ADMIN_EMAIL;
+  const adminBtn = document.getElementById('menuAdminBtn');
+  const userBtn = document.getElementById('menuUserBtn');
+  if (adminBtn) adminBtn.style.display = isAdmin ? 'block' : 'none';
+  if (userBtn) userBtn.style.display = isAdmin ? 'none' : 'block';
+};
 window.goHome = function() {
   if (localStorage.getItem('studentCode') || (auth.currentUser && (auth.currentUser.email || '').toLowerCase() === ADMIN_EMAIL)) showPage('homeScreen');
   else showPage('loginGate');
@@ -691,6 +698,7 @@ window.loginStudent = async function() {
     msg.textContent = '';
     document.getElementById('studentLoginCode').value = '';
     showPage('homeScreen');
+    syncHomeRoleUI();
     showToast('সফলভাবে Login হয়েছে।', 'success');
   } catch (e) { msg.textContent = 'Login failed: ' + (e.message || 'আবার চেষ্টা করুন'); }
 };
@@ -710,7 +718,7 @@ window.goToUserPage = function() {
   if (banner) banner.style.display = resume && resume.active ? 'block' : 'none';
 };
 window.goToAdminLoginPage = function() { showPage('adminLoginScreen'); };
-window.goToAdminPage = function() { if (auth.currentUser && (auth.currentUser.email || '').toLowerCase() === ADMIN_EMAIL) showPage('adminPanel'); else showPage('adminLoginScreen'); };
+window.goToAdminPage = function() { if (auth.currentUser && (auth.currentUser.email || '').toLowerCase() === ADMIN_EMAIL) { showPage('adminPanel'); window.loadAdminDashboardFn(); checkAdminNotifications(); } else showPage('adminLoginScreen'); };
 window.showDashboardPage = function() { showPage('dashboardScreen'); window.loadDashboardFn(); };
 window.showLeaderboardPage = function() { showPage('leaderboardScreen'); window.loadLeaderboardFn(); };
 
@@ -808,8 +816,8 @@ window.doLogin = async function() {
       return;
     }
     localStorage.setItem('isAdmin', '1');
-    showPage('adminPanel');
-    window.loadAdminDashboardFn();
+    showPage('homeScreen');
+    syncHomeRoleUI();
     checkAdminNotifications();
   } catch (e) { msg.innerText = '❌ Login failed: ' + (e.message || 'আবার চেষ্টা করুন'); }
 };
@@ -823,9 +831,11 @@ onAuthStateChanged(auth, (user) => {
   const validAdmin = !!user && (user.email || '').toLowerCase() === ADMIN_EMAIL;
   if (validAdmin) {
     localStorage.setItem('isAdmin', '1');
-    if (currentActivePage === 'loginGate' || currentActivePage === 'homeScreen' || currentActivePage === 'adminLoginScreen') {
-      showPage('adminPanel'); window.loadAdminDashboardFn(); checkAdminNotifications();
+    if (currentActivePage === 'loginGate' || currentActivePage === 'adminLoginScreen') {
+      showPage('homeScreen');
     }
+    syncHomeRoleUI();
+    if (currentActivePage === 'adminPanel') { window.loadAdminDashboardFn(); checkAdminNotifications(); }
   } else {
     localStorage.removeItem('isAdmin');
     if (user) signOut(auth).catch(()=>{});
@@ -2512,6 +2522,7 @@ window.showRoutineAdmin = async function() {
     <div class="routine-sub-tab">
       <button class="active" onclick="routineAdminTab('create', this)">➕ নতুন পরীক্ষা</button>
       <button onclick="routineAdminTab('list', this)">📋 সব পরীক্ষা</button>
+      <button onclick="routineAdminTab('audience', this)">👥 Select User</button>
       <button onclick="routineAdminTab('download', this)">📥 রেজাল্ট ডাউনলোড</button>
     </div>
     <div id="routineAdminBody"></div>`;
@@ -2524,6 +2535,7 @@ window.routineAdminTab = function(tab, btn) {
   if (!body) return;
   if (tab === 'create') renderRoutineCreateForm(body);
   else if (tab === 'list') renderRoutineList(body);
+  else if (tab === 'audience') renderRoutineAudienceList(body);
   else if (tab === 'download') {
     body.innerHTML = `
       <div class="setup-step">
@@ -2738,6 +2750,26 @@ window.startRoutineExamCreate = async function() {
     checkRoutineDot(); routineAdminTab('list');
   } catch (e) { showToast('ব্যর্থ: ' + e.message, 'error'); }
 };
+async function renderRoutineAudienceList(body) {
+  body.innerHTML = 'লোড হচ্ছে...';
+  try {
+    const snap = await getDocs(collection(db, 'routine_exams'));
+    const exams = [];
+    snap.forEach(d => { const x=d.data(); x._id=d.id; exams.push(x); });
+    exams.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    if (!exams.length) { body.innerHTML = '<p style="text-align:center;color:#64748b;padding:24px;">আগে একটি Routine Exam তৈরি করুন।</p>'; return; }
+    body.innerHTML = exams.map(ex => {
+      const count = Array.isArray(ex.allowedUsers) ? ex.allowedUsers.length : 'সবাই (পুরোনো পরীক্ষা)';
+      return `<div style="background:white;padding:14px;border-radius:12px;margin-bottom:10px;border:1px solid #e5e7eb;">
+        <b style="color:#6d28d9;">${esc(ex.title || ex.subject || 'Routine Exam')}</b><br>
+        <small style="color:#64748b;">${esc(ex.class || '')} • ${esc(ex.group || '')} • ${esc(ex.subject || '')}</small><br>
+        <small style="display:block;margin:7px 0;color:#475569;">নির্বাচিত ইউজার: ${count}</small>
+        <button onclick="manageRoutineUsers('${ex._id}')" style="width:100%;padding:11px;background:#0ea5e9;color:white;border:0;border-radius:8px;font-weight:bold;">👥 Select User / নির্বাচন পরিবর্তন</button>
+      </div>`;
+    }).join('');
+  } catch(e) { body.innerHTML = `<p style="color:red;">ইউজার নির্বাচন লোড হয়নি: ${esc(e.message)}</p>`; }
+}
+
 async function renderRoutineList(body) {
   body.innerHTML = 'লোড...';
   try {
@@ -2911,11 +2943,11 @@ window.manageRoutineUsers = async function(examId) {
     const [examSnap, usersSnap] = await Promise.all([getDoc(doc(db, 'routine_exams', examId)), getDocs(collection(db, 'users'))]);
     if (!examSnap.exists()) return showToast('পরীক্ষাটি পাওয়া যায়নি', 'error');
     const ex = examSnap.data();
-    const users = []; usersSnap.forEach(d => { const u=d.data(); if ((u.class||'HSC') === ex.class && (u.group||'Science') === ex.group) users.push({code:d.id, name:u.name||d.id}); });
+    const users = []; usersSnap.forEach(d => { const u=d.data(); users.push({code:d.id, name:u.name||d.id, cls:u.class||'HSC', group:u.group||'Science'}); });
     users.sort((a,b)=>a.name.localeCompare(b.name));
     const selected = new Set(Array.isArray(ex.allowedUsers) ? ex.allowedUsers : users.map(u=>u.code));
     const modal = document.createElement('div'); modal.className='modal'; modal.style.display='flex'; modal.id='routineUsersModal';
-    modal.innerHTML = `<div class="modal-content"><h3>👥 পরীক্ষার্থী নির্বাচন</h3><p>${esc(ex.title||ex.subject)} — ${esc(ex.group)}</p><div style="display:flex;gap:8px;margin-bottom:10px;"><button id="rtSelectAll" style="flex:1;padding:8px;background:#0ea5e9;color:white;border:0;border-radius:8px;">সব নির্বাচন</button><button id="rtSelectNone" style="flex:1;padding:8px;background:#64748b;color:white;border:0;border-radius:8px;">সব বাদ</button></div><div id="rtUserChoices" style="max-height:45vh;overflow:auto;">${users.map(u=>`<label style="display:flex;gap:8px;padding:8px;border-bottom:1px solid #eee;"><input type="checkbox" value="${esc(u.code)}" ${selected.has(u.code)?'checked':''}><span>${esc(u.name)} <small>(${esc(u.code)})</small></span></label>`).join('') || 'এই গ্রুপে কোনো ইউজার নেই।'}</div><button id="rtSaveUsers" style="width:100%;padding:12px;margin-top:12px;background:#16a34a;color:white;border:0;border-radius:8px;font-weight:bold;">নির্বাচন সেভ</button><button onclick="document.getElementById('routineUsersModal')?.remove()" style="width:100%;padding:10px;margin-top:6px;">বন্ধ</button></div>`;
+    modal.innerHTML = `<div class="modal-content"><h3>👥 পরীক্ষার্থী নির্বাচন</h3><p>${esc(ex.title||ex.subject)} — ${esc(ex.group)}</p><div style="display:flex;gap:8px;margin-bottom:10px;"><button id="rtSelectAll" style="flex:1;padding:8px;background:#0ea5e9;color:white;border:0;border-radius:8px;">সব নির্বাচন</button><button id="rtSelectNone" style="flex:1;padding:8px;background:#64748b;color:white;border:0;border-radius:8px;">সব বাদ</button></div><div id="rtUserChoices" style="max-height:45vh;overflow:auto;">${users.map(u=>`<label style="display:flex;gap:8px;padding:8px;border-bottom:1px solid #eee;"><input type="checkbox" value="${esc(u.code)}" ${selected.has(u.code)?'checked':''}><span>${esc(u.name)} <small>(${esc(u.code)} • ${esc(u.cls)} / ${esc(u.group)})</small></span></label>`).join('') || 'এই গ্রুপে কোনো ইউজার নেই।'}</div><button id="rtSaveUsers" style="width:100%;padding:12px;margin-top:12px;background:#16a34a;color:white;border:0;border-radius:8px;font-weight:bold;">নির্বাচন সেভ</button><button onclick="document.getElementById('routineUsersModal')?.remove()" style="width:100%;padding:10px;margin-top:6px;">বন্ধ</button></div>`;
     document.body.appendChild(modal);
     modal.querySelector('#rtSelectAll').onclick=()=>modal.querySelectorAll('#rtUserChoices input').forEach(x=>x.checked=true);
     modal.querySelector('#rtSelectNone').onclick=()=>modal.querySelectorAll('#rtUserChoices input').forEach(x=>x.checked=false);
@@ -2943,7 +2975,7 @@ async function loadRoutineListForUser() {
   try {
     const snap = await getDocs(collection(db, 'routine_exams'));
     const arr = [];
-    snap.forEach(d => { const e = d.data(); e._id = d.id; if (e.class === cls && e.group === grp) arr.push(e); });
+    snap.forEach(d => { const e = d.data(); e._id = d.id; arr.push(e); });
     arr.sort((a, b) => b.startTime - a.startTime);
     if (arr.length === 0) { ld.innerHTML = `<div style="text-align:center;padding:40px 20px;color:#666;"><div style="font-size:50px;">📭</div><p>${cls} - ${grp} এর জন্য কিছু নেই।</p></div>`; return; }
     const now = Date.now();
@@ -2955,7 +2987,7 @@ async function loadRoutineListForUser() {
       const allowed = !Array.isArray(ex.allowedUsers) || ex.allowedUsers.includes(code);
       h += `<div class="routine-card">
         <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:6px;">
-          <div style="flex:1;"><h3 style="margin:0 0 4px;color:#8b5cf6;">${esc(ex.title)}</h3><small style="color:#666;">${esc(ex.subject)}</small></div>${sb}
+          <div style="flex:1;"><h3 style="margin:0 0 4px;color:#8b5cf6;">${esc(ex.title)}</h3><small style="color:#666;">${esc(ex.subject)} • ${esc(ex.class || '')} / ${esc(ex.group || '')}</small></div>${sb}
         </div>
         <div class="routine-time-box">
           <div>🕐 <b>${formatDateTime(ex.startTime)}</b> → <b>${formatDateTime(ex.endTime)}</b></div>
