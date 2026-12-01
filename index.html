@@ -1307,45 +1307,52 @@ window.loadLeaderboardFn = async function () {
   } catch (e) { ld.innerHTML = '<p style="color:red;">ব্যর্থ</p>'; }
 };
 
-window.loadDashboardFn = function () {
-  const arr = JSON.parse(localStorage.getItem('myResults') || '[]');
+window._dashboardChart = window._dashboardChart || null;
+window.loadDashboardFn = async function () {
+  const box = document.getElementById('dashboardContent');
+  if (!box) return;
+  box.innerHTML = '<p style="text-align:center;padding:20px;">ড্যাশবোর্ড লোড হচ্ছে...</p>';
+  const code = (localStorage.getItem('studentCode') || '').trim().toUpperCase();
+  if (!code) { box.innerHTML = '<p style="text-align:center;color:#b45309;">প্রথমে User Login করুন।</p>'; return; }
+  let arr = [];
+  try {
+    // Firestore is the permanent result source; localStorage is only a fallback for older/offline results.
+    const snap = await getDocs(query(collection(db, 'results'), where('code', '==', code)));
+    snap.forEach(d => arr.push({ ...d.data(), _id: d.id }));
+    if (!arr.length) arr = JSON.parse(localStorage.getItem('myResults') || '[]').filter(r => (r.code || '').toUpperCase() === code);
+  } catch (e) {
+    console.warn('Dashboard Firestore read failed:', e);
+    arr = JSON.parse(localStorage.getItem('myResults') || '[]').filter(r => (r.code || '').toUpperCase() === code);
+    if (!arr.length) {
+      box.innerHTML = `<p style="color:#b91c1c;text-align:center;padding:16px;">ড্যাশবোর্ডের ফলাফল লোড হয়নি। ${esc(e.message || 'Firestore read error')}<br>ইন্টারনেট ও Firestore Rules পরীক্ষা করুন।</p>`;
+      return;
+    }
+  }
+  arr.sort((a,b)=>(Number(b.timestamp)||0)-(Number(a.timestamp)||0));
   const total = arr.length;
   let tc = 0, tq = 0;
-  arr.forEach(r => { tc += r.marks; tq += r.total; });
+  arr.forEach(r => { tc += Number(r.marks)||0; tq += Number(r.total)||0; });
   const avg = tq ? Math.round((tc/tq)*100) : 0;
   let best = 0;
-  arr.forEach(r => { const p = r.total > 0 ? (r.marks/r.total)*100 : 0; if (p > best) best = p; });
-  const wrong = Math.max(0, tq - tc); // Historical records do not store skipped counts separately.
-  document.getElementById('dashboardContent').innerHTML = `
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px;">
-      <div style="background:#e3f2fd; padding:15px; border-radius:12px; text-align:center;">
-         <h3 style="margin:0; color:#007bff; font-size:24px;">${total}</h3><small style="font-weight:bold; color:#555;">মোট পরীক্ষা</small>
-      </div>
-      <div style="background:#e8f5e9; padding:15px; border-radius:12px; text-align:center;">
-         <h3 style="margin:0; color:#28a745; font-size:24px;">${avg}%</h3><small style="font-weight:bold; color:#555;">গড়</small>
-      </div>
-      <div style="background:#fef08a; padding:15px; border-radius:12px; text-align:center; grid-column:span 2;">
-         <h3 style="margin:0; color:#b45309; font-size:24px;">${Math.round(best)}%</h3><small style="font-weight:bold; color:#555;">সর্বোচ্চ</small>
-      </div>
+  arr.forEach(r => { const p = Number(r.total)>0 ? (Number(r.marks)||0)/Number(r.total)*100 : 0; if (p > best) best = p; });
+  const wrong = Math.max(0, tq - tc);
+  box.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">
+      <div style="background:#e3f2fd;padding:15px;border-radius:12px;text-align:center;"><h3 style="margin:0;color:#007bff;font-size:24px;">${total}</h3><small style="font-weight:bold;color:#555;">মোট পরীক্ষা</small></div>
+      <div style="background:#e8f5e9;padding:15px;border-radius:12px;text-align:center;"><h3 style="margin:0;color:#28a745;font-size:24px;">${avg}%</h3><small style="font-weight:bold;color:#555;">গড়</small></div>
+      <div style="background:#fef08a;padding:15px;border-radius:12px;text-align:center;grid-column:span 2;"><h3 style="margin:0;color:#b45309;font-size:24px;">${Math.round(best)}%</h3><small style="font-weight:bold;color:#555;">সর্বোচ্চ</small></div>
     </div>
     <div style="background:white;padding:15px;border-radius:12px;margin-bottom:12px;border:1px solid #eee;">
       <h4 style="margin:0 0 10px;">📚 বিষয়ভিত্তিক পারফরম্যান্স</h4>
-      ${Object.entries(arr.reduce((o,r)=>{const k=r.subject||'অন্যান্য';o[k]=o[k]||{m:0,t:0,n:0};o[k].m+=Number(r.marks)||0;o[k].t+=Number(r.total)||0;o[k].n++;return o;},{})).map(([k,v])=>`<div style="margin:8px 0;"><div style="display:flex;justify-content:space-between;"><b>${esc(k)}</b><span>${v.t?Math.round(v.m/v.t*100):0}% · ${v.n} পরীক্ষা</span></div><div style="height:8px;background:#e5e7eb;border-radius:8px;overflow:hidden;"><div style="height:100%;width:${v.t?Math.min(100,Math.max(0,v.m/v.t*100)):0}%;background:#2563eb;"></div></div></div>`).join('') || '<p>এখনো ডেটা নেই</p>'}
+      ${Object.entries(arr.reduce((o,r)=>{const k=r.subject||'অন্যান্য';o[k]=o[k]||{m:0,t:0,n:0};o[k].m+=Number(r.marks)||0;o[k].t+=Number(r.total)||0;o[k].n++;return o;},{})).map(([k,v])=>`<div style="margin:8px 0;"><div style="display:flex;justify-content:space-between;gap:8px;"><b>${esc(k)}</b><span>${v.t?Math.round(v.m/v.t*100):0}% · ${v.n} পরীক্ষা</span></div><div style="height:8px;background:#e5e7eb;border-radius:8px;overflow:hidden;"><div style="height:100%;width:${v.t?Math.min(100,Math.max(0,v.m/v.t*100)):0}%;background:#2563eb;"></div></div></div>`).join('') || '<p>এখনো ডেটা নেই</p>'}
     </div>
-    <div style="background:white;padding:15px;border-radius:12px;margin-bottom:12px;border:1px solid #eee;">
-      <h4 style="margin:0 0 10px;">🕘 পরীক্ষার ইতিহাস</h4>
-      ${arr.slice().sort((a,b)=>(b.timestamp||0)-(a.timestamp||0)).slice(0,10).map(r=>`<div style="padding:9px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:8px;"><div><b>${esc(r.subject||'পরীক্ষা')}</b><br><small>${esc(r.date||r.time||'')}</small></div><b>${Number(r.marks)||0}/${Number(r.total)||0}</b></div>`).join('') || '<p>এখনো কোনো পরীক্ষা দেওয়া হয়নি।</p>'}
-    </div>
-    <div style="background:white; padding:15px; border-radius:12px; margin-bottom:20px; border:1px solid #eee;">
-       <h4 style="margin-top:0; text-align:center; color:#333;">সঠিক বনাম ভুল</h4>
-       <div style="display:flex; justify-content:center;"><canvas id="doughnutChart" style="max-height:200px; max-width:200px;"></canvas></div>
-    </div>`;
-  if (total > 0 && window.Chart) {
-    new Chart(document.getElementById('doughnutChart').getContext('2d'), {
-      type: 'doughnut',
-      data: { labels: ['সঠিক', 'ভুল'], datasets: [{ data: [tc, wrong], backgroundColor: ['#10b981', '#ef4444'], borderWidth: 0 }] },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
-    });
+    <div style="background:white;padding:15px;border-radius:12px;margin-bottom:12px;border:1px solid #eee;"><h4 style="margin:0 0 10px;">🕘 পরীক্ষার ইতিহাস</h4>
+      ${arr.slice(0,15).map(r=>`<div style="padding:9px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:8px;"><div><b>${esc(r.subject||'পরীক্ষা')}</b><br><small>${esc(r.date||r.time||'')}</small></div><b>${Number(r.marks)||0}/${Number(r.total)||0}</b></div>`).join('') || '<p>এখনো কোনো পরীক্ষা দেওয়া হয়নি।</p>'}</div>
+    <div style="background:white;padding:15px;border-radius:12px;margin-bottom:20px;border:1px solid #eee;"><h4 style="margin-top:0;text-align:center;color:#333;">সঠিক বনাম ভুল (আনুমানিক)</h4><div style="display:flex;justify-content:center;"><canvas id="doughnutChart" style="max-height:200px;max-width:200px;"></canvas></div></div>`;
+  if (window._dashboardChart) { try { window._dashboardChart.destroy(); } catch(e) {} window._dashboardChart = null; }
+  const canvas = document.getElementById('doughnutChart');
+  if (canvas && total > 0 && window.Chart) {
+    window._dashboardChart = new Chart(canvas.getContext('2d'), { type:'doughnut', data:{labels:['সঠিক','ভুল/অন্যান্য'],datasets:[{data:[tc,wrong],backgroundColor:['#10b981','#ef4444'],borderWidth:0}]}, options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}} });
   }
 };
 
@@ -2971,46 +2978,56 @@ window.showRoutineListForUser = function() {
 };
 async function loadRoutineListForUser() {
   const ld = document.getElementById('routineUserList');
-  ld.innerHTML = 'লোড...';
+  if (!ld) return;
+  ld.innerHTML = '<p style="text-align:center;padding:18px;">রুটিন পরীক্ষা লোড হচ্ছে...</p>';
+  const code = (localStorage.getItem('studentCode') || '').trim().toUpperCase();
   const cls = localStorage.getItem('studentClass') || 'HSC';
   const grp = localStorage.getItem('studentGroup') || 'Science';
   try {
-    const [snap, audienceSnap] = await Promise.all([getDocs(collection(db, 'routine_exams')), getDoc(doc(db, 'settings', 'routineAudience'))]);
-    const globalAudience = audienceSnap.exists() && Array.isArray(audienceSnap.data().allowedUsers) ? audienceSnap.data().allowedUsers : null;
+    // Load the exam list independently so a settings/audience read error cannot hide every exam.
+    const snap = await getDocs(collection(db, 'routine_exams'));
+    let audience = null, audienceError = null;
+    try {
+      const audienceSnap = await getDoc(doc(db, 'settings', 'routineAudience'));
+      audience = audienceSnap.exists() && Array.isArray(audienceSnap.data().allowedUsers)
+        ? audienceSnap.data().allowedUsers.map(v => String(v).trim().toUpperCase()) : null;
+    } catch (e) { audienceError = e; console.warn('Routine audience read failed:', e); }
     const arr = [];
     snap.forEach(d => { const e = d.data(); e._id = d.id; arr.push(e); });
-    arr.sort((a, b) => b.startTime - a.startTime);
-    if (arr.length === 0) { ld.innerHTML = `<div style="text-align:center;padding:40px 20px;color:#666;"><div style="font-size:50px;">📭</div><p>${cls} - ${grp} এর জন্য কিছু নেই।</p></div>`; return; }
+    arr.sort((a,b)=>(Number(b.startTime)||0)-(Number(a.startTime)||0));
+    if (!arr.length) {
+      ld.innerHTML = `<div style="text-align:center;padding:35px 15px;color:#666;"><div style="font-size:46px;">📭</div><p>এখনো কোনো রুটিন পরীক্ষা প্রকাশ করা হয়নি।</p><small>${esc(cls)} - ${esc(grp)}</small></div>`;
+      return;
+    }
     const now = Date.now();
-    let h = '';
+    let h = audienceError ? `<div style="padding:10px;background:#fff7ed;color:#9a3412;border-radius:8px;margin-bottom:12px;">Audience যাচাই করা যাচ্ছে না, তাই আপাতত পরীক্ষা শুরু করা যাবে না। কারণ: ${esc(audienceError.message || 'Permission denied')}</div>` : '';
     arr.forEach(ex => {
-      const st = now < ex.startTime ? 'upcoming' : now > ex.endTime ? 'ended' : 'active';
+      const st = now < Number(ex.startTime) ? 'upcoming' : now > Number(ex.endTime) ? 'ended' : 'active';
       const sb = st === 'active' ? '<span class="routine-window-badge routine-active-badge">🟢 চলছে</span>' : st === 'ended' ? '<span class="routine-window-badge routine-ended-badge">🔴 শেষ</span>' : '<span class="routine-window-badge routine-upcoming-badge">🟡 আসন্ন</span>';
       const att = localStorage.getItem('routineAttended_' + ex._id) === '1';
-      const allowed = globalAudience === null || globalAudience.includes(code);
-      h += `<div class="routine-card">
-        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:6px;">
-          <div style="flex:1;"><h3 style="margin:0 0 4px;color:#8b5cf6;">${esc(ex.title)}</h3><small style="color:#666;">${esc(ex.subject)} • ${esc(ex.class || '')} / ${esc(ex.group || '')}</small></div>${sb}
-        </div>
-        <div class="routine-time-box">
-          <div>🕐 <b>${formatDateTime(ex.startTime)}</b> → <b>${formatDateTime(ex.endTime)}</b></div>
-          <div>⏱️ ${ex.examDuration} মিনিট • ${ex.questions.length} প্রশ্ন</div>
-        </div>
-        ${!allowed ? `<button onclick="showNonSelectedRoutineNotice()" style="width:100%;padding:12px;background:#b45309;color:white;border:none;border-radius:8px;font-weight:bold;font-size:15px;">🔒 পরীক্ষার জন্য নির্বাচিত নও</button>` : st === 'active' && !att ? `<button onclick="startRoutineExamForUser('${ex._id}')" style="width:100%;padding:12px;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:white;border:none;border-radius:8px;font-weight:bold;font-size:15px;">▶️ শুরু করুন</button>` : att ? `<button onclick="showRoutineResultForUser('${ex._id}')" style="width:100%;padding:12px;background:#0ea5e9;color:white;border:none;border-radius:8px;font-weight:bold;font-size:15px;">📊 ফলাফল</button>` : `<button disabled style="width:100%;padding:12px;background:#ccc;color:#666;border:none;border-radius:8px;font-weight:bold;font-size:15px;">${st === 'ended' ? '❌ শেষ' : '⏳ আসেনি'}</button>`}
+      const allowed = !audienceError && (audience === null || audience.includes(code));
+      const questionsCount = Array.isArray(ex.questions) ? ex.questions.length : 0;
+      h += `<div class="routine-card"><div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:6px;"><div style="flex:1;"><h3 style="margin:0 0 4px;color:#8b5cf6;">${esc(ex.title || ex.subject || 'রুটিন পরীক্ষা')}</h3><small style="color:#666;">${esc(ex.subject || '')} • ${esc(ex.class || '')} / ${esc(ex.group || '')}</small></div>${sb}</div>
+        <div class="routine-time-box"><div>🕐 <b>${formatDateTime(ex.startTime)}</b> → <b>${formatDateTime(ex.endTime)}</b></div><div>⏱️ ${Number(ex.examDuration)||0} মিনিট • ${questionsCount} প্রশ্ন</div></div>
+        ${audienceError ? `<button onclick="showToast('Audience যাচাই করা যাচ্ছে না। পরে আবার চেষ্টা করো।','warn')" style="width:100%;padding:12px;background:#64748b;color:white;border:0;border-radius:8px;">🔒 যাচাই অসম্পূর্ণ</button>` : !allowed ? `<button onclick="showNonSelectedRoutineNotice()" style="width:100%;padding:12px;background:#b45309;color:white;border:none;border-radius:8px;font-weight:bold;">🔒 পরীক্ষার জন্য নির্বাচিত নও</button>` : att ? `<button onclick="showRoutineResultForUser('${ex._id}')" style="width:100%;padding:12px;background:#0ea5e9;color:white;border:none;border-radius:8px;font-weight:bold;">📊 ফলাফল</button>` : st === 'active' ? `<button onclick="startRoutineExamForUser('${ex._id}')" style="width:100%;padding:12px;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:white;border:none;border-radius:8px;font-weight:bold;">▶️ শুরু করুন</button>` : `<button disabled style="width:100%;padding:12px;background:#ccc;color:#666;border:none;border-radius:8px;">${st === 'ended' ? '❌ শেষ' : '⏳ আসেনি'}</button>`}
       </div>`;
     });
     ld.innerHTML = h;
-  } catch (e) { ld.innerHTML = '<p style="color:red;">ব্যর্থ</p>'; }
+  } catch (e) {
+    console.error('Routine exam list failed:', e);
+    ld.innerHTML = `<div style="padding:16px;background:#fef2f2;color:#991b1b;border-radius:10px;">রুটিন পরীক্ষা লোড হয়নি।<br><small>${esc(e.message || 'Unknown error')}</small><br><button onclick="showRoutineListForUser()" style="margin-top:10px;padding:9px 14px;background:#2563eb;color:white;border:0;border-radius:7px;">আবার চেষ্টা করুন</button></div>`;
+  }
 }
 window.startRoutineExamForUser = async function(examId) {
   try {
     const snap = await getDoc(doc(db, 'routine_exams', examId));
     if (!snap.exists()) { showToast('পাওয়া যায়নি', 'error'); return; }
     const ex = snap.data(); ex._id = examId;
-    const currentCode = localStorage.getItem('studentCode');
+    const currentCode = (localStorage.getItem('studentCode') || '').trim().toUpperCase();
+    if (!currentCode) { showToast('প্রথমে User Login করুন।', 'error'); return; }
     const audienceSnap = await getDoc(doc(db, 'settings', 'routineAudience'));
     const globalAudience = audienceSnap.exists() && Array.isArray(audienceSnap.data().allowedUsers) ? audienceSnap.data().allowedUsers : null;
-    if (Array.isArray(globalAudience) && !globalAudience.includes(currentCode)) { showNonSelectedRoutineNotice(); return; }
+    if (Array.isArray(globalAudience) && !globalAudience.map(v => String(v).trim().toUpperCase()).includes(currentCode)) { showNonSelectedRoutineNotice(); return; }
     if (!Array.isArray(ex.questions) || ex.questions.length === 0) {
       showToast('এই পরীক্ষায় প্রশ্ন নেই।', 'error'); return;
     }
