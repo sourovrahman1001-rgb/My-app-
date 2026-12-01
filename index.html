@@ -2741,7 +2741,7 @@ window.startRoutineExamCreate = async function() {
         questions: window._routineQuestions, 
         examDuration: duration, 
         startTime: startTs, endTime: endTs, 
-        resultMode, negativeMarking: negVal, allowedUsers: [],
+        resultMode, negativeMarking: negVal,
         published: resultMode === 'immediate', createdAt: Date.now() 
       });
     }
@@ -2751,23 +2751,42 @@ window.startRoutineExamCreate = async function() {
   } catch (e) { showToast('ব্যর্থ: ' + e.message, 'error'); }
 };
 async function renderRoutineAudienceList(body) {
-  body.innerHTML = 'লোড হচ্ছে...';
+  body.innerHTML = 'ইউজার তালিকা লোড হচ্ছে...';
   try {
-    const snap = await getDocs(collection(db, 'routine_exams'));
-    const exams = [];
-    snap.forEach(d => { const x=d.data(); x._id=d.id; exams.push(x); });
-    exams.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    if (!exams.length) { body.innerHTML = '<p style="text-align:center;color:#64748b;padding:24px;">আগে একটি Routine Exam তৈরি করুন।</p>'; return; }
-    body.innerHTML = exams.map(ex => {
-      const count = Array.isArray(ex.allowedUsers) ? ex.allowedUsers.length : 'সবাই (পুরোনো পরীক্ষা)';
-      return `<div style="background:white;padding:14px;border-radius:12px;margin-bottom:10px;border:1px solid #e5e7eb;">
-        <b style="color:#6d28d9;">${esc(ex.title || ex.subject || 'Routine Exam')}</b><br>
-        <small style="color:#64748b;">${esc(ex.class || '')} • ${esc(ex.group || '')} • ${esc(ex.subject || '')}</small><br>
-        <small style="display:block;margin:7px 0;color:#475569;">নির্বাচিত ইউজার: ${count}</small>
-        <button onclick="manageRoutineUsers('${ex._id}')" style="width:100%;padding:11px;background:#0ea5e9;color:white;border:0;border-radius:8px;font-weight:bold;">👥 Select User / নির্বাচন পরিবর্তন</button>
-      </div>`;
-    }).join('');
-  } catch(e) { body.innerHTML = `<p style="color:red;">ইউজার নির্বাচন লোড হয়নি: ${esc(e.message)}</p>`; }
+    const [usersSnap, audienceSnap] = await Promise.all([
+      getDocs(collection(db, 'users')),
+      getDoc(doc(db, 'settings', 'routineAudience'))
+    ]);
+    const users = [];
+    usersSnap.forEach(d => { const u=d.data(); users.push({code:d.id, name:u.name||d.id, cls:u.class||u.cls||'HSC', group:u.group||'Science'}); });
+    users.sort((a,b)=>a.name.localeCompare(b.name));
+    const saved = audienceSnap.exists() && Array.isArray(audienceSnap.data().allowedUsers) ? audienceSnap.data().allowedUsers : null;
+    const selected = new Set(saved === null ? users.map(u=>u.code) : saved);
+    body.innerHTML = `<div class="setup-step">
+      <h3 style="margin-top:0;color:#6d28d9;">👥 Select Audience — সব Routine Exam-এর জন্য</h3>
+      <p style="color:#64748b;font-size:13px;">এখানে যাদের নির্বাচন করে সেভ করবে, তারাই সব Routine Exam দিতে পারবে। এটি কোনো নির্দিষ্ট পরীক্ষার তালিকা নয়।</p>
+      <div style="display:flex;gap:8px;margin:12px 0;">
+        <button id="rtSelectAll" style="flex:1;padding:10px;background:#0ea5e9;color:white;border:0;border-radius:8px;">সব নির্বাচন</button>
+        <button id="rtSelectNone" style="flex:1;padding:10px;background:#64748b;color:white;border:0;border-radius:8px;">সব বাদ</button>
+      </div>
+      <div style="margin-bottom:10px;color:#475569;font-size:13px;">মোট ইউজার: ${users.length} জন</div>
+      <input id="rtAudienceSearch" placeholder="নাম বা Code দিয়ে খুঁজুন..." style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:8px;border:1px solid #ddd;border-radius:8px;">
+      <div id="rtUserChoices" style="max-height:48vh;overflow:auto;background:white;border:1px solid #e5e7eb;border-radius:8px;">${users.map(u=>`<label data-search="${esc((u.name+' '+u.code).toLowerCase())}" style="display:flex;gap:9px;align-items:center;padding:10px;border-bottom:1px solid #eee;"><input type="checkbox" value="${esc(u.code)}" ${selected.has(u.code)?'checked':''} style="width:18px;height:18px;"><span><b>${esc(u.name)}</b><small style="display:block;color:#64748b;">Code: ${esc(u.code)}</small></span></label>`).join('') || '<p style="padding:15px;">ডেটাবেজে কোনো ইউজার নেই।</p>'}</div>
+      <div id="rtAudienceCount" style="margin:10px 0;color:#475569;font-weight:bold;">নির্বাচিত: ${selected.size} জন</div>
+      <button id="rtSaveUsers" style="width:100%;padding:13px;background:#16a34a;color:white;border:0;border-radius:8px;font-weight:bold;">💾 Audience Save</button>
+    </div>`;
+    const choices=body.querySelector('#rtUserChoices');
+    const updateCount=()=>{body.querySelector('#rtAudienceCount').textContent='নির্বাচিত: '+choices.querySelectorAll('input:checked').length+' জন';};
+    choices.addEventListener('change',updateCount);
+    body.querySelector('#rtSelectAll').onclick=()=>{choices.querySelectorAll('label').forEach(l=>{if(l.style.display!=='none') l.querySelector('input').checked=true;});updateCount();};
+    body.querySelector('#rtSelectNone').onclick=()=>{choices.querySelectorAll('input').forEach(x=>x.checked=false);updateCount();};
+    body.querySelector('#rtAudienceSearch').oninput=e=>{const q=e.target.value.trim().toLowerCase();choices.querySelectorAll('label').forEach(l=>l.style.display=l.dataset.search.includes(q)?'flex':'none');};
+    body.querySelector('#rtSaveUsers').onclick=async()=>{
+      const codes=Array.from(choices.querySelectorAll('input:checked')).map(x=>x.value);
+      await setDoc(doc(db,'settings','routineAudience'),{allowedUsers:codes,updatedAt:Date.now()});
+      showToast(`✅ ${codes.length} জনের Audience সেভ হয়েছে`, 'success');
+    };
+  } catch(e) { body.innerHTML = `<p style="color:red;">ইউজার তালিকা লোড হয়নি: ${esc(e.message)}</p>`; }
 }
 
 async function renderRoutineList(body) {
@@ -2786,7 +2805,6 @@ async function renderRoutineList(body) {
         <h4 style="margin:0 0 4px;color:#8b5cf6;">${esc(ex.title || ex.subject)}</h4>
         <small style="color:#666;">${esc(ex.class)} - ${esc(ex.group)} | ${esc(ex.subject)}</small><br>
         <small style="color:#999;">${ex.questions.length} প্রশ্ন • ${ex.examDuration} মিনিট • <b style="color:${sc};">${st}</b></small>
-        <button onclick="manageRoutineUsers('${ex._id}')" style="width:100%;padding:9px;margin-top:8px;background:#0ea5e9;color:white;border:0;border-radius:8px;font-weight:bold;">👥 পরীক্ষার্থী নির্বাচন / পরিবর্তন</button>
         <div style="display:flex;gap:5px;margin-top:8px;">
           <button onclick="viewRoutineResults('${ex._id}')" style="flex:1;padding:8px;background:#0ea5e9;color:white;border:none;border-radius:6px;font-weight:bold;font-size:12px;">📊 ফলাফল</button>
           <button onclick="openRoutineEditModal('${ex._id}')" style="padding:8px 12px;background:#f59e0b;color:white;border:none;border-radius:6px;font-weight:bold;font-size:12px;">✏️ এডিট</button>
@@ -2938,22 +2956,6 @@ window.publishRoutineResult = async function(examId) {
   } catch (e) { showToast('ব্যর্থ', 'error'); }
 };
 
-window.manageRoutineUsers = async function(examId) {
-  try {
-    const [examSnap, usersSnap] = await Promise.all([getDoc(doc(db, 'routine_exams', examId)), getDocs(collection(db, 'users'))]);
-    if (!examSnap.exists()) return showToast('পরীক্ষাটি পাওয়া যায়নি', 'error');
-    const ex = examSnap.data();
-    const users = []; usersSnap.forEach(d => { const u=d.data(); users.push({code:d.id, name:u.name||d.id, cls:u.class||'HSC', group:u.group||'Science'}); });
-    users.sort((a,b)=>a.name.localeCompare(b.name));
-    const selected = new Set(Array.isArray(ex.allowedUsers) ? ex.allowedUsers : users.map(u=>u.code));
-    const modal = document.createElement('div'); modal.className='modal'; modal.style.display='flex'; modal.id='routineUsersModal';
-    modal.innerHTML = `<div class="modal-content"><h3>👥 পরীক্ষার্থী নির্বাচন</h3><p>${esc(ex.title||ex.subject)} — ${esc(ex.group)}</p><div style="display:flex;gap:8px;margin-bottom:10px;"><button id="rtSelectAll" style="flex:1;padding:8px;background:#0ea5e9;color:white;border:0;border-radius:8px;">সব নির্বাচন</button><button id="rtSelectNone" style="flex:1;padding:8px;background:#64748b;color:white;border:0;border-radius:8px;">সব বাদ</button></div><div id="rtUserChoices" style="max-height:45vh;overflow:auto;">${users.map(u=>`<label style="display:flex;gap:8px;padding:8px;border-bottom:1px solid #eee;"><input type="checkbox" value="${esc(u.code)}" ${selected.has(u.code)?'checked':''}><span>${esc(u.name)} <small>(${esc(u.code)} • ${esc(u.cls)} / ${esc(u.group)})</small></span></label>`).join('') || 'এই গ্রুপে কোনো ইউজার নেই।'}</div><button id="rtSaveUsers" style="width:100%;padding:12px;margin-top:12px;background:#16a34a;color:white;border:0;border-radius:8px;font-weight:bold;">নির্বাচন সেভ</button><button onclick="document.getElementById('routineUsersModal')?.remove()" style="width:100%;padding:10px;margin-top:6px;">বন্ধ</button></div>`;
-    document.body.appendChild(modal);
-    modal.querySelector('#rtSelectAll').onclick=()=>modal.querySelectorAll('#rtUserChoices input').forEach(x=>x.checked=true);
-    modal.querySelector('#rtSelectNone').onclick=()=>modal.querySelectorAll('#rtUserChoices input').forEach(x=>x.checked=false);
-    modal.querySelector('#rtSaveUsers').onclick=async()=>{ const codes=Array.from(modal.querySelectorAll('#rtUserChoices input:checked')).map(x=>x.value); await updateDoc(doc(db,'routine_exams',examId),{allowedUsers:codes, accessUpdatedAt:Date.now()}); modal.remove(); showToast(`${codes.length} জন নির্বাচিত হয়েছে`, 'success'); };
-  } catch(e) { showToast('ইউজার তালিকা লোড হয়নি: '+e.message,'error'); }
-};
 
 window.showNonSelectedRoutineNotice = async function() {
   let message = 'এই রুটিন পরীক্ষার জন্য অ্যাডমিন তোমাকে নির্বাচন করেনি।';
@@ -2973,7 +2975,8 @@ async function loadRoutineListForUser() {
   const cls = localStorage.getItem('studentClass') || 'HSC';
   const grp = localStorage.getItem('studentGroup') || 'Science';
   try {
-    const snap = await getDocs(collection(db, 'routine_exams'));
+    const [snap, audienceSnap] = await Promise.all([getDocs(collection(db, 'routine_exams')), getDoc(doc(db, 'settings', 'routineAudience'))]);
+    const globalAudience = audienceSnap.exists() && Array.isArray(audienceSnap.data().allowedUsers) ? audienceSnap.data().allowedUsers : null;
     const arr = [];
     snap.forEach(d => { const e = d.data(); e._id = d.id; arr.push(e); });
     arr.sort((a, b) => b.startTime - a.startTime);
@@ -2984,7 +2987,7 @@ async function loadRoutineListForUser() {
       const st = now < ex.startTime ? 'upcoming' : now > ex.endTime ? 'ended' : 'active';
       const sb = st === 'active' ? '<span class="routine-window-badge routine-active-badge">🟢 চলছে</span>' : st === 'ended' ? '<span class="routine-window-badge routine-ended-badge">🔴 শেষ</span>' : '<span class="routine-window-badge routine-upcoming-badge">🟡 আসন্ন</span>';
       const att = localStorage.getItem('routineAttended_' + ex._id) === '1';
-      const allowed = !Array.isArray(ex.allowedUsers) || ex.allowedUsers.includes(code);
+      const allowed = globalAudience === null || globalAudience.includes(code);
       h += `<div class="routine-card">
         <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:6px;">
           <div style="flex:1;"><h3 style="margin:0 0 4px;color:#8b5cf6;">${esc(ex.title)}</h3><small style="color:#666;">${esc(ex.subject)} • ${esc(ex.class || '')} / ${esc(ex.group || '')}</small></div>${sb}
@@ -3005,7 +3008,9 @@ window.startRoutineExamForUser = async function(examId) {
     if (!snap.exists()) { showToast('পাওয়া যায়নি', 'error'); return; }
     const ex = snap.data(); ex._id = examId;
     const currentCode = localStorage.getItem('studentCode');
-    if (Array.isArray(ex.allowedUsers) && !ex.allowedUsers.includes(currentCode)) { showNonSelectedRoutineNotice(); return; }
+    const audienceSnap = await getDoc(doc(db, 'settings', 'routineAudience'));
+    const globalAudience = audienceSnap.exists() && Array.isArray(audienceSnap.data().allowedUsers) ? audienceSnap.data().allowedUsers : null;
+    if (Array.isArray(globalAudience) && !globalAudience.includes(currentCode)) { showNonSelectedRoutineNotice(); return; }
     if (!Array.isArray(ex.questions) || ex.questions.length === 0) {
       showToast('এই পরীক্ষায় প্রশ্ন নেই।', 'error'); return;
     }
