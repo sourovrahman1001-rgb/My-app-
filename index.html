@@ -1625,10 +1625,11 @@ window.showNotesPage = async function() {
     }
     let h = '';
     window.studyNotesCache.forEach((n, i) => {
+      const link = n.link || n.pdfLink || n.url || n.pdfUrl || n.pdfURL || n.fileUrl || n.fileURL || n.driveLink || n.driveUrl || n.googleDriveLink || n.documentUrl || n.pdf || '';
       h += `<button type="button" onclick="openStudyNote(${i})" style="display:block;width:100%;text-align:left;background:#fff;padding:15px;border:1px solid #e5e7eb;border-radius:12px;margin-bottom:10px;border-left:4px solid #14b8a6;cursor:pointer;color:#1f2937;box-shadow:0 2px 8px rgba(0,0,0,.04);">
         <strong style="display:block;color:#0f9f91;font-size:16px;margin-bottom:6px;">${esc(n.title||'শিরোনামহীন নোট')}</strong>
-        <span style="display:block;color:#64748b;font-size:13px;">${esc((n.body||'').replace(/\s+/g,' ').slice(0,120))}${(n.body||'').length>120?'…':''}</span>
-        <small style="display:block;color:#999;margin-top:8px;">${esc(n.time||'')} · বিস্তারিত পড়তে চাপ দিন →</small>
+        ${link ? `<span style="display:block;color:#2563eb;font-size:13px;font-weight:bold;">📄 PDF খুলতে চাপ দিন ↗</span>` : `<span style="display:block;color:#64748b;font-size:13px;">${esc((n.body||'').replace(/\s+/g,' ').slice(0,120))}${(n.body||'').length>120?'…':''}</span>`}
+        <small style="display:block;color:#999;margin-top:8px;">${esc(n.time||'')}</small>
       </button>`;
     });
     bodyEl.innerHTML = h;
@@ -1640,13 +1641,29 @@ window.showNotesPage = async function() {
 window.openStudyNote = function(index) {
   const n = window.studyNotesCache?.[index];
   if (!n) { showNotesPage(); return; }
+  const rawLink = n.link || n.pdfLink || n.url || n.pdfUrl || n.pdfURL || n.fileUrl || n.fileURL || n.driveLink || n.driveUrl || n.googleDriveLink || n.documentUrl || n.pdf || '';
+  const link = String(rawLink || '').trim();
+  if (link && /^https?:\/\//i.test(link)) {
+    const opened = window.open(link, '_blank');
+    if (opened) opened.opener = null;
+    else showToast('PDF খুলতে popup permission দিন অথবা লিংকটি নতুন ট্যাবে খুলুন।', 'warn', 5000);
+    return;
+  }
+  // Backward compatibility: some older note records may have stored the PDF URL in body/content.
+  const bodyText = String(n.body || n.content || '').trim();
+  if (/^https?:\/\//i.test(bodyText)) {
+    const opened = window.open(bodyText, '_blank');
+    if (opened) opened.opener = null;
+    else showToast('PDF খুলতে popup permission দিন।', 'warn', 5000);
+    return;
+  }
   document.getElementById('otherTitle').innerText = '📚 ' + (n.title || 'স্টাডি নোট');
   document.getElementById('otherBody').innerHTML = `
     <button type="button" onclick="showNotesPage()" style="padding:9px 14px;margin-bottom:12px;border:0;border-radius:9px;background:#e0f2fe;color:#075985;font-weight:bold;">← সব নোটে ফিরে যান</button>
     <article style="background:#fff;padding:18px;border-radius:14px;border:1px solid #e5e7eb;border-left:4px solid #14b8a6;box-shadow:0 3px 12px rgba(0,0,0,.05);">
       <h2 style="margin:0 0 8px;color:#0f9f91;font-size:20px;">${esc(n.title||'শিরোনামহীন নোট')}</h2>
       <small style="display:block;color:#999;margin-bottom:14px;">${esc(n.time||'')}</small>
-      <div style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;color:#1f2937;font-size:15px;">${esc(n.body||'')}</div>
+      <div style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;color:#1f2937;font-size:15px;">${esc(bodyText)}</div>
     </article>`;
 };
 
@@ -1978,8 +1995,9 @@ window.showAdminPage = function(pageId) {
       <div id="usersList">লোড...</div>` },
     notesBox: { title: '📚 নোটস', html: `
       <div style="background:white;padding:15px;border-radius:12px;margin-bottom:12px;">
-        <input id="noteTitle" placeholder="শিরোনাম" style="width:100%;padding:10px;margin-bottom:6px;border:1px solid #ddd;border-radius:8px;">
-        <textarea id="noteBody" placeholder="বিস্তারিত..." style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:8px;min-height:100px;"></textarea>
+        <input id="noteTitle" placeholder="নোটের নাম / শিরোনাম" style="width:100%;padding:10px;margin-bottom:6px;border:1px solid #ddd;border-radius:8px;">
+        <input id="noteLink" type="url" placeholder="PDF Link (Google Drive / PDF URL)" style="width:100%;padding:10px;margin-bottom:6px;border:1px solid #ddd;border-radius:8px;">
+        <textarea id="noteBody" placeholder="ঐচ্ছিক বিবরণ..." style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:8px;min-height:75px;"></textarea>
         <button onclick="saveNoteFn()" style="width:100%;padding:12px;background:#14b8a6;color:white;border:none;border-radius:8px;font-weight:bold;">নোট সেভ ✅</button>
       </div>
       <div id="notesList">লোড...</div>` },
@@ -2683,11 +2701,13 @@ window.loadUsersFn = async function() {
 window.saveNoteFn = async function() {
   const title = document.getElementById('noteTitle').value.trim();
   const body = document.getElementById('noteBody').value.trim();
-  if (!title || !body) { showToast('শিরোনাম ও বিষয় দিন!', 'warn'); return; }
+  const link = (document.getElementById('noteLink')?.value || '').trim();
+  if (!title || (!body && !link)) { showToast('নোটের নাম এবং PDF Link অথবা বিবরণ দিন!', 'warn'); return; }
+  if (link && !/^https?:\/\//i.test(link)) { showToast('সঠিক PDF URL দিন (https:// দিয়ে শুরু হবে)', 'warn'); return; }
   try {
-    await addDoc(collection(db, 'notes'), { title, body, time: new Date().toLocaleString('bn-BD'), timestamp: Date.now() });
+    await addDoc(collection(db, 'notes'), { title, body, link, time: new Date().toLocaleString('bn-BD'), timestamp: Date.now() });
     showToast('সেভ ✅', 'success');
-    document.getElementById('noteTitle').value = ''; document.getElementById('noteBody').value = '';
+    document.getElementById('noteTitle').value = ''; document.getElementById('noteBody').value = ''; if (document.getElementById('noteLink')) document.getElementById('noteLink').value = '';
     await loadNotesFn();
   } catch (e) { console.error('Note save failed:', e); showToast('নোট সেভ হয়নি: ' + (e.message || 'সমস্যা'), 'error', 5000); }
 };
@@ -2703,7 +2723,7 @@ window.loadNotesFn = async function() {
     arr.forEach(n => {
       h += `<div style="background:white; padding:12px; border-radius:10px; margin-bottom:8px; border-left:4px solid #14b8a6;">
         <div style="display:flex; justify-content:space-between;">
-          <div style="flex:1;"><h4 style="margin:0 0 6px; color:#14b8a6;">${esc(n.title)}</h4><p style="margin:0; white-space:pre-wrap;">${esc(n.body)}</p><small style="color:#999;">${esc(n.time||'')}</small></div>
+          <div style="flex:1;"><h4 style="margin:0 0 6px; color:#14b8a6;">${esc(n.title)}</h4>${(n.link||n.pdfLink||n.url||n.pdfUrl||n.pdfURL||n.fileUrl||n.fileURL||n.driveLink||n.driveUrl||n.googleDriveLink||n.documentUrl||n.pdf) ? `<a href="${esc(n.link||n.pdfLink||n.url||n.pdfUrl||n.pdfURL||n.fileUrl||n.fileURL||n.driveLink||n.driveUrl||n.googleDriveLink||n.documentUrl||n.pdf)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:4px 0 8px;color:#2563eb;font-weight:bold;">📄 PDF খুলুন</a>` : ''}<p style="margin:0; white-space:pre-wrap;">${esc(n.body||'')}</p><small style="color:#999;">${esc(n.time||'')}</small></div>
           <button onclick="deleteNoteFn('${n._id}')" style="padding:5px 10px; background:#ef4444; color:white; border:none; border-radius:6px; font-size:12px; height:fit-content;">🗑️</button>
         </div>
       </div>`;
