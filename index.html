@@ -16,7 +16,9 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <style>
-  * { -webkit-tap-highlight-color: transparent; }
+  * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; min-width: 0; }
+  html, body { width:100%; max-width:100%; overflow-x:hidden; overflow-y:auto; }
+  img, video, canvas, iframe { max-width:100%; }
   body { padding-bottom: 90px; font-family: sans-serif; background: #eef2ff; padding: 0; margin: 0; min-height: 100vh; }
   
   body.dark-mode { background-color: #121212 !important; color: #e2e8f0 !important; }
@@ -62,7 +64,7 @@
   .active-page { display: block; animation: fadeIn 0.35s ease-out; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 100; align-items: center; justify-content: center; backdrop-filter: blur(3px); }
-  .modal-content { background: white; padding: 20px; border-radius: 20px; width: 90%; max-width: 400px; max-height: 90vh; overflow-y: auto; animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+  .modal-content { overflow-x:hidden; background: white; padding: 20px; border-radius: 20px; width: 90%; max-width: 400px; max-height: 90vh; overflow-y: auto; animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
   body.dark-mode .modal-content { background: #1e1e1e !important; }
 
   .chat-container { display: flex; flex-direction: column; height: 65vh; background: #efeae2; border-radius: 12px; overflow: hidden; border: 1px solid #ddd; }
@@ -76,7 +78,7 @@
   .chat-input-area { display: flex; gap: 8px; padding: 10px; background: #f0f2f5; border-top: 1px solid #ddd; }
   body.dark-mode .chat-input-area { background: #202c33 !important; border-color: #333 !important; }
   
-  #pwaInstallBtn { display: flex; position: fixed; bottom: 20px; left: 20px; background: linear-gradient(135deg, #2563eb, #4a00e0); color: white; border: none; padding: 12px 20px; border-radius: 30px; font-size: 15px; font-weight: bold; box-shadow: 0 8px 20px rgba(37,99,235,0.4); z-index: 9999; cursor: pointer; align-items: center; gap: 8px; }
+  #pwaInstallBtn { max-width:calc(100vw - 32px); display: flex; position: fixed; bottom: 20px; left: 20px; background: linear-gradient(135deg, #2563eb, #4a00e0); color: white; border: none; padding: 12px 20px; border-radius: 30px; font-size: 15px; font-weight: bold; box-shadow: 0 8px 20px rgba(37,99,235,0.4); z-index: 9999; cursor: pointer; align-items: center; gap: 8px; }
   .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
   .admin-btn { padding: 12px 5px; border: none; border-radius: 12px; color: white; font-weight: bold; font-size: 14px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; position: relative; }
   .notif-badge { position: absolute; top: 6px; right: 6px; background: #ef4444; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 11px; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid #fff; }
@@ -94,15 +96,19 @@
   .routine-active-badge { background: #d1fae5; color: #065f46; }
   .routine-ended-badge { background: #fee2e2; color: #991b1b; }
   .routine-upcoming-badge { background: #fef3c7; color: #92400e; }
-  .routine-sub-tab { display: flex; gap: 6px; margin-bottom: 15px; overflow-x: auto; }
-  .routine-sub-tab button { flex-shrink: 0; padding: 8px 14px; border: none; border-radius: 10px; background: #e5e7eb; color: #374151; font-weight: bold; font-size: 13px; }
+  .routine-sub-tab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 15px; width:100%; overflow:visible; }
+  .routine-sub-tab button { min-width:0; white-space:normal; padding: 8px 14px; border: none; border-radius: 10px; background: #e5e7eb; color: #374151; font-weight: bold; font-size: 13px; }
   body.dark-mode .routine-sub-tab button { background: #333 !important; color: #fff !important; }
   .routine-sub-tab button.active { background: #8b5cf6; color: white; }
   .rank-badge { display: inline-block; width: 28px; height: 28px; line-height: 28px; border-radius: 50%; background: #8b5cf6; color: white; text-align: center; font-weight: bold; font-size: 13px; }
   .rank-badge.gold { background: #fbbf24; }
   .rank-badge.silver { background: #9ca3af; }
   .rank-badge.bronze { background: #b45309; }
-  .setup-step { background: #f8f9ff; padding: 15px; border-radius: 12px; margin-bottom: 12px; border: 1px solid #e5e7eb; }
+  .setup-step { background: #f8f9ff; padding: 15px; border-radius: 14px; margin-bottom: 12px; border: 1px solid #e5e7eb; box-shadow:0 3px 12px rgba(15,23,42,.045); }
+  .routine-card { overflow:hidden; overflow-wrap:anywhere; }
+  .routine-card button, .setup-step button { max-width:100%; }
+  @media (max-width:380px) { .routine-card { padding:12px; } .routine-sub-tab button { font-size:12px; padding:8px 6px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
   .group-chip { display: inline-block; padding: 8px 14px; border: 2px solid #ddd; border-radius: 20px; margin: 4px; cursor: pointer; font-weight: bold; background: white; color: #374151; }
   body.dark-mode .group-chip { background: #252525 !important; color: #fff !important; border-color: #444 !important; }
   .group-chip.selected { background: #8b5cf6; color: white; border-color: #8b5cf6; }
@@ -126,13 +132,127 @@
     color: #cbd5e1 !important;
     border-color: #475569 !important;
   }
+
+
+  /* Visual refresh: shared design tokens and responsive surfaces */
+  :root { color-scheme: light; --app-primary:#2563eb; --app-primary-dark:#1d4ed8; --app-ink:#0f172a; --app-muted:#64748b; --app-line:#e2e8f0; --app-surface:#ffffff; }
+  body { color:var(--app-ink); background:linear-gradient(180deg,#eaf1ff 0%,#f5f7ff 42%,#f8fafc 100%); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  button { -webkit-appearance:none; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid rgba(37,99,235,.28); outline-offset:2px; }
+  .login-gate { border:1px solid rgba(148,163,184,.18); box-shadow:0 18px 48px rgba(30,64,175,.10); }
+  .page-screen.active-page { animation:pageEnter .22s ease-out both; }
+  @keyframes pageEnter { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+  .routine-card, .setup-step, .modal-content { border:1px solid rgba(148,163,184,.20); box-shadow:0 8px 24px rgba(15,23,42,.055); }
+  .routine-card { border-radius:16px; }
+  .admin-btn { min-height:88px; box-shadow:0 5px 14px rgba(15,23,42,.09); transition:transform .16s ease,box-shadow .16s ease,filter .16s ease; }
+  .admin-btn:active { transform:scale(.975); }
+  .exam-opt-btn { min-height:48px; border-color:#dbe3f0; transition:border-color .15s ease,background-color .15s ease,transform .15s ease; }
+  input,select,textarea { max-width:100%; }
+  .notice-container { box-shadow:0 4px 14px rgba(217,119,6,.08); }
+  #pwaInstallBtn { padding:11px 17px; box-shadow:0 8px 22px rgba(37,99,235,.28); }
+  @media (hover:hover) and (pointer:fine) {
+    .admin-btn:hover { transform:translateY(-2px); box-shadow:0 9px 20px rgba(15,23,42,.13); }
+    .exam-opt-btn:not(:disabled):hover { border-color:#93c5fd; background:#eff6ff; }
+  }
+  @media (max-width:520px) {
+    .login-gate { margin:5vh 12px 24px; padding:22px 16px; border-radius:20px; }
+    .modal-content { width:calc(100% - 24px); max-height:88dvh; padding:16px; }
+    #pwaInstallBtn { left:12px; bottom:calc(12px + env(safe-area-inset-bottom)); }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  }
+
+
+
+  /* Professional visual system — presentation only; app logic and data remain unchanged */
+  :root {
+    --ui-bg:#f3f6fc; --ui-card:#ffffff; --ui-text:#17233b; --ui-muted:#718096;
+    --ui-border:#e4eaf3; --ui-blue:#315ee8; --ui-blue-dark:#244bc4;
+    --ui-shadow:0 8px 26px rgba(31,53,92,.075);
+  }
+  html { scroll-behavior:smooth; background:var(--ui-bg); }
+  body { background:linear-gradient(180deg,#eaf0ff 0,#f5f7fc 230px,#f5f7fc 100%) !important; color:var(--ui-text); }
+  .app-header {
+    padding:22px 14px 25px !important; border-radius:0 0 26px 26px !important;
+    background:linear-gradient(125deg,#1d4ed8 0%,#315ee8 48%,#6d55df 100%) !important;
+    box-shadow:0 9px 28px rgba(37,78,190,.20); overflow:hidden;
+  }
+  .app-header:after { content:""; position:absolute; width:170px; height:170px; border:1px solid rgba(255,255,255,.13); border-radius:50%; right:-58px; bottom:-110px; pointer-events:none; }
+  #headerTitle { letter-spacing:-.5px; text-shadow:0 2px 10px rgba(0,0,0,.12); }
+  .app-shell { padding:16px 13px 8px !important; }
+  .page-screen { padding-top:2px; }
+  .page-screen.active-page { animation:pageEnter .2s ease-out both; }
+  .login-gate, #studentLoginScreen > div[style*="background"], #registerScreen > div[style*="background"] {
+    background:var(--ui-card) !important; border:1px solid var(--ui-border) !important;
+    border-radius:24px !important; box-shadow:0 14px 38px rgba(31,53,92,.10) !important;
+  }
+  .login-gate { margin-top:4vh; padding:27px 20px !important; }
+  .login-choice { min-height:60px; border-radius:16px !important; box-shadow:0 6px 15px rgba(31,53,92,.12); letter-spacing:.1px; }
+  .login-choice.admin { background:linear-gradient(120deg,#2859df,#6554dc) !important; }
+  .login-choice.user { background:linear-gradient(120deg,#0d9488,#0f766e) !important; }
+  .page-screen h2, .page-screen h3 { letter-spacing:-.25px; }
+  .page-screen > button:first-child:not(.admin-btn) { border:1px solid var(--ui-border) !important; background:#fff !important; color:#40516d !important; border-radius:12px !important; box-shadow:0 2px 8px rgba(31,53,92,.045); font-weight:650; }
+  .page-screen > div[style*="background:white"], .page-screen > div[style*="background: white"],
+  .page-screen > div[style*="background:#fff"], .page-screen > div[style*="background: #fff"] {
+    border:1px solid var(--ui-border) !important; border-radius:19px !important;
+    box-shadow:var(--ui-shadow) !important;
+  }
+  #homeScreen > div:first-child { background:linear-gradient(130deg,#123d70,#176b78) !important; border:0 !important; box-shadow:0 12px 28px rgba(16,72,108,.20) !important; }
+  #homeScreen > div:nth-child(2) { border:1px solid var(--ui-border) !important; box-shadow:var(--ui-shadow) !important; }
+  .admin-grid { gap:10px !important; }
+  .admin-btn { min-height:94px; border:1px solid rgba(255,255,255,.22) !important; border-radius:16px !important; box-shadow:0 6px 15px rgba(22,36,68,.12) !important; font-size:14px; line-height:1.35; }
+  .admin-btn:active { transform:scale(.975); }
+  .routine-card, .setup-step { border:1px solid var(--ui-border) !important; border-radius:17px !important; box-shadow:var(--ui-shadow) !important; }
+  .routine-card { border-left:4px solid #8063e8 !important; }
+  .notice-container { border-radius:15px !important; padding:14px 15px !important; line-height:1.55; }
+  .exam-opt-btn { border:1.5px solid #dce5f2 !important; border-radius:14px !important; background:#fff !important; padding:14px 15px !important; line-height:1.45; }
+  .exam-opt-btn.selected-opt { border-color:#e05a65 !important; background:#fff0f1 !important; }
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { border:1px solid #dce4ef !important; border-radius:12px !important; background:#fff !important; color:#17233b !important; min-height:43px; }
+  input:focus, select:focus, textarea:focus { border-color:#6486ef !important; box-shadow:0 0 0 3px rgba(49,94,232,.12) !important; }
+  button { border-radius:12px; font-weight:650; }
+  .modal { backdrop-filter:blur(7px); background:rgba(12,22,42,.56) !important; }
+  .modal-content { border:1px solid rgba(255,255,255,.45) !important; border-radius:22px !important; box-shadow:0 22px 65px rgba(0,0,0,.22) !important; }
+  .chat-container { border-radius:17px !important; border:1px solid var(--ui-border) !important; box-shadow:var(--ui-shadow); }
+  .app-footer {
+    display:flex; align-items:center; gap:10px; margin:28px 2px 10px; padding:15px 12px;
+    border-top:1px solid #dfe6f1; color:#718096; min-height:70px;
+  }
+  .footer-mark { width:36px; height:36px; flex:0 0 36px; display:grid; place-items:center; border-radius:12px; color:#fff; font-size:12px; font-weight:850; letter-spacing:-.5px; background:linear-gradient(135deg,#315ee8,#7657df); box-shadow:0 4px 10px rgba(49,94,232,.2); }
+  .footer-copy { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .footer-copy strong { color:#34435d; font-size:12px; letter-spacing:.15px; }
+  .footer-copy span { color:#8793a7; font-size:10px; }
+  .footer-owner { margin-left:auto; color:#9aa5b5; font-size:10px; font-weight:750; white-space:nowrap; }
+  body.dark-mode { background:#0b1220 !important; color:#e6edf8 !important; }
+  body.dark-mode .app-header.app-header { background:linear-gradient(125deg,#172e66,#263f83 52%,#493b83) !important; }
+  body.dark-mode .footer-mark.footer-mark { background:linear-gradient(135deg,#315ee8,#7657df) !important; color:#fff !important; }
+  body.dark-mode .login-gate, body.dark-mode #studentLoginScreen > div[style*="background"], body.dark-mode #registerScreen > div[style*="background"],
+  body.dark-mode #homeScreen > div:nth-child(2), body.dark-mode .page-screen > div[style*="background:white"],
+  body.dark-mode .page-screen > div[style*="background: white"], body.dark-mode .page-screen > div[style*="background:#fff"] {
+    background:#172235 !important; border-color:#2c3a51 !important; color:#e6edf8 !important;
+  }
+  body.dark-mode .page-screen > button:first-child:not(.admin-btn) { background:#1b2940 !important; border-color:#34445e !important; color:#dce6f7 !important; }
+  body.dark-mode input:not([type="checkbox"]):not([type="radio"]), body.dark-mode select, body.dark-mode textarea { background:#111c2e !important; color:#e6edf8 !important; border-color:#34445e !important; }
+  body.dark-mode .exam-opt-btn { background:#172235 !important; color:#e6edf8 !important; border-color:#34445e !important; }
+  body.dark-mode .exam-opt-btn.selected-opt { background:#48242d !important; border-color:#c65c69 !important; color:#ffe1e5 !important; }
+  body.dark-mode .app-footer { border-top-color:#2b3950; }
+  body.dark-mode .footer-copy strong { color:#dbe5f5; }
+  body.dark-mode .footer-copy span, body.dark-mode .footer-owner { color:#8795aa; }
+  @media (max-width:380px) {
+    .app-shell { padding:12px 10px 6px !important; }
+    .login-gate { padding:22px 15px !important; }
+    .admin-grid { gap:8px !important; }
+    .admin-btn { min-height:84px; font-size:13px; }
+    .app-footer { margin-top:22px; padding:13px 8px; }
+  }
+
 </style>
 </head>
 <body>
 
 <button id="pwaInstallBtn" onclick="installPWA()" style="display:none;">📥 Install App</button>
 
-<div style="background:#2563eb;padding:16px 12px 20px;text-align:center;color:white;border-radius:0 0 20px 20px; position: relative;">
+<div class="app-header" style="background:#2563eb;padding:16px 12px 20px;text-align:center;color:white;border-radius:0 0 20px 20px; position: relative;">
   <div style="position: absolute; left: 15px; top: 15px;">
     <button onclick="toggleLanguage()" class="no-dark" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 12px; border-radius: 50%; font-size: 18px;">🌐</button>
   </div>
@@ -143,7 +263,7 @@
   <p id="headerSub" style="margin:4px 0 0;opacity:.9;font-size:14px">বাই সৌরভ • কুইজ ও ভোকেবুলারি</p>
 </div>
 
-<div style="max-width:520px;margin:auto;padding:12px">
+<div class="app-shell" style="max-width:520px;margin:auto;padding:12px">
 
 <div id="noticeBoard" class="notice-container" style="display:none;"><span id="noticeText"></span></div>
 
@@ -383,7 +503,7 @@
         <option value="SSC">SSC</option><option value="HSC">HSC</option>
       </select>
       <select id="editGroup" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:8px;">
-        <option value="Science">Science</option><option value="Arts">Arts</option>
+        <option value="Science">Science</option><option value="Arts">Arts</option><option value="Commerce">Commerce</option>
       </select>
       <button onclick="saveProfileEdit()" style="width:100%;padding:10px;border:none;border-radius:8px;background:#28a745;color:white;font-weight:bold">সেভ</button>
       <button onclick="toggleEditProfile()" style="width:100%;padding:10px;margin-top:5px;border:none;border-radius:8px;background:#ccc;color:#333;font-weight:bold">বাতিল</button>
@@ -488,6 +608,12 @@
   <h2 style="text-align:center;color:#8b5cf6;">📊 রুটিন পরীক্ষার ফলাফল</h2>
   <div id="routineResultUserBody">লোড হচ্ছে...</div>
 </div>
+
+<footer class="app-footer" aria-label="অ্যাপ পরিচিতি">
+  <div class="footer-mark">SE</div>
+  <div class="footer-copy"><strong>Simple Exam App</strong><span>শিখুন • অনুশীলন করুন • এগিয়ে যান</span></div>
+  <span class="footer-owner">by SOUROV</span>
+</footer>
 
 </div>
 
@@ -695,6 +821,7 @@ window.loginStudent = async function() {
     localStorage.setItem('studentCode', code);
     localStorage.setItem('studentClass', u.class || 'HSC');
     localStorage.setItem('studentGroup', u.group || 'Science');
+    setupRoutineNotificationListener();
     msg.textContent = '';
     document.getElementById('studentLoginCode').value = '';
     showPage('homeScreen');
@@ -704,6 +831,7 @@ window.loginStudent = async function() {
 };
 window.studentLogout = function() {
   ['studentName','studentCode','studentClass','studentGroup'].forEach(k => localStorage.removeItem(k));
+  stopRoutineNotificationListener();
   showPage('loginGate');
   showToast('Logout হয়েছে।', 'info');
 };
@@ -873,6 +1001,18 @@ window.registerUser = async function() {
   } catch (e) { msg.innerText = '❌ ' + e.message; }
 };
 
+window.SUBJECT_CATALOG = {
+  HSC: {
+    Science: ['Physics','Chemistry','Biology','Higher Math','ICT','English','Bangla','General Knowledge'],
+    Arts: ['Bangla','English','ICT','Civics & Good Governance','Economics','Logic','Sociology','Social Work','History','Islamic History & Culture','Geography','General Knowledge'],
+    Commerce: ['Accounting','Business Organization & Management','Finance, Banking & Insurance','Production Management & Marketing','Economics','ICT','English','Bangla','General Knowledge']
+  },
+  SSC: {
+    Science: ['Physics','Chemistry','Biology','Higher Math','Math','ICT','English','Bangla','General Knowledge'],
+    Arts: ['Bangla','English','ICT','History','Geography','Civics','Economics','General Knowledge'],
+    Commerce: ['Accounting','Business Entrepreneurship','Finance & Banking','ICT','English','Bangla','General Knowledge']
+  }
+};
 window.renderUserSubjects = function() {
   const container = document.getElementById('subjectListContainer');
   if (!container) return;
@@ -882,18 +1022,20 @@ window.renderUserSubjects = function() {
   const el = document.getElementById('welcomeName');
   if (el && name) el.innerText = (currentLang === 'en' ? `Welcome, ${name} (${cls} - ${grp})` : `স্বাগতম, ${name} (${cls} - ${grp})`);
   const all = window._allQ || [];
-  const filtered = all.filter(q => (q.class || 'HSC') === cls && (q.group || 'Science') === grp);
+  const filtered = all.filter(q => String(q.class || 'HSC').toUpperCase() === cls.toUpperCase() && String(q.group || 'Science').toLowerCase() === grp.toLowerCase());
   const subMap = {};
   filtered.forEach(q => { const s = q.subject || 'Physics'; subMap[s] = (subMap[s] || 0) + 1; });
-  const subjects = Object.keys(subMap).sort();
-  if (subjects.length === 0) { container.innerHTML = `<p style="text-align:center;color:#666;padding:15px;">${cls} - ${grp} এর জন্য কোনো প্রশ্ন নেই।</p>`; return; }
-  let html = '';
+  const catalog = (window.SUBJECT_CATALOG[cls] && window.SUBJECT_CATALOG[cls][grp]) || Object.keys(subMap).sort();
+  const subjects = [...new Set([...catalog, ...Object.keys(subMap)])];
+  let html = `<p style="text-align:center;color:#64748b;font-size:13px;margin:0 0 12px;">${currentLang === 'en' ? 'Choose a subject. Subjects without questions will unlock when questions are added.' : 'বিষয় নির্বাচন করো। যে বিষয়ে এখনো প্রশ্ন নেই, প্রশ্ন যোগ হলে সেটি চালু হবে।'}</p>`;
+  html += '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;">';
   subjects.forEach(s => {
-    html += `<button onclick="startSubjectExam('${esc(s)}')" style="width:100%;padding:15px;margin-bottom:8px;border:none;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#2563eb);color:white;font-weight:bold;font-size:15px;display:flex;justify-content:space-between;align-items:center;">
-      <span>📘 ${esc(s)}</span>
-      <span style="background:rgba(255,255,255,0.25);padding:3px 10px;border-radius:12px;font-size:13px;">${subMap[s]} ${currentLang === 'en' ? 'Qs' : 'প্রশ্ন'}</span>
+    const count = subMap[s] || 0;
+    html += `<button ${count ? `onclick="startSubjectExam('${esc(s)}')"` : 'disabled'} style="min-width:0;padding:13px 9px;border:none;border-radius:13px;background:${count ? 'linear-gradient(135deg,#3b82f6,#2563eb)' : '#e2e8f0'};color:${count ? 'white' : '#64748b'};font-weight:bold;font-size:13px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:76px;opacity:${count ? '1' : '.9'};">
+      <span>📘 ${esc(s)}</span><span style="font-size:11px;font-weight:600;">${count ? `${count} ${currentLang === 'en' ? 'Questions' : 'টি প্রশ্ন'}` : (currentLang === 'en' ? 'Coming soon' : 'প্রশ্ন যোগ হয়নি')}</span>
     </button>`;
   });
+  html += '</div>';
   container.innerHTML = html;
 };
 
@@ -1596,7 +1738,9 @@ async function sendChatMsgToDb(userCode, text, sender) {
     const uName = uSnap.exists() ? uSnap.data().name : userCode;
     await setDoc(chatRef, { lastMessage: text, lastTime: msgData.timestamp, name: uName, code: userCode, sender }, { merge: true });
     checkAdminNotifications();
-  } catch (e) {}
+  } catch (e) {
+    showToast('মেসেজ পাঠানো যায়নি: ' + (e.message || 'আবার চেষ্টা করুন'), 'error', 3500);
+  }
 }
 window.checkUserNotifications = async function(code) {
   if (!code) return;
@@ -1664,7 +1808,7 @@ async function loadAll() {
     vocabReadList = []; vR.forEach(d => vocabReadList.push({ id: d.id, ...d.data() }));
     vocabPracticeQuestions = []; vP.forEach(d => vocabPracticeQuestions.push(d.data()));
     if (window.renderUserSubjects) renderUserSubjects();
-    checkAdminNotifications();
+    if (auth.currentUser && (auth.currentUser.email || '').toLowerCase() === ADMIN_EMAIL) checkAdminNotifications();
     const code = localStorage.getItem('studentCode');
     if (code) checkUserNotifications(code);
   } catch (e) {}
@@ -1836,11 +1980,8 @@ window.updateAdminSubjects = function() {
   const grp = document.getElementById('adminGroup')?.value;
   const ss = document.getElementById('subjectSelect');
   if (!ss) return;
-  const subjects = {
-    HSC: { Science: ['Physics','Chemistry','Biology','Higher Math','ICT','English','Bangla'], Arts: ['History','Geography','Civics','Logic','Islamic History','English','Bangla'], Commerce: ['Accounting','Business Organization & Management','Finance, Banking & Insurance','ICT','English','Bangla','General Knowledge'] },
-    SSC: { Science: ['Physics','Chemistry','Biology','Higher Math','Math','ICT','English','Bangla'], Arts: ['History','Geography','Civics','English','Bangla'], Commerce: ['Accounting','Business Entrepreneurship','Finance & Banking','ICT','English','Bangla','General Knowledge'] }
-  };
-  const arr = (subjects[cls] && subjects[cls][grp]) || ['Physics','Chemistry','Biology','Math','English','Bangla'];
+  const subjects = window.SUBJECT_CATALOG || {};
+  const arr = (subjects[cls] && subjects[cls][grp]) || ['Physics','Chemistry','Biology','Math','English','Bangla','General Knowledge'];
   ss.innerHTML = arr.map(s => `<option value="${s}">${s}</option>`).join('');
 };
 
@@ -1951,22 +2092,28 @@ window.importBulkFn = async function() {
     seen.add(key);
     valid.push({ ...q, subject, correct });
   });
-  for (let i = 0; i < valid.length; i += 400) {
-    const batch = writeBatch(db);
-    valid.slice(i, i + 400).forEach(q => {
-      const ref = doc(collection(db, 'questions'));
-      batch.set(ref, {
-        class: q.class || 'HSC', group: q.group || 'Science', subject: q.subject,
-        difficulty: q.difficulty || 'Medium', question: String(q.question).trim(), image: q.image || '',
-        optionA: q.optionA, optionB: q.optionB, optionC: q.optionC, optionD: q.optionD,
-        correct: q.correct, explanation: q.explanation || '', createdAt: Date.now()
+  try {
+    for (let i = 0; i < valid.length; i += 400) {
+      const batch = writeBatch(db);
+      valid.slice(i, i + 400).forEach(q => {
+        const ref = doc(collection(db, 'questions'));
+        batch.set(ref, {
+          class: q.class || 'HSC', group: q.group || 'Science', subject: q.subject,
+          difficulty: q.difficulty || 'Medium', question: String(q.question).trim(), image: q.image || '',
+          optionA: q.optionA, optionB: q.optionB, optionC: q.optionC, optionD: q.optionD,
+          correct: q.correct, explanation: q.explanation || '', createdAt: Date.now()
+        });
       });
-      ok++;
-    });
-    await batch.commit();
+      await batch.commit();
+      ok += valid.slice(i, i + 400).length;
+    }
+    msg.innerText = `✅ নতুন ${ok} টি ইমপোর্ট সফল, ডুপ্লিকেট/ভুল ${fail} টি বাদ দেওয়া হয়েছে`; msg.style.color = 'green';
+    await loadAll();
+  } catch (e) {
+    msg.innerText = `❌ ইমপোর্ট সম্পূর্ণ হয়নি: ${e.message || 'আবার চেষ্টা করুন'}`;
+    msg.style.color = 'red';
+    showToast('Bulk import ব্যর্থ হয়েছে। ডেটা যাচাই করে আবার চেষ্টা করুন।', 'error', 4000);
   }
-  msg.innerText = `✅ নতুন ${ok} টি ইমপোর্ট সফল, ডুপ্লিকেট ${fail} টি বাদ দেওয়া হয়েছে`; msg.style.color = 'green';
-  loadAll();
 };
 
 window.importVocabBulkFn = async function() {
@@ -2237,7 +2384,7 @@ window.loadAdminResultExamDropdown = async function() {
     let h = '<option value="">পরীক্ষা সিলেক্ট করুন...</option>';
     snap.forEach(d => {
       const ex = d.data();
-      h += `<option value="${d.id}">${esc(ex.title || ex.subject)} (${esc(ex.class)}-${esc(ex.group)})</option>`;
+      h += `<option value="${d.id}">${esc(ex.title || ex.subject)} (${esc(ex.class)}-${esc(Array.isArray(ex.groups) ? ex.groups.join(" + ") : (ex.group || ""))})</option>`;
     });
     sel.innerHTML = h;
   } catch (e) {}
@@ -2277,7 +2424,7 @@ window.downloadIndividualExamPdfSheet = async function() {
     const docHtml = '<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>Result Sheet</title>' +
       '<style>body{font-family:sans-serif;padding:20px;color:#111;}h2,h4{text-align:center;margin:5px 0;}table{width:100%;border-collapse:collapse;margin-top:20px;}th,td{border:1px solid #ccc;padding:8px 12px;text-align:center;font-size:14px;}th{background:#f3e8ff;color:#6b21a8;}.meta{text-align:center;margin-bottom:20px;color:#555;font-size:14px;}</style>' +
       '</head><body><h2>🎓 Simple Exam App - Result Sheet</h2><h4>' + esc(ex.title || ex.subject) + '</h4>' +
-      '<div class="meta">Class: ' + esc(ex.class) + ' | Group: ' + esc(ex.group) + ' | Subject: ' + esc(ex.subject) + ' | Total Students: ' + results.length + '</div>' +
+      '<div class="meta">Class: ' + esc(ex.class) + ' | Group: ' + esc(Array.isArray(ex.groups) ? ex.groups.join(" + ") : (ex.group || "")) + ' | Subject: ' + esc(ex.subject) + ' | Total Students: ' + results.length + '</div>' +
       '<table><thead><tr><th>Rank</th><th>Student Name</th><th>Code</th><th>Class - Group</th><th>Marks</th><th>Percentage (%)</th><th>Time</th></tr></thead><tbody>' +
       rowsHtml + '</tbody></table></body></html>';
 
@@ -2340,10 +2487,13 @@ window.deleteSingleChat = async function(userCode) {
   if (!confirm(`ব্যবহারকারী (${userCode}) এর সাথে সমস্ত চ্যাট মুছে ফেলবেন?`)) return;
   try {
     const subSnap = await getDocs(collection(db, 'messages', userCode, 'chat'));
-    const batch = writeBatch(db);
-    subSnap.forEach(d => batch.delete(d.ref));
-    batch.delete(doc(db, 'messages', userCode));
-    await batch.commit();
+    const chatDocs = subSnap.docs;
+    for (let i = 0; i < chatDocs.length; i += 400) {
+      const batch = writeBatch(db);
+      chatDocs.slice(i, i + 400).forEach(d => batch.delete(d.ref));
+      await batch.commit();
+    }
+    await deleteDoc(doc(db, 'messages', userCode));
     showToast('চ্যাট মুছে ফেলা হয়েছে ✅', 'success');
     loadChatListFn();
     checkAdminNotifications();
@@ -2357,10 +2507,13 @@ window.deleteAllUserChats = async function() {
     for (let d of snap.docs) {
       const uCode = d.id;
       const subSnap = await getDocs(collection(db, 'messages', uCode, 'chat'));
-      const batch = writeBatch(db);
-      subSnap.forEach(subD => batch.delete(subD.ref));
-      batch.delete(d.ref);
-      await batch.commit();
+      const chatDocs = subSnap.docs;
+      for (let i = 0; i < chatDocs.length; i += 400) {
+        const batch = writeBatch(db);
+        chatDocs.slice(i, i + 400).forEach(subD => batch.delete(subD.ref));
+        await batch.commit();
+      }
+      await deleteDoc(d.ref);
     }
     showToast('সব চ্যাট সফলভাবে মুছে ফেলা হয়েছে ✅', 'success');
     loadChatListFn();
@@ -2373,9 +2526,13 @@ window.openAdminChat = async function(userCode, userName) {
   document.getElementById('adminChatTitle').innerText = `💬 ${userName} (${userCode})`;
   try {
     const snap = await getDocs(collection(db, 'messages', userCode, 'chat'));
-    const batch = writeBatch(db);
-    snap.forEach(d => { if (d.data().sender === 'user' && !d.data().read) batch.update(doc(db, 'messages', userCode, 'chat', d.id), { read: true }); });
-    await batch.commit(); checkAdminNotifications();
+    const unread = snap.docs.filter(d => d.data().sender === 'user' && !d.data().read);
+    for (let i = 0; i < unread.length; i += 400) {
+      const batch = writeBatch(db);
+      unread.slice(i, i + 400).forEach(d => batch.update(d.ref, { read: true }));
+      await batch.commit();
+    }
+    checkAdminNotifications();
   } catch (e) {}
   listenAdminChat(userCode);
 };
@@ -2485,12 +2642,16 @@ window.loadNoticeFn = async function() {
   try { const s = await getDoc(doc(db, 'settings', 'notice')); if (s.exists() && s.data().text) document.getElementById('noticeInput').value = s.data().text; } catch (e) {}
 };
 window.saveNoticeFn = async function() {
-  const text = document.getElementById('noticeInput').value.trim();
+  const input = document.getElementById('noticeInput');
+  const text = (input?.value || '').trim();
   try {
-    await setDoc(doc(db, 'settings', 'notice'), { text });
-    showToast('সেভ ✅', 'success');
-    if (text) { document.getElementById('noticeText').innerText = text; document.getElementById('noticeBoard').style.display = 'block'; }
-  } catch (e) { showToast('ব্যর্থ', 'error'); }
+    await setDoc(doc(db, 'settings', 'notice'), { text, updatedAt: Date.now() }, { merge: true });
+    const board = document.getElementById('noticeBoard');
+    const boardText = document.getElementById('noticeText');
+    if (boardText) boardText.innerText = text;
+    if (board) board.style.display = text ? 'block' : 'none';
+    showToast('নোটিশ সেভ হয়েছে ✅', 'success');
+  } catch (e) { showToast('নোটিশ সেভ হয়নি: ' + (e.message || 'আবার চেষ্টা করুন'), 'error', 4000); }
 };
 
 window.loadNonSelectedNoticeFn = async function() {
@@ -2501,15 +2662,30 @@ window.saveNonSelectedNoticeFn = async function() {
   try { await setDoc(doc(db, 'settings', 'nonSelectedRoutineNotice'), { text, updatedAt: Date.now() }); showToast('নির্বাচিত নয় নোটিশ সেভ হয়েছে', 'success'); }
   catch(e) { showToast('সেভ হয়নি: ' + e.message, 'error'); }
 };
-window.clearNoticeFn = function() {
+window.clearNoticeFn = async function() {
   if (!confirm('মুছবেন?')) return;
-  setDoc(doc(db, 'settings', 'notice'), { text: '' }).then(() => { document.getElementById('noticeInput').value = ''; document.getElementById('noticeBoard').style.display = 'none'; showToast('মুছে ফেলা ✅', 'success'); });
+  try {
+    await setDoc(doc(db, 'settings', 'notice'), { text: '', updatedAt: Date.now() }, { merge: true });
+    const input = document.getElementById('noticeInput');
+    const board = document.getElementById('noticeBoard');
+    const boardText = document.getElementById('noticeText');
+    if (input) input.value = '';
+    if (boardText) boardText.innerText = '';
+    if (board) board.style.display = 'none';
+    showToast('নোটিশ মুছে ফেলা হয়েছে ✅', 'success');
+  } catch (e) { showToast('নোটিশ মোছা যায়নি: ' + (e.message || 'আবার চেষ্টা করুন'), 'error', 4000); }
 };
 window.setTimerFn = async function(sec) {
-  examTime = sec;
-  try { await setDoc(doc(db, 'settings', 'config'), { examTime: sec }); } catch (e) {}
-  const el = document.getElementById('currentTimer'); if (el) el.innerText = sec;
-  showToast('সেভ ✅', 'success');
+  const value = Number(sec);
+  if (!Number.isFinite(value) || value < 5 || value > 300) {
+    showToast('টাইমার ৫ থেকে ৩০০ সেকেন্ডের মধ্যে দিন।', 'warn'); return;
+  }
+  try {
+    await setDoc(doc(db, 'settings', 'config'), { examTime: value, updatedAt: Date.now() }, { merge: true });
+    examTime = value;
+    const el = document.getElementById('currentTimer'); if (el) el.innerText = value;
+    showToast('টাইমার সেভ হয়েছে ✅', 'success');
+  } catch (e) { showToast('টাইমার সেভ হয়নি: ' + (e.message || 'আবার চেষ্টা করুন'), 'error', 4000); }
 };
 window.downloadQuestionsBackup = async function() {
   try {
@@ -2566,7 +2742,7 @@ function renderRoutineCreateForm(body) {
       </div>
       <label style="display:flex; align-items:center; gap:8px; margin-bottom:8px; cursor:pointer; font-weight:bold; color:#4a00e0;">
         <input type="checkbox" id="rtCombinedCheck" onchange="toggleRoutineCombined(this)" style="width:18px;height:18px;"> 
-        🌐 Combined Exam (সায়েন্স ও আর্টস উভয় গ্রুপের সবাই দিতে পারবে)
+        🌐 Combined Exam (Science + Arts + Commerce)
       </label>
       <input id="rtSubject" placeholder="সাবজেক্ট (Physics)" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #ddd;border-radius:8px;">
       <input id="rtTitle" placeholder="পরীক্ষার নাম" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #ddd;border-radius:8px;">
@@ -2740,20 +2916,17 @@ window.startRoutineExamCreate = async function() {
   const startTs = new Date(startStr).getTime(); const endTs = new Date(endStr).getTime();
   if (endTs <= startTs) { showToast('শেষ সময় পরে হতে হবে', 'warn'); return; }
   const examGroupId = 'ex_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
-  showToast(`তৈরি... (${groups.length} গ্রুপ)`, 'info');
+  showToast(`তৈরি হচ্ছে... (${groups.length} গ্রুপের জন্য একটি পরীক্ষা)`, 'info');
   try {
-    for (const grp of groups) {
-      await addDoc(collection(db, 'routine_exams'), { 
-        examGroupId, class: cls, group: grp, subject, title, 
-        questions: window._routineQuestions, 
-        examDuration: duration, 
-        startTime: startTs, endTime: endTs, 
-        resultMode, negativeMarking: negVal,
-        published: resultMode === 'immediate', createdAt: Date.now() 
-      });
-    }
+    await addDoc(collection(db, 'routine_exams'), {
+      examGroupId, class: cls, group: groups.length === 1 ? groups[0] : 'All', groups: [...groups],
+      subject, title, questions: window._routineQuestions,
+      examDuration: duration, startTime: startTs, endTime: endTs,
+      resultMode, negativeMarking: negVal,
+      published: resultMode === 'immediate', createdAt: Date.now()
+    });
     window._routineQuestions = [];
-    showToast(`✅ ${groups.length} গ্রুপে চালু!`, 'success', 3000);
+    showToast(`✅ একটি পরীক্ষায় ${groups.join(', ')} গ্রুপ যুক্ত হয়েছে`, 'success', 3000);
     checkRoutineDot(); routineAdminTab('list');
   } catch (e) { showToast('ব্যর্থ: ' + e.message, 'error'); }
 };
@@ -2778,7 +2951,7 @@ async function renderRoutineAudienceList(body) {
       </div>
       <div style="margin-bottom:10px;color:#475569;font-size:13px;">মোট ইউজার: ${users.length} জন</div>
       <input id="rtAudienceSearch" placeholder="নাম বা Code দিয়ে খুঁজুন..." style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:8px;border:1px solid #ddd;border-radius:8px;">
-      <div id="rtUserChoices" style="max-height:48vh;overflow:auto;background:white;border:1px solid #e5e7eb;border-radius:8px;">${users.map(u=>`<label data-search="${esc((u.name+' '+u.code).toLowerCase())}" style="display:flex;gap:9px;align-items:center;padding:10px;border-bottom:1px solid #eee;"><input type="checkbox" value="${esc(u.code)}" ${selected.has(u.code)?'checked':''} style="width:18px;height:18px;"><span><b>${esc(u.name)}</b><small style="display:block;color:#64748b;">Code: ${esc(u.code)}</small></span></label>`).join('') || '<p style="padding:15px;">ডেটাবেজে কোনো ইউজার নেই।</p>'}</div>
+      <div id="rtUserChoices" style="max-height:48vh;overflow-y:auto;overflow-x:hidden;background:white;border:1px solid #e5e7eb;border-radius:8px;">${users.map(u=>`<label data-search="${esc((u.name+' '+u.code).toLowerCase())}" style="display:flex;gap:9px;align-items:center;padding:10px;border-bottom:1px solid #eee;"><input type="checkbox" value="${esc(u.code)}" ${selected.has(u.code)?'checked':''} style="width:18px;height:18px;"><span><b>${esc(u.name)}</b><small style="display:block;color:#64748b;">Code: ${esc(u.code)}</small></span></label>`).join('') || '<p style="padding:15px;">ডেটাবেজে কোনো ইউজার নেই।</p>'}</div>
       <div id="rtAudienceCount" style="margin:10px 0;color:#475569;font-weight:bold;">নির্বাচিত: ${selected.size} জন</div>
       <button id="rtSaveUsers" style="width:100%;padding:13px;background:#16a34a;color:white;border:0;border-radius:8px;font-weight:bold;">💾 Audience Save</button>
     </div>`;
@@ -2789,9 +2962,20 @@ async function renderRoutineAudienceList(body) {
     body.querySelector('#rtSelectNone').onclick=()=>{choices.querySelectorAll('input').forEach(x=>x.checked=false);updateCount();};
     body.querySelector('#rtAudienceSearch').oninput=e=>{const q=e.target.value.trim().toLowerCase();choices.querySelectorAll('label').forEach(l=>l.style.display=l.dataset.search.includes(q)?'flex':'none');};
     body.querySelector('#rtSaveUsers').onclick=async()=>{
+      const saveBtn = body.querySelector('#rtSaveUsers');
+      if (saveBtn.disabled) return;
       const codes=Array.from(choices.querySelectorAll('input:checked')).map(x=>x.value);
-      await setDoc(doc(db,'settings','routineAudience'),{allowedUsers:codes,updatedAt:Date.now()});
-      showToast(`✅ ${codes.length} জনের Audience সেভ হয়েছে`, 'success');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'সেভ হচ্ছে...';
+      try {
+        await setDoc(doc(db,'settings','routineAudience'),{allowedUsers:codes,updatedAt:Date.now()});
+        showToast(`✅ ${codes.length} জনের Audience সেভ হয়েছে`, 'success');
+        saveBtn.textContent = '✅ সেভ হয়েছে';
+      } catch (e) {
+        showToast('Audience সেভ হয়নি: ' + (e.message || 'আবার চেষ্টা করুন'), 'error', 4000);
+        saveBtn.disabled = false;
+        saveBtn.textContent = '💾 আবার সেভ করুন';
+      }
     };
   } catch(e) { body.innerHTML = `<p style="color:red;">ইউজার তালিকা লোড হয়নি: ${esc(e.message)}</p>`; }
 }
@@ -2810,7 +2994,7 @@ async function renderRoutineList(body) {
       const sc = st === 'চলছে' ? '#10b981' : st === 'শেষ' ? '#ef4444' : '#f59e0b';
       h += `<div style="background:white;padding:12px;border-radius:12px;margin-bottom:10px;border-left:4px solid ${sc};">
         <h4 style="margin:0 0 4px;color:#8b5cf6;">${esc(ex.title || ex.subject)}</h4>
-        <small style="color:#666;">${esc(ex.class)} - ${esc(ex.group)} | ${esc(ex.subject)}</small><br>
+        <small style="color:#666;">${esc(ex.class)} - ${esc(Array.isArray(ex.groups) ? ex.groups.join(' + ') : (ex.group || ''))} | ${esc(ex.subject)}</small><br>
         <small style="color:#999;">${ex.questions.length} প্রশ্ন • ${ex.examDuration} মিনিট • <b style="color:${sc};">${st}</b></small>
         <div style="display:flex;gap:5px;margin-top:8px;">
           <button onclick="viewRoutineResults('${ex._id}')" style="flex:1;padding:8px;background:#0ea5e9;color:white;border:none;border-radius:6px;font-weight:bold;font-size:12px;">📊 ফলাফল</button>
@@ -2878,7 +3062,7 @@ window.saveRoutineEditChanges = async function(examId, totalQ) {
     const optD = document.getElementById(`rtEdD_${i}`).value.trim();
     const correct = document.getElementById(`rtEdCorrect_${i}`).value;
     if (!qText || !optA || !optB || !optC || !optD) { showToast(`Q${i+1} এ ফিল্ড খালি রাখা যাবে না!`, 'warn'); return; }
-    updatedQuestions.push({ question: qText, optionA, optionB, optionC, optionD, correct, explanation: '' });
+    updatedQuestions.push({ question: qText, optionA: optA, optionB: optB, optionC: optC, optionD: optD, correct, explanation: '' });
   }
 
   try {
@@ -2895,15 +3079,18 @@ window.saveRoutineEditChanges = async function(examId, totalQ) {
 window.deleteRoutineExam = async function(id) {
   if (!confirm('ডিলিট? ফলাফলও মুছে যাবে।')) return;
   try {
-    await deleteDoc(doc(db, 'routine_exams', id));
     const rS = await getDocs(query(collection(db, 'routine_results'), where('examId', '==', id)));
-    const batch = writeBatch(db);
-    rS.forEach(d => batch.delete(d.ref));
-    await batch.commit();
-    showToast('ডিলিট ✅', 'success');
+    const resultDocs = rS.docs;
+    for (let i = 0; i < resultDocs.length; i += 400) {
+      const batch = writeBatch(db);
+      resultDocs.slice(i, i + 400).forEach(d => batch.delete(d.ref));
+      await batch.commit();
+    }
+    await deleteDoc(doc(db, 'routine_exams', id));
+    showToast('পরীক্ষা ও সংশ্লিষ্ট ফলাফল ডিলিট হয়েছে ✅', 'success');
     routineAdminTab('list', document.querySelectorAll('.routine-sub-tab button')[1]);
     checkRoutineDot();
-  } catch (e) { showToast('ব্যর্থ', 'error'); }
+  } catch (e) { showToast('ডিলিট সম্পূর্ণ হয়নি: ' + (e.message || 'আবার চেষ্টা করুন'), 'error', 4000); }
 };
 window.viewRoutineResults = async function(examId) {
   showPage('adminSubPage');
@@ -2981,11 +3168,11 @@ async function loadRoutineListForUser() {
   if (!ld) return;
   ld.innerHTML = '<p style="text-align:center;padding:18px;">রুটিন পরীক্ষা লোড হচ্ছে...</p>';
   const code = (localStorage.getItem('studentCode') || '').trim().toUpperCase();
-  const cls = localStorage.getItem('studentClass') || 'HSC';
-  const grp = localStorage.getItem('studentGroup') || 'Science';
+  const cls = (localStorage.getItem('studentClass') || 'HSC').trim().toUpperCase();
+  const grp = (localStorage.getItem('studentGroup') || 'Science').trim().toLowerCase();
+  const norm = v => String(v || '').trim().toLowerCase();
   try {
-    // Load the exam list independently so a settings/audience read error cannot hide every exam.
-    const snap = await getDocs(collection(db, 'routine_exams'));
+    const exams = await getRoutineExamsForStudent(cls);
     let audience = null, audienceError = null;
     try {
       const audienceSnap = await getDoc(doc(db, 'settings', 'routineAudience'));
@@ -2993,24 +3180,35 @@ async function loadRoutineListForUser() {
         ? audienceSnap.data().allowedUsers.map(v => String(v).trim().toUpperCase()) : null;
     } catch (e) { audienceError = e; console.warn('Routine audience read failed:', e); }
     const arr = [];
-    snap.forEach(d => { const e = d.data(); e._id = d.id; arr.push(e); });
+    exams.forEach(exam => {
+      const ex = { ...exam }; ex._id = exam.id;
+      const examGroups = Array.isArray(ex.groups) && ex.groups.length ? ex.groups : [ex.group || 'Science'];
+      const classMatches = !ex.class || norm(ex.class) === norm(cls);
+      const groupMatches = examGroups.some(g => norm(g) === grp || norm(g) === 'all');
+      if (classMatches && groupMatches) arr.push(ex);
+    });
     arr.sort((a,b)=>(Number(b.startTime)||0)-(Number(a.startTime)||0));
     if (!arr.length) {
-      ld.innerHTML = `<div style="text-align:center;padding:35px 15px;color:#666;"><div style="font-size:46px;">📭</div><p>এখনো কোনো রুটিন পরীক্ষা প্রকাশ করা হয়নি।</p><small>${esc(cls)} - ${esc(grp)}</small></div>`;
+      ld.innerHTML = `<div style="text-align:center;padding:35px 15px;color:#666;"><div style="font-size:46px;">📭</div><p>${esc(cls)} - ${esc(localStorage.getItem('studentGroup') || 'Science')} গ্রুপের জন্য কোনো রুটিন পরীক্ষা নেই।</p></div>`;
       return;
     }
     const now = Date.now();
-    let h = audienceError ? `<div style="padding:10px;background:#fff7ed;color:#9a3412;border-radius:8px;margin-bottom:12px;">Audience যাচাই করা যাচ্ছে না, তাই আপাতত পরীক্ষা শুরু করা যাবে না। কারণ: ${esc(audienceError.message || 'Permission denied')}</div>` : '';
+    let h = audienceError ? `<div style="padding:10px;background:#fff7ed;color:#9a3412;border-radius:8px;margin-bottom:12px;">Audience যাচাই করা যাচ্ছে না, তাই পরীক্ষা শুরু করা যাবে না। কারণ: ${esc(audienceError.message || 'Permission denied')}</div>` : '';
     arr.forEach(ex => {
       const st = now < Number(ex.startTime) ? 'upcoming' : now > Number(ex.endTime) ? 'ended' : 'active';
       const sb = st === 'active' ? '<span class="routine-window-badge routine-active-badge">🟢 চলছে</span>' : st === 'ended' ? '<span class="routine-window-badge routine-ended-badge">🔴 শেষ</span>' : '<span class="routine-window-badge routine-upcoming-badge">🟡 আসন্ন</span>';
       const att = localStorage.getItem('routineAttended_' + ex._id) === '1';
       const allowed = !audienceError && (audience === null || audience.includes(code));
-      const questionsCount = Array.isArray(ex.questions) ? ex.questions.length : 0;
-      h += `<div class="routine-card"><div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:6px;"><div style="flex:1;"><h3 style="margin:0 0 4px;color:#8b5cf6;">${esc(ex.title || ex.subject || 'রুটিন পরীক্ষা')}</h3><small style="color:#666;">${esc(ex.subject || '')} • ${esc(ex.class || '')} / ${esc(ex.group || '')}</small></div>${sb}</div>
-        <div class="routine-time-box"><div>🕐 <b>${formatDateTime(ex.startTime)}</b> → <b>${formatDateTime(ex.endTime)}</b></div><div>⏱️ ${Number(ex.examDuration)||0} মিনিট • ${questionsCount} প্রশ্ন</div></div>
-        ${audienceError ? `<button onclick="showToast('Audience যাচাই করা যাচ্ছে না। পরে আবার চেষ্টা করো।','warn')" style="width:100%;padding:12px;background:#64748b;color:white;border:0;border-radius:8px;">🔒 যাচাই অসম্পূর্ণ</button>` : !allowed ? `<button onclick="showNonSelectedRoutineNotice()" style="width:100%;padding:12px;background:#b45309;color:white;border:none;border-radius:8px;font-weight:bold;">🔒 পরীক্ষার জন্য নির্বাচিত নও</button>` : att ? `<button onclick="showRoutineResultForUser('${ex._id}')" style="width:100%;padding:12px;background:#0ea5e9;color:white;border:none;border-radius:8px;font-weight:bold;">📊 ফলাফল</button>` : st === 'active' ? `<button onclick="startRoutineExamForUser('${ex._id}')" style="width:100%;padding:12px;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:white;border:none;border-radius:8px;font-weight:bold;">▶️ শুরু করুন</button>` : `<button disabled style="width:100%;padding:12px;background:#ccc;color:#666;border:none;border-radius:8px;">${st === 'ended' ? '❌ শেষ' : '⏳ আসেনি'}</button>`}
-      </div>`;
+      const groupsLabel = (Array.isArray(ex.groups) && ex.groups.length ? ex.groups : [ex.group || 'Science']).join(' + ');
+      const count = Array.isArray(ex.questions) ? ex.questions.length : 0;
+      let action = '';
+      if (audienceError) action = `<button disabled style="width:100%;padding:12px;background:#64748b;color:white;border:0;border-radius:8px;">🔒 Audience যাচাই অসম্পূর্ণ</button>`;
+      else if (!allowed) action = `<button onclick="showNonSelectedRoutineNotice()" style="width:100%;padding:12px;background:#b45309;color:white;border:0;border-radius:8px;font-weight:bold;">🔒 পরীক্ষার জন্য নির্বাচিত নও</button>`;
+      else if (att) action = `<button onclick="showRoutineResultForUser('${ex._id}')" style="width:100%;padding:12px;background:#0ea5e9;color:white;border:0;border-radius:8px;font-weight:bold;">📊 বিস্তারিত ফলাফল</button>`;
+      else if (st === 'active') action = `<button onclick="startRoutineExamForUser('${ex._id}')" style="width:100%;padding:12px;background:linear-gradient(135deg,#2563eb,#4f46e5);color:white;border:0;border-radius:8px;font-weight:bold;">▶️ পরীক্ষা শুরু করুন</button>`;
+      else if (st === 'ended') action = `<button onclick="showRoutineExamDetailsForUser('${ex._id}')" style="width:100%;padding:12px;background:#64748b;color:white;border:0;border-radius:8px;font-weight:bold;">📄 পরীক্ষার বিস্তারিত</button>`;
+      else action = `<button disabled style="width:100%;padding:12px;background:#e5e7eb;color:#64748b;border:0;border-radius:8px;">⏳ এখনো শুরু হয়নি</button>`;
+      h += `<div class="routine-card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;"><div style="flex:1;min-width:0;"><h3 style="margin:0 0 5px;color:#2563eb;overflow-wrap:anywhere;">${esc(ex.title || ex.subject || 'রুটিন পরীক্ষা')}</h3><small style="color:#64748b;">${esc(ex.subject || '')} • ${esc(ex.class || cls)} / ${esc(groupsLabel)}</small></div>${sb}</div><div class="routine-time-box"><div>🕐 <b>${formatDateTime(ex.startTime)}</b> → <b>${formatDateTime(ex.endTime)}</b></div><div>⏱️ ${Number(ex.examDuration)||0} মিনিট • ${count} প্রশ্ন</div></div>${action}</div>`;
     });
     ld.innerHTML = h;
   } catch (e) {
@@ -3018,16 +3216,34 @@ async function loadRoutineListForUser() {
     ld.innerHTML = `<div style="padding:16px;background:#fef2f2;color:#991b1b;border-radius:10px;">রুটিন পরীক্ষা লোড হয়নি।<br><small>${esc(e.message || 'Unknown error')}</small><br><button onclick="showRoutineListForUser()" style="margin-top:10px;padding:9px 14px;background:#2563eb;color:white;border:0;border-radius:7px;">আবার চেষ্টা করুন</button></div>`;
   }
 }
+window.showRoutineExamDetailsForUser = async function(examId) {
+  const body = document.getElementById('routineResultUserBody');
+  showPage('routineResultUserScreen');
+  body.innerHTML = '<p style="text-align:center;padding:24px;">বিস্তারিত লোড হচ্ছে...</p>';
+  try {
+    const snap = await getDoc(doc(db, 'routine_exams', examId));
+    if (!snap.exists()) { body.innerHTML = '<p>পরীক্ষাটি পাওয়া যায়নি।</p>'; return; }
+    const ex = snap.data();
+    const groups = Array.isArray(ex.groups) && ex.groups.length ? ex.groups : [ex.group || 'Science'];
+    const code = (localStorage.getItem('studentCode') || '').trim().toUpperCase();
+    const rs = await getDocs(query(collection(db, 'routine_results'), where('examId', '==', examId)));
+    const myResult = rs.docs.map(d => d.data()).find(r => String(r.code || '').trim().toUpperCase() === code);
+    body.innerHTML = `<div class="routine-card"><h2 style="color:#2563eb;margin-top:0;">${esc(ex.title || 'রুটিন পরীক্ষা')}</h2><p><b>বিষয়:</b> ${esc(ex.subject || '—')}</p><p><b>গ্রুপ:</b> ${esc(groups.join(' + '))}</p><p><b>প্রশ্ন:</b> ${(ex.questions || []).length} টি</p><p><b>সময়:</b> ${Number(ex.examDuration)||0} মিনিট</p><p><b>পরীক্ষার সময়:</b> ${formatDateTime(ex.startTime)} — ${formatDateTime(ex.endTime)}</p><p style="color:#64748b;">এই পরীক্ষা শেষ হয়েছে; এখন শুধু বিস্তারিত ও জমা দেওয়া ফলাফল দেখা যাবে।</p>${myResult ? `<button onclick="showRoutineResultForUser('${examId}')" style="width:100%;padding:12px;background:#2563eb;color:white;border:0;border-radius:8px;">📊 আমার ফলাফল দেখুন</button>` : '<p style="padding:10px;background:#f1f5f9;border-radius:8px;">এই পরীক্ষায় তোমার কোনো জমা দেওয়া ফলাফল পাওয়া যায়নি।</p>'}<button onclick="showRoutineListForUser()" style="width:100%;padding:11px;margin-top:8px;background:#64748b;color:white;border:0;border-radius:8px;">ফিরে যান</button></div>`;
+  } catch(e) { body.innerHTML = `<p style="color:#b91c1c;">বিস্তারিত লোড হয়নি: ${esc(e.message || 'Error')}</p>`; }
+};
 window.startRoutineExamForUser = async function(examId) {
   try {
     const snap = await getDoc(doc(db, 'routine_exams', examId));
     if (!snap.exists()) { showToast('পাওয়া যায়নি', 'error'); return; }
     const ex = snap.data(); ex._id = examId;
     const currentCode = (localStorage.getItem('studentCode') || '').trim().toUpperCase();
-    if (!currentCode) { showToast('প্রথমে User Login করুন।', 'error'); return; }
+    const studentGroup = (localStorage.getItem('studentGroup') || 'Science').trim().toLowerCase();
+    const examGroups = Array.isArray(ex.groups) && ex.groups.length ? ex.groups : [ex.group || 'Science'];
+    if (!examGroups.some(g => String(g).trim().toLowerCase() === studentGroup || String(g).trim().toLowerCase() === 'all')) { showToast('এই পরীক্ষা তোমার গ্রুপের জন্য নয়।', 'error'); return; }
+    if (ex.class && String(ex.class).trim().toLowerCase() !== String(localStorage.getItem('studentClass') || 'HSC').trim().toLowerCase()) { showToast('এই পরীক্ষা তোমার ক্লাসের জন্য নয়।', 'error'); return; }
     const audienceSnap = await getDoc(doc(db, 'settings', 'routineAudience'));
-    const globalAudience = audienceSnap.exists() && Array.isArray(audienceSnap.data().allowedUsers) ? audienceSnap.data().allowedUsers : null;
-    if (Array.isArray(globalAudience) && !globalAudience.map(v => String(v).trim().toUpperCase()).includes(currentCode)) { showNonSelectedRoutineNotice(); return; }
+    const globalAudience = audienceSnap.exists() && Array.isArray(audienceSnap.data().allowedUsers) ? audienceSnap.data().allowedUsers.map(v => String(v).trim().toUpperCase()) : null;
+    if (Array.isArray(globalAudience) && !globalAudience.includes(currentCode)) { showNonSelectedRoutineNotice(); return; }
     if (!Array.isArray(ex.questions) || ex.questions.length === 0) {
       showToast('এই পরীক্ষায় প্রশ্ন নেই।', 'error'); return;
     }
@@ -3092,7 +3308,7 @@ async function finishRoutineExam() {
         const idx = mis.findIndex(m => m.question === q.question);
         const newMis = {
           class: routineExamDoc.class || cls,
-          group: routineExamDoc.group || grp,
+          group: grp,
           subject: sub,
           question: q.question || '',
           optionA: q.optionA || '',
@@ -3206,48 +3422,96 @@ window.showRoutineResultForUser = async function(examId) {
   } catch (e) { body.innerHTML = '<p style="color:red;">ব্যর্থ</p>'; }
 };
 
+let routineExamCache = null;
+let routineExamUnsubscribe = null;
+let routineExamListenerKey = null;
+let routineExamLoadPromise = null;
+function currentStudentRoutineKey() {
+  const code = (localStorage.getItem('studentCode') || '').trim().toUpperCase();
+  const cls = (localStorage.getItem('studentClass') || 'HSC').trim().toUpperCase();
+  return code ? `${code}|${cls}` : '';
+}
+async function getRoutineExamsForStudent(className) {
+  if (routineExamCache !== null) return routineExamCache;
+  if (!routineExamLoadPromise) {
+    routineExamLoadPromise = getDocs(query(collection(db, 'routine_exams'), where('class', '==', className)))
+      .then(snap => {
+        routineExamCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        return routineExamCache;
+      })
+      .finally(() => { routineExamLoadPromise = null; });
+  }
+  return routineExamLoadPromise;
+}
+function stopRoutineNotificationListener() {
+  if (routineExamUnsubscribe) {
+    try { routineExamUnsubscribe(); } catch (e) { console.warn('Routine listener cleanup failed:', e); }
+  }
+  routineExamUnsubscribe = null;
+  routineExamListenerKey = null;
+  routineExamCache = null;
+  routineExamLoadPromise = null;
+}
 function setupRoutineNotificationListener() {
-  const code = localStorage.getItem('studentCode');
+  const code = (localStorage.getItem('studentCode') || '').trim().toUpperCase();
+  const cls = (localStorage.getItem('studentClass') || 'HSC').trim().toUpperCase();
+  const grp = (localStorage.getItem('studentGroup') || 'Science').trim().toLowerCase();
+  const key = currentStudentRoutineKey();
   if (!code) return;
-  const cls = localStorage.getItem('studentClass') || 'HSC';
-  const grp = localStorage.getItem('studentGroup') || 'Science';
-  
-  onSnapshot(collection(db, 'routine_exams'), (snap) => {
+  if (routineExamUnsubscribe && routineExamListenerKey === key) return;
+  if (routineExamUnsubscribe) stopRoutineNotificationListener();
+  routineExamListenerKey = key;
+  let isInitialSnapshot = true;
+  const routineQuery = query(collection(db, 'routine_exams'), where('class', '==', cls));
+  const unsubscribe = onSnapshot(routineQuery, (snap) => {
+    routineExamCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     const now = Date.now();
-    snap.docChanges().forEach(change => {
-      if (change.type === 'added') {
+    if (!isInitialSnapshot) {
+      snap.docChanges().forEach(change => {
+        if (change.type !== 'added' || !code) return;
         const ex = change.doc.data();
-        const id = change.doc.id;
-        if (ex.class === cls && ex.group === grp && now >= ex.startTime && now <= ex.endTime) {
+        const groups = Array.isArray(ex.groups) && ex.groups.length ? ex.groups : [ex.group || 'Science'];
+        const classMatches = !ex.class || String(ex.class).trim().toUpperCase() === cls;
+        const groupMatches = groups.some(g => ['all', grp].includes(String(g).trim().toLowerCase()));
+        if (classMatches && groupMatches && now >= Number(ex.startTime) && now <= Number(ex.endTime)) {
+          const id = change.doc.id;
           const notifiedKey = 'notifiedRoutine_' + id;
           if (!localStorage.getItem(notifiedKey) && localStorage.getItem('routineAttended_' + id) !== '1') {
             localStorage.setItem(notifiedKey, '1');
-            showToast(`📢 নতুন রুটিন পরীক্ষা শুরু হয়েছে: ${ex.title}`, 'info', 5000);
+            showToast(`📢 নতুন রুটিন পরীক্ষা শুরু হয়েছে: ${ex.title || 'Routine Exam'}`, 'info', 5000);
             if ('Notification' in window && Notification.permission === 'granted') {
-              new Notification('📅 নতুন রুটিন পরীক্ষা!', {
-                body: `${ex.title} (${ex.subject}) পরীক্ষা এখন চলছে!`,
-                icon: '/icon192.png'
-              });
+              try { new Notification('📅 নতুন রুটিন পরীক্ষা!', { body:`${ex.title || 'Routine Exam'} (${ex.subject || ''}) পরীক্ষা এখন চলছে!`, icon:'/icon192.png' }); } catch (e) {}
             }
           }
         }
-      }
-    });
+      });
+    }
+    isInitialSnapshot = false;
     checkRoutineDot();
+  }, (error) => {
+    console.warn('Routine listener error:', error);
+    if (routineExamListenerKey === key) {
+      routineExamUnsubscribe = null;
+      routineExamListenerKey = null;
+      routineExamCache = null;
+    }
   });
+  routineExamUnsubscribe = unsubscribe;
 }
 
 window.checkRoutineDot = async function() {
   const dot = document.getElementById('routineDot'); if (!dot) return;
-  const code = localStorage.getItem('studentCode'); if (!code) { dot.style.display = 'none'; return; }
+  const code = localStorage.getItem('studentCode');
+  if (!code) { dot.style.display = 'none'; return; }
   const cls = localStorage.getItem('studentClass') || 'HSC';
   const grp = localStorage.getItem('studentGroup') || 'Science';
   try {
-    const snap = await getDocs(collection(db, 'routine_exams'));
-    const now = Date.now(); let has = false;
-    snap.forEach(d => {
-      const e = d.data();
-      if (e.class === cls && e.group === grp && now >= e.startTime && now <= e.endTime && localStorage.getItem('routineAttended_' + d.id) !== '1') has = true;
+    // Use the real-time listener's cache; only fetch once if it has not arrived yet.
+    if (routineExamCache === null) await getRoutineExamsForStudent(cls);
+    const now = Date.now();
+    const has = routineExamCache.some(e => {
+      const groups = Array.isArray(e.groups) ? e.groups : [e.group || 'Science'];
+      return String(e.class || 'HSC').toUpperCase() === cls.toUpperCase() && groups.some(g => String(g).toLowerCase() === grp.toLowerCase()) && now >= e.startTime && now <= e.endTime && localStorage.getItem('routineAttended_' + e.id) !== '1';
     });
     dot.style.display = has ? 'inline-block' : 'none';
   } catch (e) { dot.style.display = 'none'; }
@@ -3259,11 +3523,13 @@ loadAll().catch(e => { console.error('Initial data load failed:', e); showToast(
 if (localStorage.getItem('studentCode')) showPage('homeScreen');
 else if (!auth.currentUser) showPage('loginGate');
 setInterval(() => {
-  if (localStorage.getItem('studentCode')) checkUserNotifications(localStorage.getItem('studentCode'));
+  if (document.visibilityState !== 'visible') return;
+  const code = localStorage.getItem('studentCode');
+  if (code) checkUserNotifications(code);
   checkRoutineDot();
-}, 30000);
+}, 60000);
+if (localStorage.getItem('studentCode')) setupRoutineNotificationListener();
 checkRoutineDot();
-setupRoutineNotificationListener();
 </script>
 </body>
 </html>
