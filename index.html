@@ -1608,23 +1608,46 @@ window.showBookmarksPage = function() {
 window.removeBookmark = function(idx) {
   let b = JSON.parse(localStorage.getItem('bookmarks') || '[]'); b.splice(idx, 1); localStorage.setItem('bookmarks', JSON.stringify(b)); showBookmarksPage();
 };
+window.studyNotesCache = [];
 window.showNotesPage = async function() {
-  showPage('otherUserPages'); document.getElementById('otherTitle').innerText = '📚 স্টাডি নোটস';
-  document.getElementById('otherBody').innerHTML = 'লোড হচ্ছে...';
+  showPage('otherUserPages');
+  document.getElementById('otherTitle').innerText = '📚 স্টাডি নোটস';
+  const bodyEl = document.getElementById('otherBody');
+  bodyEl.innerHTML = '<p style="text-align:center;padding:20px;">নোট লোড হচ্ছে...</p>';
   try {
     const snap = await getDocs(collection(db, 'notes'));
-    const arr = []; snap.forEach(d => arr.push(d.data()));
-    if (arr.length === 0) { document.getElementById('otherBody').innerHTML = "<p style='text-align:center;color:#666;'>কোনো নোট নেই।</p>"; return; }
+    window.studyNotesCache = [];
+    snap.forEach(d => window.studyNotesCache.push({ ...d.data(), _id: d.id }));
+    window.studyNotesCache.sort((a,b) => (b.timestamp||0) - (a.timestamp||0));
+    if (!window.studyNotesCache.length) {
+      bodyEl.innerHTML = "<p style='text-align:center;color:#666;padding:20px;'>কোনো নোট নেই।</p>";
+      return;
+    }
     let h = '';
-    arr.forEach(n => {
-      h += `<div style="background:white; padding:15px; border-radius:12px; margin-bottom:10px; border-left:4px solid #14b8a6;">
-        <h4 style="margin:0 0 6px; color:#14b8a6;">${esc(n.title||'')}</h4>
-        <p style="margin:0; white-space:pre-wrap;">${esc(n.body||'')}</p>
-        <small style="color:#999;">${esc(n.time||'')}</small>
-      </div>`;
+    window.studyNotesCache.forEach((n, i) => {
+      h += `<button type="button" onclick="openStudyNote(${i})" style="display:block;width:100%;text-align:left;background:#fff;padding:15px;border:1px solid #e5e7eb;border-radius:12px;margin-bottom:10px;border-left:4px solid #14b8a6;cursor:pointer;color:#1f2937;box-shadow:0 2px 8px rgba(0,0,0,.04);">
+        <strong style="display:block;color:#0f9f91;font-size:16px;margin-bottom:6px;">${esc(n.title||'শিরোনামহীন নোট')}</strong>
+        <span style="display:block;color:#64748b;font-size:13px;">${esc((n.body||'').replace(/\s+/g,' ').slice(0,120))}${(n.body||'').length>120?'…':''}</span>
+        <small style="display:block;color:#999;margin-top:8px;">${esc(n.time||'')} · বিস্তারিত পড়তে চাপ দিন →</small>
+      </button>`;
     });
-    document.getElementById('otherBody').innerHTML = h;
-  } catch (e) { document.getElementById('otherBody').innerHTML = 'ব্যর্থ'; }
+    bodyEl.innerHTML = h;
+  } catch (e) {
+    console.error('Study notes load failed:', e);
+    bodyEl.innerHTML = "<p style='text-align:center;color:#dc2626;padding:20px;'>নোট লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</p><button onclick='showNotesPage()' style='padding:10px 16px;border:0;border-radius:8px;background:#2563eb;color:white;'>আবার চেষ্টা করুন</button>";
+  }
+};
+window.openStudyNote = function(index) {
+  const n = window.studyNotesCache?.[index];
+  if (!n) { showNotesPage(); return; }
+  document.getElementById('otherTitle').innerText = '📚 ' + (n.title || 'স্টাডি নোট');
+  document.getElementById('otherBody').innerHTML = `
+    <button type="button" onclick="showNotesPage()" style="padding:9px 14px;margin-bottom:12px;border:0;border-radius:9px;background:#e0f2fe;color:#075985;font-weight:bold;">← সব নোটে ফিরে যান</button>
+    <article style="background:#fff;padding:18px;border-radius:14px;border:1px solid #e5e7eb;border-left:4px solid #14b8a6;box-shadow:0 3px 12px rgba(0,0,0,.05);">
+      <h2 style="margin:0 0 8px;color:#0f9f91;font-size:20px;">${esc(n.title||'শিরোনামহীন নোট')}</h2>
+      <small style="display:block;color:#999;margin-bottom:14px;">${esc(n.time||'')}</small>
+      <div style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;color:#1f2937;font-size:15px;">${esc(n.body||'')}</div>
+    </article>`;
 };
 
 window.showMistakePage = function() { showPage('mistakeScreen'); updateMistakeSubjects(); };
@@ -2665,8 +2688,8 @@ window.saveNoteFn = async function() {
     await addDoc(collection(db, 'notes'), { title, body, time: new Date().toLocaleString('bn-BD'), timestamp: Date.now() });
     showToast('সেভ ✅', 'success');
     document.getElementById('noteTitle').value = ''; document.getElementById('noteBody').value = '';
-    loadNotesFn();
-  } catch (e) { showToast('ব্যর্থ', 'error'); }
+    await loadNotesFn();
+  } catch (e) { console.error('Note save failed:', e); showToast('নোট সেভ হয়নি: ' + (e.message || 'সমস্যা'), 'error', 5000); }
 };
 window.loadNotesFn = async function() {
   const ld = document.getElementById('notesList'); if (!ld) return;
@@ -2686,11 +2709,11 @@ window.loadNotesFn = async function() {
       </div>`;
     });
     ld.innerHTML = h;
-  } catch (e) { ld.innerHTML = 'ব্যর্থ'; }
+  } catch (e) { console.error('Admin notes load failed:', e); ld.innerHTML = `<p style='color:#dc2626;'>নোট লোড হয়নি: ${esc(e.message || 'সমস্যা')}</p>`; }
 };
 window.deleteNoteFn = async function(id) {
   if (!confirm('ডিলিট?')) return;
-  try { await deleteDoc(doc(db, 'notes', id)); loadNotesFn(); } catch (e) {}
+  try { await deleteDoc(doc(db, 'notes', id)); await loadNotesFn(); showToast('নোট ডিলিট হয়েছে', 'success'); } catch (e) { console.error('Note delete failed:', e); showToast('নোট ডিলিট হয়নি: ' + (e.message || 'সমস্যা'), 'error', 5000); }
 };
 window.loadReportsFn = async function() {
   const ld = document.getElementById('reportsList'); if (!ld) return;
