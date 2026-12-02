@@ -2273,7 +2273,13 @@ window.loadListFn = async function() {
         </div>
       </div>
       <div id="adminQContainer"></div>`;
-    if (window.updateBulkTargetSubjects) window.updateBulkTargetSubjects();
+    if (window.updateBulkTargetSubjects) {
+      const targetClass = document.getElementById('bulkTargetClass');
+      const targetGroup = document.getElementById('bulkTargetGroup');
+      targetClass?.addEventListener('change', window.updateBulkTargetSubjects);
+      targetGroup?.addEventListener('change', window.updateBulkTargetSubjects);
+      window.updateBulkTargetSubjects();
+    }
     const c = document.getElementById('adminQContainer');
     let count = 0;
     all.forEach(q => {
@@ -2307,15 +2313,42 @@ window.toggleSelectAllAdminQ = function() {
   cbs.forEach(cb => cb.checked = !all);
 };
 window.updateBulkTargetSubjects = function() {
-  const cls = document.getElementById('bulkTargetClass')?.value || 'HSC';
-  const grp = document.getElementById('bulkTargetGroup')?.value || 'Science';
+  const classSelect = document.getElementById('bulkTargetClass');
+  const groupSelect = document.getElementById('bulkTargetGroup');
   const subjectSelect = document.getElementById('bulkTargetSubject');
-  if (!subjectSelect) return;
+  if (!classSelect || !groupSelect || !subjectSelect) return;
+
+  const cls = String(classSelect.value || 'HSC').trim().toUpperCase();
+  const grp = String(groupSelect.value || 'Science').trim();
   const catalog = window.SUBJECT_CATALOG || {};
-  const subjects = (catalog[cls] && catalog[cls][grp]) || [];
-  const previous = subjectSelect.value;
-  subjectSelect.innerHTML = subjects.map(subject => `<option value="${esc(subject)}">${esc(subject)}</option>`).join('');
-  if (subjects.includes(previous)) subjectSelect.value = previous;
+  const classCatalog = catalog[cls] || catalog.HSC || {};
+  const groupKey = Object.keys(classCatalog).find(k => k.toLowerCase() === grp.toLowerCase());
+  let subjects = groupKey ? classCatalog[groupKey] : [];
+
+  // Safe fallback: never leave Science subjects visible for Arts/Commerce.
+  if (!Array.isArray(subjects) || subjects.length === 0) {
+    subjects = grp.toLowerCase() === 'arts'
+      ? ['Bangla','English','ICT','Civics & Good Governance','Economics','Logic','Sociology','Social Work','History','Islamic History & Culture','Geography']
+      : grp.toLowerCase() === 'commerce'
+        ? ['Accounting','Business Organization & Management','Finance, Banking & Insurance','Production Management & Marketing','Economics','ICT','English','Bangla']
+        : ['Physics','Chemistry','Biology','Higher Math','ICT','English','Bangla'];
+  }
+
+  // General Knowledge must be available for every class/group.
+  subjects = [...subjects];
+  if (!subjects.some(subject => String(subject).trim().toLowerCase() === 'general knowledge')) {
+    subjects.push('General Knowledge');
+  }
+
+  subjectSelect.replaceChildren();
+  subjects.forEach(subject => {
+    const option = document.createElement('option');
+    option.value = subject;
+    option.textContent = subject;
+    subjectSelect.appendChild(option);
+  });
+  // Always choose the first subject in the newly selected group.
+  subjectSelect.selectedIndex = 0;
 };
 
 window.executeBulkCopyMove = async function(action) {
