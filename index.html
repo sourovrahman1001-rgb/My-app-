@@ -1875,7 +1875,20 @@ window.showAdminPage = function(pageId) {
     bulkBox: { title: '📥 Bulk Import', html: `
       <div style="background:white;padding:15px;border-radius:12px; margin-bottom:15px;">
         <h4 style="color:#007bff; margin-top:0;">📝 MCQ Questions Bulk Import</h4>
-        <div class="bulk-format-box">[{"class":"HSC","group":"Science","subject":"Physics","question":"...","optionA":"...","optionB":"...","optionC":"...","optionD":"...","correct":"A"}]</div>
+        <div class="bulk-format-box">[
+  {
+    "question": "Question text here",
+    "optionA": "Option A text",
+    "optionB": "Option B text",
+    "optionC": "Option C text",
+    "optionD": "Option D text",
+    "Correct": "A",
+    "explanation": "Explanation text here",
+    "class": "HSC",
+    "group": "Science",
+    "subject": "Physics"
+  }
+]</div>
         <textarea id="bulkJson" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;min-height:100px;font-family:monospace;font-size:12px;"></textarea>
         <button onclick="importBulkFn()" style="width:100%;padding:12px;margin-top:10px;background:#007bff;color:white;border:none;border-radius:8px;font-weight:bold;">MCQ ইমপোর্ট 🚀</button>
         <p id="bulkMsg" style="text-align:center;margin-top:6px;font-weight:bold;"></p>
@@ -1889,7 +1902,20 @@ window.showAdminPage = function(pageId) {
       </div>
       <div style="background:white;padding:15px;border-radius:12px;">
         <h4 style="color:#8b5cf6; margin-top:0;">🔤 Vocab MCQ Bulk Import</h4>
-        <div class="bulk-format-box">[{"word":"Apple","question":"Meaning of Apple?","optionA":"আপেল","optionB":"বল","optionC":"কলা","optionD":"ডিম","correct":"A"}]</div>
+        <div class="bulk-format-box">[
+  {
+    "question": "Meaning of Apple?",
+    "optionA": "আপেল",
+    "optionB": "বল",
+    "optionC": "কলা",
+    "optionD": "ডিম",
+    "Correct": "A",
+    "explanation": "সঠিক উত্তর আপেল।",
+    "class": "HSC",
+    "group": "Science",
+    "subject": "Physics"
+  }
+]</div>
         <textarea id="vocabMcqBulkJson" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;min-height:100px;font-family:monospace;font-size:12px;"></textarea>
         <button onclick="importVocabMcqBulkFn()" style="width:100%;padding:12px;margin-top:10px;background:#8b5cf6;color:white;border:none;border-radius:8px;font-weight:bold;">ভোকাব MCQ ইমপোর্ট 🚀</button>
         <p id="vocabMcqBulkMsg" style="text-align:center;margin-top:6px;font-weight:bold;"></p>
@@ -1902,7 +1928,7 @@ window.showAdminPage = function(pageId) {
       <select id="filterSubject" onchange="loadListFn()" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:8px;"><option value="all">সব Subject</option><option value="Physics">Physics</option><option value="Chemistry">Chemistry</option><option value="Biology">Biology</option><option value="Higher Math">Higher Math</option><option value="Math">Math</option><option value="ICT">ICT</option><option value="Bangla">Bangla</option><option value="English">English</option></select>
       <input type="text" id="searchList" placeholder="🔍 খুঁজুন..." oninput="loadListFn()" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:8px;">
       <div id="qList">লোড...</div>` },
-    repeatedBox: { title: '⚠️ রিপিট প্রশ্ন', html: `
+    repeatedBox: { title: '⚠️ রিপিট প্রশ্ন/ভোকাবুলারি', html: `
       <input type="text" id="searchRepeated" placeholder="🔍 খুঁজুন..." oninput="loadRepeatedFn()" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:8px;">
       <div style="display:flex;gap:5px;margin-bottom:10px;">
         <button onclick="toggleSelectAllRepeated()" style="flex:1;padding:10px;background:#3b82f6;color:white;border:none;border-radius:8px;font-weight:bold;font-size:13px;">সব সিলেক্ট</button>
@@ -2082,7 +2108,7 @@ window.importBulkFn = async function() {
   const valid = [];
   arr.forEach(q => {
     if (!q || !String(q.question || '').trim() || !['A','B','C','D'].every(k => String(q['option'+k] || '').trim())) { fail++; return; }
-    const raw = String(q.correct ?? q.answer ?? q.ans ?? '').trim();
+    const raw = String(q.Correct ?? q.correct ?? q.answer ?? q.ans ?? '').trim();
     const m = raw.match(/^(?:OPTION\s*)?([A-D])(?:[\s).,:-]|$)/i);
     const correct = m ? m[1].toUpperCase() : null;
     if (!correct) { fail++; return; }
@@ -2146,25 +2172,39 @@ window.importVocabMcqBulkFn = async function() {
   let arr;
   try { arr = JSON.parse(txt); } catch (e) { msg.innerText = '❌ ভুল JSON!'; msg.style.color = 'red'; return; }
   if (!Array.isArray(arr)) { msg.innerText = '❌ Array দিন!'; msg.style.color = 'red'; return; }
-  msg.innerText = 'ইমপোর্ট হচ্ছে...';
+  const valid = [], invalid = [];
+  arr.forEach((v, index) => {
+    const raw = String(v?.Correct ?? v?.correct ?? v?.answer ?? v?.ans ?? '').trim();
+    const match = raw.match(/^(?:OPTION\s*)?([A-D])(?:[\s).,:-]|$)/i);
+    if (!v || !String(v.question || '').trim() || !['A','B','C','D'].every(k => String(v['option'+k] || '').trim()) || !match) {
+      invalid.push(index + 1); return;
+    }
+    valid.push({
+      question: String(v.question).trim(), optionA: String(v.optionA).trim(),
+      optionB: String(v.optionB).trim(), optionC: String(v.optionC).trim(),
+      optionD: String(v.optionD).trim(), correct: match[1].toUpperCase(),
+      explanation: String(v.explanation || ''), class: String(v.class || 'HSC'),
+      group: String(v.group || 'Science'), subject: String(v.subject || 'English')
+    });
+  });
+  if (!valid.length) { msg.innerText = `❌ কোনো বৈধ প্রশ্ন নেই। ভুল: ${invalid.length}`; msg.style.color = 'red'; return; }
+  msg.innerText = `ইমপোর্ট হচ্ছে... (${valid.length})`; msg.style.color = '#8b5cf6';
+  let ok = 0;
   try {
-    const valid = arr.filter(v => v && String(v.word || '').trim() && ['A','B','C','D'].every(k => String(v['option'+k] || '').trim()) && /^(?:OPTION\s*)?[A-D](?:[\s).,:-]|$)/i.test(String(v.correct ?? v.answer ?? v.ans ?? '').trim()));
     for (let i = 0; i < valid.length; i += 400) {
+      const chunk = valid.slice(i, i + 400);
       const batch = writeBatch(db);
-      valid.slice(i, i + 400).forEach(v => {
-        const r2 = doc(collection(db, 'vocab_practice'));
-        const correct = String(v.correct ?? v.answer ?? v.ans).trim().match(/^(?:OPTION\s*)?([A-D])/i)[1].toUpperCase();
-        batch.set(r2, {
-          question: v.question || `Meaning of '${v.word}'?`,
-          optionA: v.optionA, optionB: v.optionB, optionC: v.optionC, optionD: v.optionD,
-          correct, word: v.word, createdAt: Date.now()
-        });
+      chunk.forEach(v => {
+        const ref = doc(collection(db, 'vocab_practice'));
+        batch.set(ref, { ...v, createdAt: Date.now() });
       });
       await batch.commit();
+      ok += chunk.length;
     }
-    msg.innerText = '✅ ভোকাব MCQ ইমপোর্ট সফল!'; msg.style.color = 'green';
-    loadAll();
-  } catch (e) { msg.innerText = '❌ ' + e.message; msg.style.color = 'red'; }
+    msg.innerText = `✅ ${ok} টি ভোকাব MCQ ইমপোর্ট সফল${invalid.length ? `, ${invalid.length} টি ভুল বাদ` : ''}`;
+    msg.style.color = 'green';
+    await loadAll();
+  } catch (e) { msg.innerText = '❌ ' + (e.message || 'ইমপোর্ট ব্যর্থ'); msg.style.color = 'red'; }
 };
 
 window.loadListFn = async function() {
@@ -2281,72 +2321,110 @@ window.deleteAdminQ = async function(id) {
 };
 
 window.loadRepeatedFn = async function() {
-  const search = (document.getElementById('searchRepeated')?.value || '').toLowerCase();
+  const search = (document.getElementById('searchRepeated')?.value || '').trim().toLowerCase();
   const ld = document.getElementById('repeatedList'); if (!ld) return;
   ld.innerHTML = 'লোড...';
   try {
-    const snap = await getDocs(collection(db, 'questions')); const all = [];
-    snap.forEach(d => { const data = d.data(); data._id = d.id; all.push(data); });
-    const grouped = {};
-    all.forEach(q => {
-      if (search && !q.question.toLowerCase().includes(search)) return;
-      const k = (q.question || '').trim().toLowerCase();
-      const uK = `${q.class || 'HSC'}_${q.group || 'Science'}_${q.subject || 'General'}_${k}`;
-      if (!grouped[uK]) grouped[uK] = [];
-      grouped[uK].push(q);
+    const [qSnap, vSnap] = await Promise.all([
+      getDocs(collection(db, 'questions')),
+      getDocs(collection(db, 'vocab_read'))
+    ]);
+    const groups = new Map();
+    qSnap.forEach(d => {
+      const q = d.data();
+      const question = String(q.question || '').trim();
+      if (!question || (search && !question.toLowerCase().includes(search))) return;
+      const key = `question|${String(q.class || 'HSC').toLowerCase()}|${String(q.group || 'Science').toLowerCase()}|${String(q.subject || 'General').toLowerCase()}|${question.toLowerCase()}`;
+      if (!groups.has(key)) groups.set(key, { type: 'question', label: question, items: [] });
+      groups.get(key).items.push({ ...q, _id: d.id, _collection: 'questions' });
     });
-    ld.innerHTML = ''; let count = 0;
-    for (let key in grouped) {
-      if (grouped[key].length > 1) {
-        const g = grouped[key]; let dups = [];
-        for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) {
-          let df = 0; ['optionA','optionB','optionC','optionD'].forEach(o => { if ((g[i][o]||'').trim() !== (g[j][o]||'').trim()) df++; });
-          if (df < 3) { if (!dups.includes(g[i])) dups.push(g[i]); if (!dups.includes(g[j])) dups.push(g[j]); }
-        }
-        if (dups.length > 1) {
-          count++;
-          let h = `<div style="background:#fff0f0; padding:12px; border-radius:12px; margin-bottom:10px; border:1px solid #ef4444;">
-            <div style="font-weight:bold; color:#ef4444; margin-bottom:5px;">⚠️ ${dups.length} টি সদৃশ</div>
-            <b>${esc(dups[0].question)}</b><div style="margin-top:8px;">`;
-          dups.forEach(q => {
-            h += `<div style="background:white; padding:8px; border-radius:8px; margin-bottom:5px; display:flex; justify-content:space-between; align-items:center;">
-              <div style="display:flex; align-items:center; gap:5px;">
-                <input type="checkbox" class="rep-checkbox" value="${esc(q._id)}" style="width:18px; height:18px;">
-                <span style="font-size:12px; color:#666;">${esc(q.subject)} | A:${esc(q.optionA)}</span>
-              </div>
-              <button onclick="deleteRepeatedQ('${esc(q._id)}')" style="padding:5px 10px; border:none; border-radius:5px; background:#ef4444; color:white; font-size:12px;">🗑️</button>
-            </div>`;
+    vSnap.forEach(d => {
+      const v = d.data();
+      const word = String(v.word || '').trim();
+      if (!word || (search && !word.toLowerCase().includes(search) && !String(v.meaning || '').toLowerCase().includes(search))) return;
+      const key = `vocab|${word.toLowerCase()}`;
+      if (!groups.has(key)) groups.set(key, { type: 'vocab', label: word, items: [] });
+      groups.get(key).items.push({ ...v, _id: d.id, _collection: 'vocab_read' });
+    });
+    ld.innerHTML = '';
+    let count = 0;
+    for (const group of groups.values()) {
+      let duplicates = group.items;
+      if (group.type === 'question' && duplicates.length > 1) {
+        const matched = new Set();
+        for (let i = 0; i < duplicates.length; i++) for (let j = i + 1; j < duplicates.length; j++) {
+          let differences = 0;
+          ['optionA','optionB','optionC','optionD'].forEach(k => {
+            if (String(duplicates[i][k] || '').trim() !== String(duplicates[j][k] || '').trim()) differences++;
           });
-          h += '</div></div>'; ld.innerHTML += h;
+          if (differences < 3) { matched.add(i); matched.add(j); }
         }
+        duplicates = [...matched].sort((a,b) => a-b).map(i => duplicates[i]);
       }
+      if (duplicates.length < 2) continue;
+      count++;
+      const title = group.type === 'vocab' ? `📖 Read Vocabulary: ${esc(group.label)}` : `📝 ${esc(group.label)}`;
+      let html = `<div style="background:#fff0f0;padding:12px;border-radius:12px;margin-bottom:10px;border:1px solid #ef4444;">
+        <div style="font-weight:bold;color:#ef4444;margin-bottom:7px;">⚠️ ${duplicates.length} টি রিপিট ${group.type === 'vocab' ? 'শব্দ' : 'প্রশ্ন'}</div>
+        <b>${title}</b><div style="margin-top:8px;">`;
+      duplicates.forEach((item, index) => {
+        const detail = group.type === 'vocab'
+          ? `অর্থ: ${esc(item.meaning || '-')}`
+          : `${esc(item.class || 'HSC')} | ${esc(item.group || 'Science')} | ${esc(item.subject || 'General')} | A: ${esc(item.optionA || '-')}`;
+        html += `<div style="background:white;padding:8px;border-radius:8px;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+            <input type="checkbox" class="rep-checkbox" data-collection="${item._collection}" value="${esc(item._id)}" style="width:18px;height:18px;flex-shrink:0;">
+            <span style="font-size:12px;color:#666;overflow-wrap:anywhere;">${detail}</span>
+          </div>
+          <button onclick="deleteRepeatedItem('${item._collection}','${esc(item._id)}')" style="padding:5px 10px;border:none;border-radius:5px;background:#ef4444;color:white;font-size:12px;flex-shrink:0;">🗑️</button>
+        </div>`;
+      });
+      html += '</div></div>';
+      ld.insertAdjacentHTML('beforeend', html);
     }
-    if (count === 0) ld.innerHTML = "রিপিট নেই! 🎉";
-  } catch (e) { ld.innerHTML = "ব্যর্থ"; }
+    if (count === 0) ld.innerHTML = 'রিপিট প্রশ্ন/ভোকাবুলারি নেই! 🎉';
+  } catch (e) { ld.innerHTML = `লোড ব্যর্থ: ${esc(e.message || 'আবার চেষ্টা করুন')}`; }
 };
 window.toggleSelectAllRepeated = function() {
-  document.querySelectorAll('#repeatedList > div').forEach(g => {
-    const cbs = g.querySelectorAll('.rep-checkbox');
-    cbs.forEach((cb, i) => cb.checked = i > 0);
+  document.querySelectorAll('#repeatedList .rep-checkbox').forEach((cb, index) => {
+    // প্রতিটি duplicate group-এর প্রথম entry রেখে বাকিগুলো default select করা হয়।
+    const group = cb.closest('div[style*="background:#fff0f0"]');
+    const groupChecks = group ? Array.from(group.querySelectorAll('.rep-checkbox')) : [];
+    cb.checked = groupChecks.indexOf(cb) > 0;
   });
 };
 window.deleteSelectedRepeated = async function() {
-  const cbs = document.querySelectorAll('.rep-checkbox:checked');
-  if (cbs.length === 0) { showToast('সিলেক্ট করুন', 'warn'); return; }
-  if (!confirm(`${cbs.length} টি ডিলিট?`)) return;
+  const cbs = Array.from(document.querySelectorAll('#repeatedList .rep-checkbox:checked'));
+  if (!cbs.length) { showToast('সিলেক্ট করুন', 'warn'); return; }
+  if (!confirm(`${cbs.length} টি আইটেম ডিলিট করবেন?`)) return;
   try {
-    for (let i = 0; i < cbs.length; i += 400) {
-      const batch = writeBatch(db);
-      Array.from(cbs).slice(i, i + 400).forEach(cb => batch.delete(doc(db, 'questions', cb.value)));
-      await batch.commit();
+    const buckets = new Map();
+    cbs.forEach(cb => {
+      const collectionName = cb.dataset.collection || 'questions';
+      if (!buckets.has(collectionName)) buckets.set(collectionName, []);
+      buckets.get(collectionName).push(cb.value);
+    });
+    for (const [collectionName, ids] of buckets) {
+      for (let i = 0; i < ids.length; i += 400) {
+        const batch = writeBatch(db);
+        ids.slice(i, i + 400).forEach(id => batch.delete(doc(db, collectionName, id)));
+        await batch.commit();
+      }
     }
-    showToast(`${cbs.length} ডিলিট ✅`, 'success'); loadRepeatedFn(); loadAll();
-  } catch (e) { showToast('ব্যর্থ', 'error'); }
+    showToast(`${cbs.length} টি ডিলিট ✅`, 'success');
+    await loadRepeatedFn(); await loadAll();
+  } catch (e) { showToast('ডিলিট ব্যর্থ: ' + (e.message || ''), 'error'); }
 };
-window.deleteRepeatedQ = async function(id) {
-  if (!confirm('ডিলিট?')) return;
-  try { await deleteDoc(doc(db, 'questions', id)); showToast('ডিলিট ✅', 'success'); loadRepeatedFn(); loadAll(); } catch (e) {}
+window.deleteRepeatedItem = async function(collectionName, id) {
+  if (!['questions', 'vocab_read'].includes(collectionName)) return;
+  if (!confirm('এই আইটেমটি ডিলিট করবেন?')) return;
+  try {
+    await deleteDoc(doc(db, collectionName, id));
+    showToast('ডিলিট ✅', 'success');
+    await loadRepeatedFn(); await loadAll();
+  } catch (e) { showToast('ডিলিট ব্যর্থ', 'error'); }
 };
+window.deleteRepeatedQ = async function(id) { return window.deleteRepeatedItem('questions', id); };
 
 window.loadResultFn = async function() {
   const fC = document.getElementById('resFilterClass')?.value || 'all';
