@@ -2262,12 +2262,10 @@ window.loadListFn = async function() {
       <div style="background:#f0FDF4; padding:10px; border-radius:8px; margin-bottom:10px; border:1px solid #22c55e;">
         <h4 style="margin:0 0 8px; color:#16a34a;">🔄 Bulk Copy/Move</h4>
         <div style="display:flex; gap:5px; margin-bottom:8px;">
-          <select id="bulkTargetClass" style="flex:1; padding:8px; border:1px solid #ddd; border-radius:6px;"><option value="HSC">HSC</option><option value="SSC">SSC</option></select>
-          <select id="bulkTargetGroup" style="flex:1; padding:8px; border:1px solid #ddd; border-radius:6px;"><option value="Science">Science</option><option value="Arts">Arts</option><option value="Commerce">Commerce</option></select>
+          <select id="bulkTargetClass" onchange="updateBulkTargetSubjects()" style="flex:1; padding:8px; border:1px solid #ddd; border-radius:6px;"><option value="HSC">HSC</option><option value="SSC">SSC</option></select>
+          <select id="bulkTargetGroup" onchange="updateBulkTargetSubjects()" style="flex:1; padding:8px; border:1px solid #ddd; border-radius:6px;"><option value="Science">Science</option><option value="Arts">Arts</option><option value="Commerce">Commerce</option></select>
         </div>
-        <select id="bulkTargetSubject" style="width:100%; padding:8px; margin-bottom:8px; border:1px solid #ddd; border-radius:6px;">
-          <option value="Physics">Physics</option><option value="Chemistry">Chemistry</option><option value="Biology">Biology</option><option value="Higher Math">Higher Math</option><option value="Math">Math</option><option value="ICT">ICT</option><option value="Bangla">Bangla</option><option value="English">English</option>
-        </select>
+        <select id="bulkTargetSubject" style="width:100%; padding:8px; margin-bottom:8px; border:1px solid #ddd; border-radius:6px;"></select>
         <div style="display:flex; gap:5px;">
           <button onclick="executeBulkCopyMove('copy')" style="flex:1; padding:8px; background:#3b82f6; color:white; border:none; border-radius:6px; font-weight:bold; font-size:13px;">📋 Copy</button>
           <button onclick="executeBulkCopyMove('move')" style="flex:1; padding:8px; background:#f59e0b; color:white; border:none; border-radius:6px; font-weight:bold; font-size:13px;">📦 Move</button>
@@ -2275,6 +2273,7 @@ window.loadListFn = async function() {
         </div>
       </div>
       <div id="adminQContainer"></div>`;
+    if (window.updateBulkTargetSubjects) window.updateBulkTargetSubjects();
     const c = document.getElementById('adminQContainer');
     let count = 0;
     all.forEach(q => {
@@ -2307,6 +2306,18 @@ window.toggleSelectAllAdminQ = function() {
   const cbs = document.querySelectorAll('.admin-q-checkbox'); const all = Array.from(cbs).every(cb => cb.checked);
   cbs.forEach(cb => cb.checked = !all);
 };
+window.updateBulkTargetSubjects = function() {
+  const cls = document.getElementById('bulkTargetClass')?.value || 'HSC';
+  const grp = document.getElementById('bulkTargetGroup')?.value || 'Science';
+  const subjectSelect = document.getElementById('bulkTargetSubject');
+  if (!subjectSelect) return;
+  const catalog = window.SUBJECT_CATALOG || {};
+  const subjects = (catalog[cls] && catalog[cls][grp]) || [];
+  const previous = subjectSelect.value;
+  subjectSelect.innerHTML = subjects.map(subject => `<option value="${esc(subject)}">${esc(subject)}</option>`).join('');
+  if (subjects.includes(previous)) subjectSelect.value = previous;
+};
+
 window.executeBulkCopyMove = async function(action) {
   const cbs = document.querySelectorAll('.admin-q-checkbox:checked');
   if (cbs.length === 0) { showToast('সিলেক্ট করুন', 'warn'); return; }
