@@ -247,63 +247,249 @@
   }
 
 
+/* SOUROV UI refresh — responsive, softer cards and clearer hierarchy */
+:root{--app-bg:#f4f7ff;--app-card:#fff;--app-ink:#172554;--app-muted:#64748b;--app-primary:#315ee8;--app-line:#e4eaf5}
+body{background:radial-gradient(ellipse at 10% 0%,#e4edff 0,transparent 38%),var(--app-bg);color:#172554;font-family:Inter,"Noto Sans Bengali",system-ui,-apple-system,sans-serif;line-height:1.48}
+.page-screen{max-width:920px;margin:0 auto;padding:14px 14px 96px}
+.page-screen.active-page{animation:fadeIn .22s ease-out}
+.page-screen h1,.page-screen h2{letter-spacing:-.025em;color:#172554}
+.page-screen h2{font-weight:850}
+.page-screen button{border-radius:12px!important;font-weight:650}
+.page-screen input,.page-screen select,.page-screen textarea{border:1px solid #dbe4f2!important;border-radius:11px!important;background:#fff}
+.admin-btn{min-height:88px;box-shadow:0 5px 14px #0f172a12;border:1px solid #ffffff55!important}
+.routine-card,.vocab-card,.login-gate,.chat-container{box-shadow:0 8px 24px #1e3a8a0c}
+#adminPanel>div:first-of-type>div{border:1px solid #dbeafe;box-shadow:0 5px 16px #1e3a8a0d}
+#adminSubContent>div,#dashboardContent>div{border-radius:15px}
+.app-feature-card{background:linear-gradient(145deg,#fff,#f7f9ff);border:1px solid #e3eaf7;border-radius:16px;padding:15px;margin:12px 0;box-shadow:0 7px 20px #1e3a8a0a;color:#172554}
+.app-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.app-feature-grid button{padding:12px 9px;border:1px solid #dbe5f5;background:#fff;color:#1e3a8a;text-align:left;min-height:62px}
+.app-muted{color:#64748b;font-size:12px}
+.app-stat{background:#f1f5ff;border:1px solid #e0e8ff;border-radius:12px;padding:11px;text-align:center}
+body.dark-mode{background:#0c1424!important}
+body.dark-mode .app-feature-card{background:#172338!important;border-color:#334155!important;color:#e2e8f0!important}
+body.dark-mode .app-feature-grid button{background:#1e293b!important;border-color:#475569!important;color:#e2e8f0!important}
+body.dark-mode .app-stat{background:#1e293b!important;border-color:#334155!important}
+@media(min-width:700px){.admin-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.page-screen{padding-top:22px}.app-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-  /* SOUROV Premium UI refresh — visual layer only; existing app logic/data untouched */
-  :root{
-    --brand:#315ee8;--brand2:#7357df;--mint:#0f9f8f;--ink:#17233b;
-    --soft-border:#e5eaf4;--surface:#fff;--surface-shadow:0 10px 28px rgba(34,55,99,.075);
-  }
-  body{background:radial-gradient(ellipse at 8% 8%,rgba(255,205,119,.17),transparent 28%),radial-gradient(ellipse at 95% 18%,rgba(129,140,248,.16),transparent 30%),#f4f7fc!important;color:var(--ink)}
-  .app-header{padding:25px 16px 29px!important;border-radius:0 0 30px 30px!important;background:linear-gradient(120deg,#f4a62a 0%,#f58a39 42%,#e96d70 100%)!important;box-shadow:0 13px 30px rgba(224,128,61,.2)!important}
-  .app-header:before{content:"";position:absolute;left:-46px;top:45px;width:145px;height:145px;border:1px solid rgba(255,255,255,.22);border-radius:50%;pointer-events:none}
-  .app-header:after{content:"";position:absolute;right:-42px;top:-68px;width:190px;height:190px;border:1px solid rgba(255,255,255,.23);border-radius:50%;pointer-events:none}
-  #headerTitle{font-size:25px!important;font-weight:850;letter-spacing:-.6px}
-  #headerSub{font-size:12px!important;letter-spacing:.25px}
-  .app-shell{max-width:560px!important;padding:17px 14px 12px!important}
-  .login-gate{margin:3vh auto 22px!important;padding:25px 19px!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:28px!important;background:linear-gradient(160deg,#fff 0%,#fffaf2 100%)!important;box-shadow:0 18px 45px rgba(44,61,101,.12)!important}
-  .login-gate>div:first-child{width:76px;height:76px;margin:0 auto 12px!important;display:grid;place-items:center;border-radius:25px;background:linear-gradient(140deg,#fff0cf,#ffe2b1);box-shadow:inset 0 0 0 1px rgba(245,166,42,.15)}
-  .login-choice{min-height:66px!important;border-radius:18px!important;text-align:left!important;padding:14px 17px!important;box-shadow:0 8px 18px rgba(44,61,101,.12)!important}
-  .login-choice.admin{background:linear-gradient(115deg,#345ee8,#7558df)!important}
-  .login-choice.user{background:linear-gradient(115deg,#0d9488,#23b99b)!important}
-  .page-screen h2{font-size:21px;line-height:1.3;color:#253653}
-  .page-screen h3{font-size:16px;line-height:1.35}
-  .page-screen [style*="background:white"],.page-screen [style*="background: white"],.page-screen [style*="background:#fff"],.page-screen [style*="background: #fff"]{
-    border:1px solid var(--soft-border)!important;border-radius:20px!important;box-shadow:var(--surface-shadow)!important
-  }
-  .page-screen [style*="background:linear-gradient"],.page-screen [style*="background: linear-gradient"]{border-radius:21px!important;box-shadow:0 10px 25px rgba(35,60,110,.11)}
-  #homeScreen>div:first-child{position:relative;overflow:hidden;padding:22px 18px!important;border-radius:24px!important;background:linear-gradient(120deg,#f4a62a 0%,#f68b45 52%,#e97679 100%)!important;box-shadow:0 12px 25px rgba(229,139,68,.2)!important}
-  #homeScreen>div:first-child:after{content:"✦";position:absolute;right:20px;top:8px;font-size:72px;color:rgba(255,255,255,.17);transform:rotate(15deg);pointer-events:none}
-  #homeScreen>div:first-child h1,#homeScreen>div:first-child h2,#homeScreen>div:first-child p{color:#fff!important;position:relative;z-index:1}
-  #homeScreen>div:nth-child(2){margin-top:15px!important;border-radius:22px!important;padding:15px!important;background:#fff!important}
-  .admin-grid{gap:11px!important}
-  .admin-btn{min-height:100px!important;padding:13px 8px!important;border:1px solid rgba(255,255,255,.48)!important;border-radius:19px!important;box-shadow:0 8px 18px rgba(30,49,88,.12)!important;font-size:13px!important;line-height:1.35!important;letter-spacing:.05px}
-  .admin-btn:nth-child(6n+1){background:linear-gradient(145deg,#ff9d65,#f16b69)!important}
-  .admin-btn:nth-child(6n+2){background:linear-gradient(145deg,#58c9bd,#16a69a)!important}
-  .admin-btn:nth-child(6n+3){background:linear-gradient(145deg,#9d8af0,#7059d8)!important}
-  .admin-btn:nth-child(6n+4){background:linear-gradient(145deg,#69b8f3,#4286df)!important}
-  .admin-btn:nth-child(6n+5){background:linear-gradient(145deg,#f4c46c,#e99a38)!important}
-  .admin-btn:nth-child(6n){background:linear-gradient(145deg,#6acb91,#25a96c)!important}
-  .admin-btn .notif-badge{box-shadow:0 2px 7px rgba(0,0,0,.15)}
-  .page-screen button:not(.admin-btn):not(.exam-opt-btn):not(.login-choice):not(.no-dark){border-radius:13px;font-weight:700}
-  .page-screen button[onclick]{transition:transform .18s ease,box-shadow .18s ease}
-  .routine-card,.setup-step,.notice-container,.chat-container{border-radius:19px!important;box-shadow:var(--surface-shadow)!important}
-  .routine-card{padding:17px!important;border-left-width:5px!important}
-  .notice-container{border-left-width:5px!important;padding:15px!important;line-height:1.55}
-  .exam-opt-btn{min-height:52px!important;padding:14px 15px!important;border-radius:15px!important;background:linear-gradient(120deg,#fff,#f8faff)!important;border-color:#e2e9f5!important;box-shadow:0 3px 9px rgba(35,55,90,.035)}
-  .exam-opt-btn.selected-opt{background:#fff0f1!important;border-color:#e05a65!important}
-  input:not([type=checkbox]):not([type=radio]),select,textarea{border-radius:13px!important;border-color:#dce5f1!important;padding:11px 12px}
-  .modal-content{border-radius:24px!important}
-  .app-footer{margin-top:26px!important;padding:16px 13px!important;border-radius:18px;background:rgba(255,255,255,.7);border:1px solid #e6ebf4!important}
-  #pwaInstallBtn{border-radius:18px!important;background:linear-gradient(120deg,#315ee8,#7657df)!important}
-  @media(max-width:390px){.app-shell{padding:13px 11px 10px!important}.admin-btn{min-height:88px!important}.app-header{padding-top:24px!important}.login-gate{padding:22px 15px!important}}
-  body.dark-mode{background:linear-gradient(180deg,#111a2b,#0b1220)!important}
-  body.dark-mode .login-gate{background:linear-gradient(160deg,#19263b,#172235)!important}
-  body.dark-mode #homeScreen>div:nth-child(2),body.dark-mode .app-footer{background:#172235!important;border-color:#2c3a51!important}
-  body.dark-mode .page-screen h2,body.dark-mode .page-screen h3{color:#e6edf8!important}
-  body.dark-mode .exam-opt-btn{background:#172235!important}
-  @media(prefers-reduced-motion:no-preference){.admin-btn:hover{transform:translateY(-2px)}.page-screen.active-page{animation:premiumEnter .24s ease-out both}@keyframes premiumEnter{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:none}}}
+
+/* Targeted dark-mode accent update: header + welcome hero only */
+body.dark-mode .app-header{
+  background:linear-gradient(115deg,#081426 0%,#111d35 58%,#332707 100%) !important;
+  border:1px solid rgba(250,190,35,.34) !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.34), inset 0 0 28px rgba(245,177,20,.08) !important;
+}
+body.dark-mode #headerTitle{color:#ffc400 !important;text-shadow:0 2px 12px rgba(255,190,0,.18) !important;}
+body.dark-mode #headerSub{color:#e7edf8 !important;}
+body.dark-mode .app-header .no-dark{
+  background:rgba(255,193,7,.12) !important;
+  color:#ffc400 !important;
+  border:1px solid rgba(255,193,7,.55) !important;
+}
+body.dark-mode #homeScreen > div:first-child{
+  background:linear-gradient(135deg,#0b172b 0%,#111e33 62%,#332707 100%) !important;
+  color:#f8fafc !important;
+  border:1.5px solid #f5b900 !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.32), inset 0 0 34px rgba(255,190,0,.09) !important;
+}
+body.dark-mode #homeScreen > div:first-child h2{color:#fff !important;}
+body.dark-mode #homeScreen > div:first-child p{color:#ffd54f !important;opacity:1 !important;}
+body.dark-mode #homeExamBtn{
+  background:linear-gradient(135deg,#ffd21a,#f4a900) !important;
+  color:#171717 !important;
+  border:1px solid #ffe27a !important;
+  box-shadow:0 5px 16px rgba(245,176,0,.24) !important;
+}
 
 </style>
+
+<style id="sourov-modern-visual-v3">
+:root{--v-bg:#fffaf1;--v-card:#fff;--v-ink:#252238;--v-muted:#777487;--v-line:#f0e8dd;--v-primary:#ff9f1c;--v-primary2:#ffbf3f;--v-soft:#fff1d5;--v-shadow:0 9px 26px rgba(105,75,35,.09)}
+html,body{background:var(--v-bg)!important;color:var(--v-ink);font-family:Inter,"Noto Sans Bengali",system-ui,sans-serif}
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom))!important}
+.app-header{background:linear-gradient(135deg,#ffb52e 0%,#ff9826 55%,#f57c28 100%)!important;color:#38250d!important;border-radius:0 0 26px 26px!important;box-shadow:0 10px 28px rgba(238,148,34,.20)!important}
+#headerTitle{color:#38250d!important;text-shadow:none!important}
+#headerSub{color:#68471f!important}
+.app-shell{padding:14px 12px 12px!important}
+.page-screen{max-width:920px;margin:0 auto;padding:14px 13px 100px!important}
+.login-gate,.page-screen>div[style*="background:white"],.page-screen>div[style*="background: white"],.page-screen>div[style*="background:#fff"],.page-screen>div[style*="background: #fff"]{background:var(--v-card)!important;border:1px solid var(--v-line)!important;border-radius:22px!important;box-shadow:var(--v-shadow)!important}
+.login-choice.admin,.login-choice.user{background:linear-gradient(120deg,#ffad24,#ff812b)!important;color:#402707!important}
+.page-screen h1,.page-screen h2,.page-screen h3{color:var(--v-ink)}
+.page-screen>button:first-child:not(.admin-btn){background:#fff!important;border:1px solid var(--v-line)!important;color:#6b5a48!important;border-radius:13px!important}
+button{border-radius:13px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border:1px solid #eadfce!important;border-radius:12px!important;background:#fffdf9!important;color:#302a3d!important}
+input:focus,select:focus,textarea:focus{border-color:#ffad24!important;box-shadow:0 0 0 3px rgba(255,173,36,.16)!important}
+.notice-container{background:#fff0bd!important;border-left-color:#f59e0b!important;color:#80500a!important}
+.routine-card,.setup-step,.app-feature-card{border-radius:17px!important;box-shadow:var(--v-shadow)!important}
+.admin-btn{border-radius:17px!important}
+.app-footer{border-color:var(--v-line)!important}
+/* Bottom navigation */
+#sourovBottomNav{position:fixed;z-index:9990;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,560px);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:none;grid-template-columns:repeat(5,1fr);gap:3px;background:rgba(255,255,255,.94);border:1px solid #f1e8dc;border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -8px 28px rgba(76,56,28,.10);backdrop-filter:blur(16px)}
+#sourovBottomNav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:4px 2px;border:0!important;background:transparent!important;color:#938778!important;font-size:10px;font-weight:700;box-shadow:none!important}
+#sourovBottomNav button .nav-ico{font-size:19px;line-height:1.2}
+#sourovBottomNav button.active{color:#f28b16!important;background:#fff3dc!important;border-radius:13px}
+body.dark-mode{--v-bg:#0b1222;--v-card:#131f34;--v-ink:#edf2ff;--v-muted:#9ba9c1;--v-line:#263650;--v-soft:#202d49;--v-shadow:0 10px 28px rgba(0,0,0,.24);background:#0b1222!important;color:#edf2ff!important}
+body.dark-mode .app-header{background:linear-gradient(135deg,#111d35,#172846 58%,#28204a)!important;color:#f1f5ff!important;box-shadow:0 10px 28px rgba(0,0,0,.28)!important}
+body.dark-mode #headerTitle,body.dark-mode #headerSub{color:#f1f5ff!important}
+body.dark-mode .login-gate,body.dark-mode .page-screen>div[style*="background:white"],body.dark-mode .page-screen>div[style*="background: white"],body.dark-mode .page-screen>div[style*="background:#fff"],body.dark-mode .page-screen>div[style*="background: #fff"]{background:#131f34!important;border-color:#263650!important;color:#edf2ff!important}
+body.dark-mode .page-screen h1,body.dark-mode .page-screen h2,body.dark-mode .page-screen h3,body.dark-mode .page-screen p,body.dark-mode .page-screen label{color:#edf2ff}
+body.dark-mode .page-screen div:not(.modal-content):not(.chart-container):not(.vocab-card):not(.admin-btn):not(.app-feature-card):not(.app-stat):not(.notice-container):not(.routine-time-box){border-color:#263650!important}
+body.dark-mode .page-screen>button:first-child:not(.admin-btn){background:#1b2a43!important;border-color:#34445e!important;color:#e3ebfb!important}
+body.dark-mode input:not([type=checkbox]):not([type=radio]),body.dark-mode select,body.dark-mode textarea{background:#0e192b!important;color:#edf2ff!important;border-color:#34445e!important}
+body.dark-mode .exam-opt-btn{background:#17263e!important;color:#edf2ff!important;border-color:#34445e!important}
+body.dark-mode .notice-container{background:#392f1d!important;color:#ffdc91!important;border-left-color:#f4ad32!important}
+body.dark-mode #sourovBottomNav{background:rgba(15,25,43,.96);border-color:#263650;box-shadow:0 -8px 28px rgba(0,0,0,.3)}
+body.dark-mode #sourovBottomNav button{color:#9aa9c2!important}
+body.dark-mode #sourovBottomNav button.active{background:#2a244b!important;color:#c5a8ff!important}
+body.dark-mode .app-footer{border-color:#263650!important}
+@media(min-width:700px){#sourovBottomNav{bottom:12px;border:1px solid var(--v-line);border-radius:18px}}
+</style>
+
+
+<style id="sourov-dark-gold-complete-theme">
+/* Light theme: the two top feature areas use the same warm gold accent. */
+body:not(.dark-mode) .app-header{
+  background:linear-gradient(120deg,#ffca28 0%,#ffb300 58%,#f59e0b 100%)!important;
+  color:#171717!important;border:1px solid rgba(181,125,0,.28)!important;
+  box-shadow:0 8px 24px rgba(245,158,11,.18)!important;
+}
+body:not(.dark-mode) #headerTitle{color:#171717!important;text-shadow:none!important}
+body:not(.dark-mode) #headerSub{color:#49320b!important}
+body:not(.dark-mode) #homeScreen>div:first-child{
+  background:linear-gradient(135deg,#fff9e8 0%,#fff1c2 58%,#ffdf75 100%)!important;
+  color:#171717!important;border:1.5px solid #eab308!important;
+  box-shadow:0 10px 28px rgba(180,130,20,.15)!important
+}
+body:not(.dark-mode) #homeScreen>div:first-child h2{color:#171717!important}
+body:not(.dark-mode) #homeScreen>div:first-child p{color:#9a6700!important}
+body:not(.dark-mode) #homeExamBtn{
+  background:linear-gradient(135deg,#ffc928,#f5a900)!important;color:#171717!important;
+  border:1px solid #e9a900!important;box-shadow:0 5px 15px rgba(245,169,0,.2)!important
+}
+
+/* Full-app dark navy + black + gold visual language. */
+body.dark-mode,body.dark-mode html{
+  background:#050a12!important;color:#edf2fb!important;color-scheme:dark;
+}
+body.dark-mode .app-shell{background:transparent!important}
+body.dark-mode .app-header{
+  background:linear-gradient(115deg,#080f1c 0%,#111b2d 60%,#302507 100%)!important;
+  color:#f8fafc!important;border:1px solid rgba(250,190,35,.42)!important;
+  border-radius:0 0 25px 25px!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.42),inset 0 0 30px rgba(245,177,20,.08)!important
+}
+body.dark-mode #headerTitle{color:#ffc928!important;text-shadow:0 2px 12px rgba(255,190,0,.2)!important}
+body.dark-mode #headerSub{color:#dbe4f3!important}
+body.dark-mode .app-header button.no-dark{
+  background:rgba(255,193,7,.10)!important;color:#ffca28!important;
+  border:1px solid rgba(255,193,7,.5)!important
+}
+body.dark-mode .page-screen{color:#edf2fb!important}
+body.dark-mode .page-screen h1,body.dark-mode .page-screen h2,
+body.dark-mode .page-screen h3,body.dark-mode .page-screen h4,
+body.dark-mode .page-screen p,body.dark-mode .page-screen label,
+body.dark-mode .page-screen small,body.dark-mode .page-screen span,
+body.dark-mode .page-screen strong{color:inherit}
+body.dark-mode .page-screen>div,
+body.dark-mode .login-gate,
+body.dark-mode .page-screen .app-feature-card,
+body.dark-mode .page-screen .routine-card,
+body.dark-mode .page-screen .setup-step,
+body.dark-mode .page-screen .vocab-card,
+body.dark-mode .page-screen .chat-container,
+body.dark-mode .page-screen .app-stat,
+body.dark-mode .page-screen .bulk-format-box,
+body.dark-mode .page-screen [style*="background:white"],
+body.dark-mode .page-screen [style*="background: white"],
+body.dark-mode .page-screen [style*="background:#fff"],
+body.dark-mode .page-screen [style*="background: #fff"]{
+  background:linear-gradient(145deg,#111d30,#17243a)!important;
+  color:#eaf0fb!important;border-color:#34445d!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.20)!important
+}
+body.dark-mode .page-screen>div:first-child{
+  border-color:#34445d!important
+}
+body.dark-mode #homeScreen>div:first-child{
+  background:linear-gradient(135deg,#080f1c 0%,#111d31 62%,#332707 100%)!important;
+  color:#f8fafc!important;border:1.5px solid #f5b900!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.42),inset 0 0 34px rgba(255,190,0,.09)!important
+}
+body.dark-mode #homeScreen>div:first-child h2{color:#fff!important}
+body.dark-mode #homeScreen>div:first-child p{color:#ffd54f!important}
+body.dark-mode #homeExamBtn,
+body.dark-mode #menuRoutineBtn{
+  background:linear-gradient(135deg,#ffd21a,#f4a900)!important;color:#171717!important;
+  border:1px solid #ffe27a!important;box-shadow:0 5px 16px rgba(245,176,0,.22)!important
+}
+body.dark-mode #homeScreen>div:nth-child(2){
+  background:linear-gradient(145deg,#0d1727,#111d30)!important;
+  border:1px solid #2c3b52!important;box-shadow:0 10px 26px rgba(0,0,0,.25)!important
+}
+body.dark-mode .page-screen button:not(.no-dark):not(.exam-opt-btn):not(#homeExamBtn):not(#menuRoutineBtn){
+  background:linear-gradient(145deg,#1b2638,#202c40)!important;
+  color:#edf2fb!important;border:1px solid #35445b!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.16)!important
+}
+body.dark-mode .page-screen button:disabled{opacity:.55}
+body.dark-mode .page-screen button.active,
+body.dark-mode .routine-sub-tab button.active,
+body.dark-mode .group-chip.selected{
+  background:linear-gradient(135deg,#f7c52b,#e9a900)!important;color:#171717!important;
+  border-color:#ffda58!important
+}
+body.dark-mode .exam-opt-btn{
+  background:#17243a!important;color:#edf2fb!important;border:1.5px solid #3a4a63!important
+}
+body.dark-mode .exam-opt-btn.selected-opt{
+  background:#48242d!important;border-color:#e06b78!important;color:#ffe1e5!important
+}
+body.dark-mode input:not([type=checkbox]):not([type=radio]),
+body.dark-mode select,body.dark-mode textarea,
+body.dark-mode .search-box{
+  background:#0c1728!important;color:#edf2fb!important;border:1px solid #394a64!important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.18)!important
+}
+body.dark-mode input::placeholder,body.dark-mode textarea::placeholder{color:#91a0b7!important}
+body.dark-mode input:focus,body.dark-mode select:focus,body.dark-mode textarea:focus{
+  border-color:#eab308!important;box-shadow:0 0 0 3px rgba(234,179,8,.15)!important
+}
+body.dark-mode .page-screen>button:first-child:not(.admin-btn){
+  background:#17243a!important;color:#eaf0fb!important;border-color:#3b4b64!important
+}
+body.dark-mode .notice-container{
+  background:#332a17!important;color:#ffdc91!important;border-left-color:#f4ad32!important
+}
+body.dark-mode .routine-time-box{background:#29213b!important;color:#e6d5ff!important}
+body.dark-mode .vocab-example{background:#1b2a40!important;color:#d7e2f2!important}
+body.dark-mode .chat-container{background:#0b1524!important}
+body.dark-mode .chat-input-area{background:#111d30!important;border-color:#34445d!important}
+body.dark-mode .msg-user{background:#155b4c!important;color:#fff!important}
+body.dark-mode .msg-admin{background:#202d40!important;color:#fff!important}
+body.dark-mode .modal-content{
+  background:#111d30!important;color:#edf2fb!important;border:1px solid #394a64!important
+}
+body.dark-mode .modal-content *{color:inherit}
+body.dark-mode .app-footer{border-color:#2c3b52!important;color:#91a0b7!important}
+body.dark-mode .footer-copy strong{color:#e5edf9!important}
+body.dark-mode .footer-copy span,body.dark-mode .footer-owner{color:#91a0b7!important}
+body.dark-mode #sourovBottomNav{
+  background:rgba(8,15,27,.97)!important;border:1px solid #2c3b52!important;
+  box-shadow:0 -8px 28px rgba(0,0,0,.42)!important
+}
+body.dark-mode #sourovBottomNav button{
+  background:transparent!important;color:#9aa9c2!important;border:0!important;box-shadow:none!important
+}
+body.dark-mode #sourovBottomNav button.active{
+  background:rgba(255,193,7,.12)!important;color:#ffca28!important;
+  border:1px solid rgba(255,193,7,.48)!important
+}
+body.dark-mode .rank-badge.gold{background:#fbbf24!important;color:#171717!important}
+body.dark-mode .rank-badge.silver{background:#9ca3af!important;color:#171717!important}
+body.dark-mode .rank-badge.bronze{background:#b45309!important;color:#fff!important}
+body.dark-mode a{color:#f5c542!important}
+body.dark-mode hr{border-color:#34445d!important}
+</style>
+
 </head>
 <body>
 
@@ -531,9 +717,8 @@
 </div>
 
 <div id="dashboardScreen" class="page-screen">
-  <button onclick="goHome()" style="padding:8px 12px;border:1px solid #eee;border-radius:12px;background:#f8f9ff;margin-bottom:15px">⬅️ ফিরে যান</button>
-  <h2 style="text-align:center">📊 ড্যাশবোর্ড</h2>
   <div id="dashboardContent">লোড হচ্ছে...</div>
+  <button onclick="goHome()" style="width:100%;padding:11px 12px;border:1px solid #eee;border-radius:12px;background:#f8f9ff;margin:4px 0 18px">⬅️ ফিরে যান</button>
 </div>
 
 <div id="profileScreen" class="page-screen">
@@ -548,7 +733,8 @@
     </div>
     <div id="profViewMode">
       <h3 id="profName" style="margin:5px 0; color:#0ea5e9;"></h3>
-      <p id="profCode" style="margin:0; font-weight:bold; color:#666;"></p>
+      <p id="profStudentId" style="margin:0; font-weight:bold; color:#2563eb;"></p>
+      <button type="button" onclick="copyStudentId()" style="margin-top:6px;padding:6px 12px;border:0;border-radius:8px;background:#dbeafe;color:#1d4ed8;font-weight:bold;font-size:12px;">🆔 Student ID Copy</button>
       <p id="profGroup" style="margin:5px 0; font-weight:bold; color:#f59e0b;"></p>
       <p id="profStreak" style="margin:5px 0; font-weight:bold; color:#ef4444; display:none;"></p>
       <button onclick="toggleEditProfile()" style="padding:5px 15px;margin-top:10px;border:none;border-radius:8px;background:#3b82f6;color:white;font-size:12px">এডিট</button>
@@ -630,6 +816,7 @@
     <button onclick="showAdminPage('noticeBox')" class="admin-btn" style="background:#ea580c;">📢<br>নোটিশ</button>
     <button onclick="showAdminPage('timerBox')" class="admin-btn" style="background:#f59e0b;">⏰<br>টাইমার</button>
     <button onclick="showAdminPage('settingsBox')" class="admin-btn" style="background:#64748b;">⚙️<br>সেটিংস</button>
+    <button onclick="openFinalTools(true)" class="admin-btn" style="background:linear-gradient(135deg,#334155,#0f766e);">🚀<br>Smart Tools</button>
     <button onclick="showAdminPage('routineBox')" class="admin-btn" style="background:#8b5cf6; grid-column: span 2;">📅<br>রুটিন এক্সাম</button>
   </div>
   <div style="margin-bottom:15px; text-align:center;">
@@ -680,7 +867,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import {
   initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager,
   collection, getDocs, addDoc, deleteDoc, doc, getDoc, setDoc, updateDoc,
-  query, where, writeBatch, onSnapshot, orderBy
+  query, where, writeBatch, onSnapshot, orderBy, runTransaction
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -863,6 +1050,73 @@ window.goHome = function() {
   else showPage('loginGate');
 };
 window.goToStudentLoginPage = function() { showPage('studentLoginScreen'); };
+
+// Stable public Student ID: first 3 English letters + 6 digits.
+window.makeStudentIdPrefix = function(name) {
+  const letters = String(name || '').normalize('NFKD').replace(/[^A-Za-z]/g, '').toLowerCase();
+  return (letters + 'stu').slice(0, 3);
+};
+window.ensureStudentId = async function(name, code) {
+  const cleanCode = String(code || '').trim().toUpperCase();
+  if (!cleanCode) throw new Error('Login Code পাওয়া যায়নি।');
+  const userRef = doc(db, 'users', cleanCode);
+  const userSnap = await getDoc(userRef);
+  if (!userSnap.exists()) throw new Error('Student profile পাওয়া যায়নি।');
+  const oldId = String(userSnap.data().studentId || '').trim().toLowerCase();
+  if (/^[a-z]{3}\d{6}$/.test(oldId)) return oldId;
+  const prefix = makeStudentIdPrefix(name);
+  // A reservation document makes simultaneous assignments of the same candidate atomic.
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const candidate = prefix + String(Math.floor(100000 + Math.random() * 900000));
+    const reservationRef = doc(db, 'student_id_reservations', candidate);
+    const existing = await getDocs(query(collection(db, 'users'), where('studentId', '==', candidate)));
+    if (!existing.empty) continue;
+    try {
+      const assigned = await runTransaction(db, async (tx) => {
+        const [freshUser, reservation] = await Promise.all([tx.get(userRef), tx.get(reservationRef)]);
+        if (!freshUser.exists()) throw new Error('Student profile পাওয়া যায়নি।');
+        const currentId = String(freshUser.data().studentId || '').trim().toLowerCase();
+        if (/^[a-z]{3}\d{6}$/.test(currentId)) return currentId;
+        if (reservation.exists()) return null;
+        tx.set(reservationRef, { studentId: candidate, userCode: cleanCode, createdAt: Date.now() });
+        tx.update(userRef, { studentId: candidate, studentIdCreatedAt: Date.now() });
+        return candidate;
+      });
+      if (assigned) return assigned;
+    } catch (e) {
+      // Backward-compatible fallback for projects whose current Firestore Rules do not yet include
+      // student_id_reservations. This preserves existing login/registration behavior, but is best-effort.
+      if (e && (e.code === 'permission-denied' || String(e.message || '').toLowerCase().includes('permission'))) {
+        const duplicate = await getDocs(query(collection(db, 'users'), where('studentId', '==', candidate)));
+        if (duplicate.empty) {
+          await updateDoc(userRef, { studentId: candidate, studentIdCreatedAt: Date.now() });
+          return candidate;
+        }
+        continue;
+      }
+      console.error('Student ID transaction failed:', e);
+      throw e;
+    }
+  }
+  throw new Error('Unique Student ID তৈরি করা যায়নি। আবার চেষ্টা করুন।');
+};
+window.copyStudentId = async function() {
+  const id = localStorage.getItem('studentId') || '';
+  if (!id) { showToast('Student ID পাওয়া যায়নি। আবার Profile খুলুন।', 'warn'); return; }
+  try { await navigator.clipboard.writeText(id); showToast('Student ID Copy হয়েছে।', 'success'); }
+  catch (e) { showToast('Copy করা যায়নি: ' + id, 'info'); }
+};
+window.trackStudentActivity = async function(code, type, extra = {}) {
+  const cleanCode = String(code || '').trim().toUpperCase();
+  if (!cleanCode) return;
+  const now = Date.now();
+  try {
+    await updateDoc(doc(db, 'users', cleanCode), { lastActiveAt: now, lastActivityType: type, ...(type === 'login' ? { lastLoginAt: now } : {}) });
+  } catch (e) {
+    try { await setDoc(doc(db, 'users', cleanCode), { lastActiveAt: now, lastActivityType: type, ...(type === 'login' ? { lastLoginAt: now } : {}) }, { merge: true }); } catch (_) {}
+  }
+  try { await addDoc(collection(db, 'user_activity'), { ...extra, code: cleanCode, name: localStorage.getItem('studentName') || '', studentId: extra.studentId || localStorage.getItem('studentId') || '', type, timestamp: now }); } catch (e) { console.warn('Activity log skipped:', e); }
+};
 window.loginStudent = async function() {
   const name = (document.getElementById('studentLoginName')?.value || '').trim();
   const code = (document.getElementById('studentLoginCode')?.value || '').trim().toUpperCase();
@@ -873,11 +1127,15 @@ window.loginStudent = async function() {
     const snap = await getDoc(doc(db, 'users', code));
     if (!snap.exists()) { msg.textContent = 'এই Code পাওয়া যায়নি। নাম ও Code যাচাই করুন।'; return; }
     const u = snap.data();
+    if (u.disabled === true) { msg.textContent = 'এই অ্যাকাউন্টটি Admin সাময়িকভাবে বন্ধ রেখেছেন।'; return; }
     if (String(u.name || '').trim().toLowerCase() !== name.toLowerCase()) { msg.textContent = 'নাম ও Code মিলছে না।'; return; }
+    const studentId = await ensureStudentId(u.name || name, code);
+    localStorage.setItem('studentId', studentId);
     localStorage.setItem('studentName', u.name || name);
     localStorage.setItem('studentCode', code);
     localStorage.setItem('studentClass', u.class || 'HSC');
     localStorage.setItem('studentGroup', u.group || 'Science');
+    await trackStudentActivity(code, 'login', { studentId });
     setupRoutineNotificationListener();
     msg.textContent = '';
     document.getElementById('studentLoginCode').value = '';
@@ -887,7 +1145,7 @@ window.loginStudent = async function() {
   } catch (e) { msg.textContent = 'Login failed: ' + (e.message || 'আবার চেষ্টা করুন'); }
 };
 window.studentLogout = function() {
-  ['studentName','studentCode','studentClass','studentGroup'].forEach(k => localStorage.removeItem(k));
+  ['studentName','studentCode','studentId','studentClass','studentGroup'].forEach(k => localStorage.removeItem(k));
   stopRoutineNotificationListener();
   showPage('loginGate');
   showToast('Logout হয়েছে।', 'info');
@@ -1046,7 +1304,9 @@ window.registerUser = async function() {
     await setDoc(doc(db, 'users', code), {
       name, code, class: cls, group: grp,
       time: new Date().toLocaleString('bn-BD'), timestamp: Date.now()
-    });
+    }, { merge: true });
+    const studentId = await ensureStudentId(name, code);
+    localStorage.setItem('studentId', studentId);
     localStorage.setItem('studentName', name);
     localStorage.setItem('studentCode', code);
     localStorage.setItem('studentClass', cls);
@@ -1461,11 +1721,14 @@ async function saveResult(timeTakenSec = 0) {
   const grp = localStorage.getItem('studentGroup') || 'Science';
   try {
     const stamp = Date.now();
-    await addDoc(collection(db, 'results'), { name, code, pic, subject: currentSubject, marks, total: questions.length, class: cls, group: grp, timeTaken: timeTakenSec, time: new Date().toLocaleString('bn-BD'), timestamp: stamp });
+    const studentId = localStorage.getItem('studentId') || await ensureStudentId(name, code);
+    localStorage.setItem('studentId', studentId);
+    await addDoc(collection(db, 'results'), { name, studentId, code, pic, subject: currentSubject, marks, total: questions.length, class: cls, group: grp, timeTaken: timeTakenSec, time: new Date().toLocaleString('bn-BD'), timestamp: stamp });
     const my = JSON.parse(localStorage.getItem('myResults') || '[]');
-    my.push({ subject: currentSubject, marks, total: questions.length, code, pic, class: cls, group: grp, time: new Date().toLocaleString('bn-BD'), timestamp: stamp });
+    my.push({ subject: currentSubject, marks, total: questions.length, studentId, code, pic, class: cls, group: grp, time: new Date().toLocaleString('bn-BD'), timestamp: stamp });
     try { localStorage.setItem('myResults', JSON.stringify(my)); } catch (storageError) { console.warn(storageError); }
     resultSaved = true;
+    await trackStudentActivity(code, 'exam', { subject: currentSubject, marks, total: questions.length, timestamp: stamp });
     checkAdminNotifications();
   } catch (e) {
     console.error('Result save failed:', e);
@@ -1536,10 +1799,15 @@ window.loadDashboardFn = async function () {
   arr.forEach(r => { const p = Number(r.total)>0 ? (Number(r.marks)||0)/Number(r.total)*100 : 0; if (p > best) best = p; });
   const wrong = Math.max(0, tq - tc);
   box.innerHTML = `
+    <div style="background:linear-gradient(135deg,#21143f,#49317d);color:#fff;padding:18px;border-radius:20px;margin:0 0 14px;box-shadow:0 12px 28px rgba(49,30,91,.22);">
+      <div style="font-size:12px;opacity:.82;font-weight:700;letter-spacing:.5px;">MY LEARNING OVERVIEW</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;"><div><div style="font-size:13px;opacity:.85;">Overall performance</div><div style="font-size:34px;font-weight:900;line-height:1.2;">${avg}%</div><div style="font-size:12px;opacity:.8;">${total} exams completed</div></div><div style="width:82px;height:82px;border-radius:50%;border:7px solid rgba(255,255,255,.22);border-top-color:#facc15;border-right-color:#facc15;display:grid;place-items:center;font-size:22px;">🏆</div></div>
+      <div style="height:8px;background:rgba(255,255,255,.18);border-radius:10px;margin-top:13px;overflow:hidden;"><div style="height:100%;width:${avg}%;background:linear-gradient(90deg,#facc15,#fb923c);border-radius:10px;"></div></div>
+    </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">
-      <div style="background:#e3f2fd;padding:15px;border-radius:12px;text-align:center;"><h3 style="margin:0;color:#007bff;font-size:24px;">${total}</h3><small style="font-weight:bold;color:#555;">মোট পরীক্ষা</small></div>
-      <div style="background:#e8f5e9;padding:15px;border-radius:12px;text-align:center;"><h3 style="margin:0;color:#28a745;font-size:24px;">${avg}%</h3><small style="font-weight:bold;color:#555;">গড়</small></div>
-      <div style="background:#fef08a;padding:15px;border-radius:12px;text-align:center;grid-column:span 2;"><h3 style="margin:0;color:#b45309;font-size:24px;">${Math.round(best)}%</h3><small style="font-weight:bold;color:#555;">সর্বোচ্চ</small></div>
+      <div style="background:#e3f2fd;padding:15px;border-radius:12px;text-align:center;"><h3 style="margin:0;color:#007bff;font-size:24px;">${total}</h3><small style="font-weight:bold;color:#555;">${currentLang==='en'?'Total Exams':'মোট পরীক্ষা'}</small></div>
+      <div style="background:#e8f5e9;padding:15px;border-radius:12px;text-align:center;"><h3 style="margin:0;color:#28a745;font-size:24px;">${avg}%</h3><small style="font-weight:bold;color:#555;">${currentLang==='en'?'Average':'গড়'}</small></div>
+      <div style="background:#fef08a;padding:15px;border-radius:12px;text-align:center;grid-column:span 2;"><h3 style="margin:0;color:#b45309;font-size:24px;">${Math.round(best)}%</h3><small style="font-weight:bold;color:#555;">${currentLang==='en'?'Best Score':'সর্বোচ্চ'}</small></div>
     </div>
     <div style="background:white;padding:15px;border-radius:12px;margin-bottom:12px;border:1px solid #eee;">
       <h4 style="margin:0 0 10px;">📚 বিষয়ভিত্তিক পারফরম্যান্স</h4>
@@ -1561,7 +1829,12 @@ window.showProfilePage = function() {
   const pic = localStorage.getItem('studentPic');
   if (!code) { goToUserPage(); return; }
   document.getElementById('profName').innerText = name || '';
-  document.getElementById('profCode').innerText = 'Code: ' + code;
+  document.getElementById('profStudentId').innerText = 'Student ID: ' + (localStorage.getItem('studentId') || 'লোড হচ্ছে...');
+  ensureStudentId(name, code).then(id => {
+    localStorage.setItem('studentId', id);
+    const el = document.getElementById('profStudentId');
+    if (el) el.innerText = 'Student ID: ' + id;
+  }).catch(err => console.warn('Student ID load failed:', err));
   document.getElementById('profGroup').innerText = cls + ' - ' + grp;
   if (pic) { document.getElementById('profPicImg').src = pic; document.getElementById('profPicImg').style.display = 'block'; document.getElementById('profPicPlaceholder').style.display = 'none'; }
   else { document.getElementById('profPicImg').style.display = 'none'; document.getElementById('profPicPlaceholder').style.display = 'block'; }
@@ -1637,12 +1910,14 @@ window.saveProfileEdit = async function() {
     if (oldCode && oldCode !== c) {
       const target = await getDoc(doc(db, 'users', c));
       if (target.exists()) { showToast('এই কোডটি অন্য একজন ব্যবহার করছে।', 'error'); return; }
-      await setDoc(doc(db, 'users', c), { name: n, code: c, class: cls, group: grp, updatedAt: Date.now() });
+      await setDoc(doc(db, 'users', c), { name: n, code: c, class: cls, group: grp, studentId: localStorage.getItem('studentId') || '', updatedAt: Date.now() });
       await deleteDoc(doc(db, 'users', oldCode));
     } else if (c) {
       await setDoc(doc(db, 'users', c), { name: n, code: c, class: cls, group: grp, updatedAt: Date.now() }, { merge: true });
     }
+    const stableStudentId = await ensureStudentId(n, c);
     localStorage.setItem('studentName', n); localStorage.setItem('studentCode', c);
+    localStorage.setItem('studentId', stableStudentId);
     localStorage.setItem('studentClass', cls); localStorage.setItem('studentGroup', grp);
     showToast('প্রোফাইল আপডেট ✅', 'success'); showProfilePage(); renderUserSubjects();
     setupRoutineNotificationListener();
@@ -2654,6 +2929,9 @@ window.downloadIndividualExamPdfSheet = async function() {
     
     const rSnap = await getDocs(query(collection(db, 'routine_results'), where('examId', '==', examId)));
     const results = []; rSnap.forEach(d => results.push(d.data()));
+    await Promise.all(results.map(async r => {
+      if (!r.studentId && r.code) { try { r.studentId = await ensureStudentId(r.studentName, r.code); } catch (e) { r.studentId = ''; } }
+    }));
     results.sort((a, b) => b.marks - a.marks || (a.timeTaken || 0) - (b.timeTaken || 0));
     
     if (results.length === 0) { showToast('এই পরীক্ষায় কেউ অংশ নেয়নি!', 'warn'); return; }
@@ -2667,7 +2945,7 @@ window.downloadIndividualExamPdfSheet = async function() {
       rowsHtml += `<tr>
         <td><b>${i+1}</b></td>
         <td>${esc(r.studentName)}</td>
-        <td>${esc(r.code)}</td>
+        <td>${esc(r.studentId || '—')}</td>
         <td>${esc(r.class || '')} - ${esc(r.group || '')}</td>
         <td><b>${r.marks}/${r.total}</b></td>
         <td>${pct}%</td>
@@ -2679,7 +2957,7 @@ window.downloadIndividualExamPdfSheet = async function() {
       '<style>body{font-family:sans-serif;padding:20px;color:#111;}h2,h4{text-align:center;margin:5px 0;}table{width:100%;border-collapse:collapse;margin-top:20px;}th,td{border:1px solid #ccc;padding:8px 12px;text-align:center;font-size:14px;}th{background:#f3e8ff;color:#6b21a8;}.meta{text-align:center;margin-bottom:20px;color:#555;font-size:14px;}</style>' +
       '</head><body><h2>🎓 Simple Exam App - Result Sheet</h2><h4>' + esc(ex.title || ex.subject) + '</h4>' +
       '<div class="meta">Class: ' + esc(ex.class) + ' | Group: ' + esc(Array.isArray(ex.groups) ? ex.groups.join(" + ") : (ex.group || "")) + ' | Subject: ' + esc(ex.subject) + ' | Total Students: ' + results.length + '</div>' +
-      '<table><thead><tr><th>Rank</th><th>Student Name</th><th>Code</th><th>Class - Group</th><th>Marks</th><th>Percentage (%)</th><th>Time</th></tr></thead><tbody>' +
+      '<table><thead><tr><th>Rank</th><th>Student Name</th><th>Student ID</th><th>Class - Group</th><th>Marks</th><th>Percentage (%)</th><th>Time</th></tr></thead><tbody>' +
       rowsHtml + '</tbody></table></body></html>';
 
     win.document.open();
@@ -2827,12 +3105,55 @@ window.loadUsersFn = async function() {
     f.forEach(u => {
       h += `<div style="background:#e0f2fe;padding:10px;border-radius:10px;margin-bottom:8px;border-left:4px solid #0ea5e9; display:flex; justify-content:space-between; align-items:center;">
         <div><b>${esc(u.name)}</b><br><small>${esc(u.code)} | ${esc(u.class||'')}-${esc(u.group||'')}</small><br><small style="color:#999;">${esc(u.time||'')}</small></div>
-        <button onclick="openAdminChat('${esc(u.code)}', '${esc(u.name)}')" style="padding:6px 12px; background:#00a884; color:white; border:none; border-radius:6px; font-size:12px; font-weight:bold;">💬</button>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;"><button onclick="openAdminUserDetails('${esc(u.code)}')" style="padding:6px 10px;background:#2563eb;color:white;border:none;border-radius:6px;font-size:12px;font-weight:bold;">Details</button><button onclick="openAdminChat('${esc(u.code)}', '${esc(u.name)}')" style="padding:6px 10px; background:#00a884; color:white; border:none; border-radius:6px; font-size:12px; font-weight:bold;">💬</button></div>
       </div>`;
     });
     ld.innerHTML = h;
   } catch (e) { ld.innerHTML = 'ব্যর্থ'; }
 };
+window.openAdminUserDetails = async function(code) {
+  const content = document.getElementById('adminSubContent');
+  if (!content) return;
+  content.innerHTML = '<p>শিক্ষার্থীর তথ্য লোড হচ্ছে...</p>';
+  try {
+    const userRef = doc(db, 'users', String(code).toUpperCase());
+    const [userSnap, resultSnap, routineSnap, activitySnap] = await Promise.all([
+      getDoc(userRef), getDocs(query(collection(db, 'results'), where('code', '==', String(code).toUpperCase()))),
+      getDocs(query(collection(db, 'routine_results'), where('code', '==', String(code).toUpperCase()))),
+      getDocs(query(collection(db, 'user_activity'), where('code', '==', String(code).toUpperCase())))
+    ]);
+    if (!userSnap.exists()) { content.innerHTML = '<p>শিক্ষার্থী পাওয়া যায়নি।</p>'; return; }
+    const u = userSnap.data();
+    const normal = resultSnap.docs.map(d => ({ id:d.id, ...d.data(), kind:'সাধারণ পরীক্ষা' }));
+    const routine = routineSnap.docs.map(d => ({ id:d.id, ...d.data(), kind:'রুটিন পরীক্ষা', timestamp:d.data().submittedAt || d.data().timestamp || 0 }));
+    const exams = [...normal, ...routine].sort((a,b)=>(b.timestamp||b.submittedAt||0)-(a.timestamp||a.submittedAt||0));
+    const totalMarks = exams.reduce((n,r)=>n+Number(r.marks||0),0);
+    const totalQuestions = exams.reduce((n,r)=>n+Number(r.total||0),0);
+    const avg = totalQuestions ? (totalMarks/totalQuestions*100).toFixed(1) : '0.0';
+    const subjects = {};
+    exams.forEach(r=>{ const k=r.subject||'অন্যান্য'; if(!subjects[k]) subjects[k]={m:0,t:0,n:0}; subjects[k].m+=Number(r.marks||0); subjects[k].t+=Number(r.total||0); subjects[k].n++; });
+    const subjectRows = Object.entries(subjects).sort((a,b)=>(b[1].t?b[1].m/b[1].t:0)-(a[1].t?a[1].m/a[1].t:0)).map(([k,v])=>`<div style="padding:7px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:8px;"><span>${esc(k)} (${v.n} পরীক্ষা)</span><b>${v.t?((v.m/v.t)*100).toFixed(1):0}%</b></div>`).join('') || '<p>এখনো কোনো পরীক্ষার তথ্য নেই।</p>';
+    const active = u.lastActiveAt && Date.now()-Number(u.lastActiveAt)<5*60*1000;
+    const activity = activitySnap.docs.map(d=>d.data()).sort((a,b)=>(b.timestamp||0)-(a.timestamp||0)).slice(0,12);
+    const history = exams.slice(0,25).map(r=>`<div style="padding:8px;border-bottom:1px solid #eee;"><b>${esc(r.examTitle||r.subject||'পরীক্ষা')}</b> <small>(${esc(r.kind)})</small><br><small>${esc(r.time||'')} ${r.timestamp||r.submittedAt ? ' • '+new Date(r.timestamp||r.submittedAt).toLocaleString('bn-BD') : ''}</small><br><b>${Number(r.marks||0)} / ${Number(r.total||0)}</b></div>`).join('') || '<p>পরীক্ষার ইতিহাস নেই।</p>';
+    const activityHtml = activity.map(a=>`<div style="padding:6px;border-bottom:1px solid #eee;"><b>${esc(a.type||'activity')}</b> — ${new Date(a.timestamp||0).toLocaleString('bn-BD')}</div>`).join('') || '<p>Activity log এখনো নেই; নতুন লগইন/পরীক্ষা থেকে জমা হবে।</p>';
+    content.innerHTML = `<div style="background:#eff6ff;padding:14px;border-radius:12px;margin-bottom:12px;"><h3 style="margin:0 0 8px;">👤 ${esc(u.name||'')}</h3><div>Student ID: <b>${esc(u.studentId||'তৈরি হয়নি')}</b></div><div>Class/Group: ${esc(u.class||'HSC')} / ${esc(u.group||'Science')}</div><div>Login Code: <span style="color:#64748b;">Admin-only</span></div><div>Joined: ${esc(u.time|| (u.timestamp?new Date(u.timestamp).toLocaleString('bn-BD'):'তথ্য নেই'))}</div><div>Last activity: ${u.lastActiveAt?new Date(u.lastActiveAt).toLocaleString('bn-BD'):'তথ্য নেই'}</div><div>Status: <b style="color:${active?'#16a34a':(u.disabled?'#dc2626':'#64748b')}">${u.disabled?'Disabled':(active?'Recently active':'No recent activity')}</b></div></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px;"><div style="background:#f1f5f9;padding:10px;border-radius:9px;text-align:center;"><b>${exams.length}</b><br><small>মোট পরীক্ষা</small></div><div style="background:#f1f5f9;padding:10px;border-radius:9px;text-align:center;"><b>${avg}%</b><br><small>গড় সঠিকতা</small></div><div style="background:#f1f5f9;padding:10px;border-radius:9px;text-align:center;"><b>${activitySnap.size}</b><br><small>Activity</small></div></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;"><button onclick="setAdminUserDisabled('${esc(code)}',${!u.disabled})" style="padding:9px 12px;background:${u.disabled?'#16a34a':'#f59e0b'};color:white;border:0;border-radius:8px;">${u.disabled?'Restore':'Disable'}</button><button onclick="deleteAdminUser('${esc(code)}')" style="padding:9px 12px;background:#dc2626;color:white;border:0;border-radius:8px;">Delete Profile</button><button onclick="openAdminChat('${esc(code)}','${esc(u.name||code)}')" style="padding:9px 12px;background:#0f766e;color:white;border:0;border-radius:8px;">Chat</button></div>
+      <h4>📚 Subject Performance</h4>${subjectRows}<h4 style="margin-top:16px;">📝 Exam History (সর্বশেষ ২৫টি)</h4><div style="background:white;border-radius:10px;padding:8px;">${history}</div><h4 style="margin-top:16px;">🕒 Recent Activity</h4><div style="background:white;border-radius:10px;padding:8px;">${activityHtml}</div>`;
+  } catch(e) { content.innerHTML = `<p style="color:#dc2626;">তথ্য লোড হয়নি: ${esc(e.message||'সমস্যা')}</p>`; }
+};
+window.setAdminUserDisabled = async function(code, disabled) {
+  if (!confirm(disabled ? 'এই শিক্ষার্থীর অ্যাকাউন্ট Disable করবেন?' : 'অ্যাকাউন্ট Restore করবেন?')) return;
+  try { await updateDoc(doc(db,'users',String(code).toUpperCase()), { disabled: !!disabled, disabledAt: disabled?Date.now():null }); showToast(disabled?'অ্যাকাউন্ট Disable হয়েছে':'অ্যাকাউন্ট Restore হয়েছে','success'); await openAdminUserDetails(code); }
+  catch(e) { showToast('পরিবর্তন হয়নি: '+(e.message||''),'error'); }
+};
+window.deleteAdminUser = async function(code) {
+  if (!confirm('শুধু User Profile মুছে যাবে। পুরোনো Result/Activity ডেটা থাকবে। নিশ্চিত?')) return;
+  try { await deleteDoc(doc(db,'users',String(code).toUpperCase())); showToast('User Profile মুছে দেওয়া হয়েছে।','success'); showAdminPage('usersBox'); }
+  catch(e) { showToast('Delete হয়নি: '+(e.message||''),'error'); }
+};
+
 window.saveNoteFn = async function() {
   const title = document.getElementById('noteTitle').value.trim();
   const body = document.getElementById('noteBody').value.trim();
@@ -3025,9 +3346,15 @@ function renderRoutineCreateForm(body) {
       <button onclick="quickSetRoutineWindow(1)" style="padding:6px 10px;font-size:12px;background:#64748b;color:white;border:none;border-radius:6px;">আজ ১০টা-রাত ১টা</button>
     </div>
     <div class="setup-step">
-      <h4>ধাপ ৪ — নেগেটিভ মার্কিং</h4>
+      <h4>ধাপ ৪ — প্রতি MCQ-এর নম্বর</h4>
+      <label style="font-size:13px;font-weight:bold;color:#666;">প্রতি সঠিক উত্তরে নম্বর:</label>
+      <input id="rtPerQuestionMark" type="number" step="0.25" min="0.01" value="1" style="width:100%;padding:10px;margin:4px 0 8px;border:1px solid #ddd;border-radius:8px;">
+      <small style="color:#64748b;">ডিফল্ট: ১ নম্বর × মোট প্রশ্ন = পূর্ণমান</small>
+    </div>
+    <div class="setup-step">
+      <h4>ধাপ ৫ — নেগেটিভ মার্কিং</h4>
       <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:10px;">
-        <input type="checkbox" id="rtNegativeMarking" style="width:18px; height:18px;"> 
+        <input type="checkbox" id="rtNegativeMarking" checked style="width:18px; height:18px;"> 
         <b>ভুল উত্তরে নম্বর কাটা যাবে?</b>
       </label>
       <div id="rtNegativeInputDiv" style="display:none;">
@@ -3163,7 +3490,10 @@ window.startRoutineExamCreate = async function() {
   const resultMode = document.querySelector('input[name="rtResultMode"]:checked').value;
   const hasNeg = document.getElementById('rtNegativeMarking').checked;
   const negVal = hasNeg ? parseFloat(document.getElementById('rtNegativeValue').value) : 0;
+  const perQuestionMark = parseFloat(document.getElementById('rtPerQuestionMark')?.value || '1');
   
+  if (!Number.isFinite(perQuestionMark) || perQuestionMark <= 0) { showToast('প্রতি MCQ-এর নম্বর ০-এর বেশি দিন', 'warn'); return; }
+  if (hasNeg && (!Number.isFinite(negVal) || negVal < 0)) { showToast('কাট মার্ক সঠিকভাবে দিন', 'warn'); return; }
   if (!subject) { showToast('সাবজেক্ট দিন', 'warn'); return; }
   if (groups.length === 0) { showToast('গ্রুপ সিলেক্ট করুন', 'warn'); return; }
   if (!window._routineQuestions || window._routineQuestions.length === 0) { showToast('প্রশ্ন যোগ করুন', 'warn'); return; }
@@ -3178,7 +3508,7 @@ window.startRoutineExamCreate = async function() {
       examGroupId, class: cls, group: groups.length === 1 ? groups[0] : 'All', groups: [...groups],
       subject, title, questions: window._routineQuestions,
       examDuration: duration, startTime: startTs, endTime: endTs,
-      resultMode, negativeMarking: negVal,
+      resultMode, perQuestionMark, negativeMarking: negVal,
       published: resultMode === 'immediate', createdAt: Date.now()
     });
     window._routineQuestions = [];
@@ -3297,6 +3627,8 @@ window.openRoutineEditModal = async function(examId) {
     m.innerHTML = `<div class="modal-content" style="max-width:550px;">
       <h3 style="margin-top:0; color:#8b5cf6;">✏️ রুটিন পরীক্ষার প্রশ্ন এডিট</h3>
       <input id="rtEdTitle" value="${esc(ex.title || '')}" placeholder="পরীক্ষার নাম" style="width:100%; padding:8px; margin-bottom:10px; border:1px solid #ccc; border-radius:6px;">
+      <label>প্রতি সঠিক MCQ-এর নম্বর</label><input id="rtEdPerQuestionMark" type="number" min="0.01" step="0.25" value="${Number(ex.perQuestionMark ?? 1)}" style="width:100%;padding:8px;margin:4px 0 8px;border:1px solid #ccc;border-radius:6px;">
+      <label>প্রতি ভুল উত্তরে কাট মার্ক (০ = বন্ধ)</label><input id="rtEdNegativeMark" type="number" min="0" step="0.25" value="${Number(ex.negativeMarking ?? 0.25)}" style="width:100%;padding:8px;margin:4px 0 10px;border:1px solid #ccc;border-radius:6px;">
       <div style="max-height:350px; overflow-y:auto; margin-bottom:15px;" id="rtEdQuestionsContainer">${qHtml}</div>
       <div style="display:flex; gap:8px;">
         <button onclick="document.getElementById('routineEditModal').remove()" style="flex:1; padding:10px; background:#ccc; color:#333; border:none; border-radius:8px; font-weight:bold;">বাতিল</button>
@@ -3310,6 +3642,9 @@ window.openRoutineEditModal = async function(examId) {
 window.saveRoutineEditChanges = async function(examId, totalQ) {
   const newTitle = document.getElementById('rtEdTitle').value.trim();
   const updatedQuestions = [];
+  const perQuestionMark = Number(document.getElementById('rtEdPerQuestionMark')?.value || 1);
+  const negativeMarking = Number(document.getElementById('rtEdNegativeMark')?.value || 0);
+  if (!Number.isFinite(perQuestionMark) || perQuestionMark <= 0 || !Number.isFinite(negativeMarking) || negativeMarking < 0) { showToast('মার্ক সেটিংস সঠিক নয়', 'warn'); return; }
   for (let i = 0; i < totalQ; i++) {
     const qText = document.getElementById(`rtEdQ_${i}`).value.trim();
     const optA = document.getElementById(`rtEdA_${i}`).value.trim();
@@ -3324,7 +3659,7 @@ window.saveRoutineEditChanges = async function(examId, totalQ) {
   try {
     await updateDoc(doc(db, 'routine_exams', examId), {
       title: newTitle || 'Routine Exam',
-      questions: updatedQuestions
+      questions: updatedQuestions, perQuestionMark, negativeMarking
     });
     document.getElementById('routineEditModal').remove();
     showToast('সফলভাবে আপডেট হয়েছে ✅', 'success');
@@ -3358,6 +3693,9 @@ window.viewRoutineResults = async function(examId) {
     const exam = examSnap.data();
     const rSnap = await getDocs(query(collection(db, 'routine_results'), where('examId', '==', examId)));
     const results = []; rSnap.forEach(d => { const r = d.data(); r._id = d.id; results.push(r); });
+    await Promise.all(results.map(async r => {
+      if (!r.studentId && r.code) { try { r.studentId = await ensureStudentId(r.studentName, r.code); } catch (e) { r.studentId = ''; } }
+    }));
     results.sort((a, b) => b.marks - a.marks || (a.timeTaken || 0) - (b.timeTaken || 0));
     let h = `<div style="background:#f3e8ff;padding:15px;border-radius:12px;margin-bottom:15px;border-left:4px solid #8b5cf6;">
       <h3 style="margin:0 0 6px;">${esc(exam.title)}</h3>
@@ -3376,7 +3714,7 @@ window.viewRoutineResults = async function(examId) {
         const m = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '';
         h += `<div style="background:white;padding:12px;border-radius:10px;margin-bottom:8px;display:flex;align-items:center;gap:10px;border-left:4px solid #8b5cf6;">
           <span class="rank-badge ${bc}">${m || rank}</span>
-          <div style="flex:1;"><b>${esc(r.studentName)}</b><br><small style="color:#666;">${esc(r.code)} | ${esc(r.time || '')}</small></div>
+          <div style="flex:1;"><b>${esc(r.studentName)}</b><br><small style="color:#666;">Student ID: ${esc(r.studentId || 'পুরোনো ফলাফল')}</small><br><small style="color:#888;">${esc(r.time || '')}</small></div>
           <div style="text-align:right;"><b style="color:#10b981;font-size:17px;">${r.marks}/${r.total}</b><br><small>${pct}%</small></div>
         </div>`;
       });
@@ -3581,24 +3919,29 @@ async function finishRoutineExam() {
   });
   localStorage.setItem('mistakes', JSON.stringify(mis));
   
-  const negMark = routineExamDoc.negativeMarking || 0;
+  const negMark = Number(routineExamDoc.negativeMarking ?? 0);
+  const perQuestionMark = Number(routineExamDoc.perQuestionMark ?? 1);
   const penalty = wrong * negMark;
-  const netMarks = Math.max(0, correct - penalty);
+  const netMarks = Math.max(0, (correct * perQuestionMark) - penalty);
   const totalQ = questions.length;
+  const totalPossibleMarks = totalQ * perQuestionMark;
   
   try {
+    const studentId = localStorage.getItem('studentId') || await ensureStudentId(studentName, code);
+    localStorage.setItem('studentId', studentId);
     await addDoc(collection(db, 'routine_results'), { 
       examId: routineExamCurrentId, examGroupId: routineExamDoc.examGroupId, 
       examTitle: routineExamDoc.title, class: cls, group: grp, subject: routineExamDoc.subject, 
-      studentName, code, pic, 
+      studentName, studentId, code, pic, 
       marks: netMarks, 
       correctCount: correct,
       wrongCount: wrong,
       penalty: penalty,
-      total: totalQ, 
+      total: totalPossibleMarks, totalQuestions: totalQ, perQuestionMark, negativeMarking: negMark,
       answers: userAnswers, 
       timeTaken, submittedAt: Date.now(), time: new Date().toLocaleString('bn-BD') 
     });
+    await trackStudentActivity(code, 'routine_exam', { examId: routineExamCurrentId, examTitle: routineExamDoc.title || '', subject: routineExamDoc.subject || '', marks: netMarks, total: totalQ, timestamp: Date.now() });
     localStorage.setItem('routineAttended_' + routineExamCurrentId, '1');
   } catch (e) {}
   
@@ -3632,6 +3975,9 @@ window.showRoutineResultForUser = async function(examId) {
     const ex = examSnap.data(); ex._id = examId;
     const rSnap = await getDocs(query(collection(db, 'routine_results'), where('examId', '==', examId)));
     const all = []; rSnap.forEach(d => all.push(d.data()));
+    await Promise.all(all.map(async r => {
+      if (!r.studentId && r.code) { try { r.studentId = await ensureStudentId(r.studentName, r.code); } catch (e) { r.studentId = ''; } }
+    }));
     all.sort((a, b) => b.marks - a.marks || (a.timeTaken || 0) - (b.timeTaken || 0));
     
     let isPublished = ex.published;
@@ -3670,7 +4016,7 @@ window.showRoutineResultForUser = async function(examId) {
       const m = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '';
       h += `<div style="background:${isMe ? '#ede9fe' : 'white'};padding:10px;border-radius:10px;margin-bottom:6px;display:flex;align-items:center;gap:10px;border-left:4px solid ${isMe ? '#8b5cf6' : '#e5e7eb'};">
         <span class="rank-badge ${bc}">${m || rank}</span>
-        <div style="flex:1;"><b>${esc(r.studentName)} ${isMe ? '(আপনি)' : ''}</b><br><small style="color:#666;">${esc(r.code)}</small></div>
+        <div style="flex:1;"><b>${esc(r.studentName)} ${isMe ? '(আপনি)' : ''}</b><br><small style="color:#666;">Student ID: ${esc(r.studentId || 'পুরোনো ফলাফল')}</small></div>
         <div style="text-align:right;"><b style="color:#10b981;">${r.marks}/${r.total}</b><br><small>${p2}%</small></div>
       </div>`;
     });
@@ -3773,6 +4119,86 @@ window.checkRoutineDot = async function() {
   } catch (e) { dot.style.display = 'none'; }
 };
 
+
+// ===== FINAL STEP: Smart study tools, preparation insights, admin backup & system tools =====
+window.openFinalTools = function(isAdmin=false){
+  const host=document.getElementById(isAdmin?'adminSubContent':'dashboardContent');
+  if(!host)return;
+  if(isAdmin){showPage('adminSubPage');document.getElementById('adminSubContent').innerHTML='';}
+  const target=isAdmin?document.getElementById('adminSubContent'):host;
+  target.innerHTML=`<section class="app-feature-card">
+    <h2 style="margin:0 0 5px">🚀 Smart Study & System Hub</h2>
+    <p class="app-muted">Preparation analysis, revision, study routine এবং backup tools এক জায়গায়</p>
+    <div class="app-feature-grid">
+      <button onclick="runPrepAnalysis()">📊 Preparation Analysis</button>
+      <button onclick="makeSmartRoutine()">🗓️ Study Routine</button>
+      <button onclick="showSmartRevision()">🔁 Smart Revision</button>
+      <button onclick="showPracticeFromMistakes()">🎯 Practice Questions</button>
+      <button onclick="showStudyAdvisor()">🧭 Study Advisor</button>
+      ${isAdmin?'<button onclick="exportAppBackup()">💾 Full Data Backup</button><button onclick="showAdminSystemStats()">📈 System Analytics</button><button onclick="showAdminActivityLog()">🕒 Activity Log</button><button onclick="requestAppNotifications()">🔔 Notification Settings</button>':''}
+    </div>
+    <div id="smartToolOutput" style="margin-top:14px"></div>
+    <p class="app-muted" style="margin-top:12px">AI নোট: এখানে থাকা Study Advisor ও analysis স্থানীয় ডেটাভিত্তিক Smart tools। প্রকৃত generative AI-এর জন্য নিরাপদ backend/API সংযোগ এখনো প্রয়োজন; HTML-এ API key রাখা হয়নি।</p>
+  </section>`;
+};
+function smartOut(html){const el=document.getElementById('smartToolOutput');if(el)el.innerHTML=html;}
+function readLocalArray(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[];}catch(e){console.warn('Invalid local data:',key,e);return [];}}
+window.runPrepAnalysis=async function(){
+ const code=(localStorage.getItem('studentCode')||'').toUpperCase(); if(!code){smartOut('<p>প্রথমে Student Login করুন।</p>');return;}
+ smartOut('<p>আপনার ফলাফল বিশ্লেষণ হচ্ছে...</p>');
+ try{
+  const snap=await getDocs(query(collection(db,'results'),where('code','==',code)));
+  const rows=snap.docs.map(d=>d.data()); const by={};
+  rows.forEach(r=>{const k=r.subject||'Other';by[k]??={m:0,t:0,n:0};by[k].m+=Number(r.marks||0);by[k].t+=Number(r.total||0);by[k].n++;});
+  const subjects=Object.entries(by).map(([name,v])=>({name,pct:v.t?Math.round(v.m/v.t*100):0,n:v.n})).sort((a,b)=>a.pct-b.pct);
+  const mistakes=readLocalArray('mistakes'); const weak=subjects.filter(x=>x.pct<60); const strong=subjects.filter(x=>x.pct>=80);
+  smartOut(`<h3>📊 Preparation Report</h3><div class="app-feature-grid"><div class="app-stat"><b>${rows.length}</b><br><small>মোট পরীক্ষা</small></div><div class="app-stat"><b>${subjects.length?Math.round(subjects.reduce((a,x)=>a+x.pct,0)/subjects.length):0}%</b><br><small>গড় পারফরম্যান্স</small></div><div class="app-stat"><b>${mistakes.length}</b><br><small>ভুলের খাতায়</small></div></div><h4>যেসব বিষয়ে বেশি কাজ দরকার</h4>${weak.map(x=>`<p>🔴 ${esc(x.name)} — ${x.pct}%</p>`).join('')||'<p>এখনো কোনো দুর্বল বিষয় শনাক্ত হয়নি। আরও পরীক্ষা দিন।</p>'}<h4>ভালো হচ্ছে</h4>${strong.map(x=>`<p>🟢 ${esc(x.name)} — ${x.pct}%</p>`).join('')||'<p>৮০% বা তার বেশি স্কোরের বিষয় এখনো নেই।</p>'}<p class="app-muted">বিশ্লেষণ কেবল এই অ্যাকাউন্টে পাওয়া ফলাফলের ভিত্তিতে।</p>`);
+ }catch(e){smartOut('ফলাফল পড়া যায়নি: '+esc(e.message||''));}
+};
+window.makeSmartRoutine=function(){
+ const mis=readLocalArray('mistakes'); const bms=readLocalArray('bookmarks');
+ let subjects=[...new Set([...mis.map(x=>x.subject),...bms.map(x=>x.subject)].filter(Boolean))];
+ if(!subjects.length)subjects=['Physics','Chemistry','Biology','Higher Math'];
+ const days=['শনিবার','রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার'];
+ smartOut('<h3>🗓️ ৭ দিনের Study Routine</h3>'+days.map((d,i)=>`<div style="padding:9px;border-bottom:1px solid var(--app-line)"><b>${d}</b><br>${esc(subjects[i%subjects.length])} — ৪০ মিনিট • ${esc(subjects[(i+1)%subjects.length])} — ৩০ মিনিট<br><small class="app-muted">শেষে ১০ মিনিট ভুলের খাতা Revision</small></div>`).join('')+'<p class="app-muted">সময় নিজের সুবিধামতো পরিবর্তন করতে পারো।</p>');
+};
+window.showSmartRevision=function(){const mis=readLocalArray('mistakes');const bms=readLocalArray('bookmarks');const all=[...mis,...bms];smartOut('<h3>🔁 Smart Revision Queue</h3>'+ (all.length?all.slice(0,30).map((q,i)=>`<div style="padding:10px;border-bottom:1px solid var(--app-line)"><b>${i+1}. ${esc(q.question||q.word||'Saved item')}</b><br><small>${esc(q.subject||'General')}</small></div>`).join(''):'<p>Revision list খালি। পরীক্ষার সময় প্রশ্ন Bookmark করো বা ভুল হলে Mistake Book-এ যোগ হবে।'))};
+window.showPracticeFromMistakes=function(){const mis=readLocalArray('mistakes');if(!mis.length){smartOut('<p>Practice করার মতো ভুল প্রশ্ন নেই। পরীক্ষা দিয়ে ভুল প্রশ্ন জমাও।</p>');return;}smartOut('<h3>🎯 Mistake Practice</h3>'+mis.slice(0,20).map((q,i)=>`<div class="app-feature-card"><b>${i+1}. ${esc(q.question||'প্রশ্ন')}</b><p>A. ${esc(q.optionA||'')}<br>B. ${esc(q.optionB||'')}<br>C. ${esc(q.optionC||'')}<br>D. ${esc(q.optionD||'')}</p><details><summary>উত্তর দেখো</summary><b>${esc(q.correct||q.answer||'উত্তর সংরক্ষিত নেই')}</b><p>${esc(q.explanation||'')}</p></details></div>`).join(''))};
+window.showStudyAdvisor=function(){const mis=readLocalArray('mistakes');const bms=readLocalArray('bookmarks');smartOut(`<h3>🧭 Study Advisor</h3><p>তোমার সংরক্ষিত ভুল প্রশ্ন: <b>${mis.length}</b></p><p>Bookmark: <b>${bms.length}</b></p><ol><li>প্রথমে Mistake Book থেকে ৫টি প্রশ্ন revise করো।</li><li>দুর্বল বিষয়ে একটি ছোট পরীক্ষা দাও।</li><li>পরীক্ষার পর ভুলের কারণ লিখে রাখো।</li><li>সপ্তাহ শেষে Preparation Analysis দেখো।</li></ol><p class="app-muted">এটি নিয়মভিত্তিক পরামর্শ; ব্যক্তিগত AI chat নয়।</p>`)};
+window.exportAppBackup=async function(){
+ if(!auth.currentUser||String(auth.currentUser.email||'').toLowerCase()!==ADMIN_EMAIL){showToast('শুধু Admin backup নিতে পারবেন।','error');return;}
+ const names=['users','results','routine_exams','routine_results','questions','notes','notices','user_activity','suggestions'];
+ const backup={app:'Simple Exam App by SOUROV',createdAt:new Date().toISOString(),collections:{}};
+ smartOut('<p>ডেটা Backup তৈরি হচ্ছে...</p>');
+ try{for(const name of names){try{const snap=await getDocs(collection(db,name));backup.collections[name]=snap.docs.map(d=>({id:d.id,...d.data()}));}catch(e){backup.collections[name]={error:e.message||'Permission denied'};}}
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='sourov-exam-app-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);smartOut('<p>Backup export শুরু হয়েছে। যেসব collection-এ অনুমতি নেই সেগুলো ফাইলে error হিসেবে থাকবে। ফাইল নিরাপদে রাখবে—এতে ব্যক্তিগত তথ্য থাকতে পারে।</p>');
+ }catch(e){smartOut('Backup ব্যর্থ: '+esc(e.message||''));}
+};
+window.showAdminSystemStats=async function(){try{const [u,r,q]=await Promise.all([getDocs(collection(db,'users')),getDocs(collection(db,'results')),getDocs(collection(db,'questions'))]);smartOut(`<h3>📈 System Analytics</h3><div class="app-feature-grid"><div class="app-stat"><b>${u.size}</b><br>Users</div><div class="app-stat"><b>${r.size}</b><br>Exam Results</div><div class="app-stat"><b>${q.size}</b><br>Questions</div></div><p class="app-muted">Firestore access rules অনুযায়ী গণনা দেখানো হয়েছে।</p>`);}catch(e){smartOut('Analytics load হয়নি: '+esc(e.message||''));}};
+window.showAdminActivityLog=async function(){try{const snap=await getDocs(query(collection(db,'user_activity'),orderBy('timestamp','desc')));const rows=snap.docs.slice(0,100).map(d=>d.data());smartOut('<h3>🕒 Recent Activity (সর্বশেষ ১০০)</h3>'+(rows.map(a=>`<div style="padding:8px;border-bottom:1px solid var(--app-line)"><b>${esc(a.name||a.studentId||'Student')}</b> — ${esc(a.type||'activity')}<br><small>${new Date(a.timestamp||0).toLocaleString('bn-BD')}</small></div>`).join('')||'<p>কোনো activity নেই।</p>'));}catch(e){smartOut('Activity log পড়া যায়নি: '+esc(e.message||''));}};
+window.requestAppNotifications=async function(){if(!('Notification'in window)){smartOut('<p>এই browser-এ Notification API নেই।</p>');return;}try{const p=await Notification.requestPermission();smartOut('<p>Notification permission: <b>'+esc(p)+'</b></p>');}catch(e){smartOut('Permission নেওয়া যায়নি।');}};
+// Add the Smart Hub entry to the student dashboard after the existing dashboard renders.
+const _oldDashboardFn=window.loadDashboardFn;
+if(typeof _oldDashboardFn==='function')window.loadDashboardFn=async function(){await _oldDashboardFn();const box=document.getElementById('dashboardContent');if(box&&!document.getElementById('studentSmartHubBtn')){const b=document.createElement('button');b.id='studentSmartHubBtn';b.textContent='🚀 Smart Study Hub';b.style.cssText='width:100%;padding:13px;margin:10px 0;background:linear-gradient(135deg,#315ee8,#0f9f9a);color:white;border:0;border-radius:13px;font-weight:800';b.onclick=()=>openFinalTools(false);box.prepend(b);}};
+
+
+// Modern five-tab navigation; existing page functions and app data remain unchanged.
+(function(){
+ const nav=document.createElement('nav');nav.id='sourovBottomNav';nav.setAttribute('aria-label','Main navigation');
+ const tabs=[
+  {id:'homeScreen',icon:'⌂',label:'Home',run:()=>showPage('homeScreen')},
+  {id:'userScreen',icon:'▣',label:'Exams',run:()=>goToUserPage()},
+  {id:'vocabHomeScreen',icon:'▤',label:'Study',run:()=>showVocabularyHome()},
+  {id:'dashboardScreen',icon:'◷',label:'Progress',run:()=>showDashboardPage()},
+  {id:'profileScreen',icon:'♙',label:'Profile',run:()=>showPage('profileScreen')}
+ ];
+ tabs.forEach(t=>{const b=document.createElement('button');b.type='button';b.dataset.page=t.id;b.innerHTML='<span class="nav-ico">'+t.icon+'</span><span>'+t.label+'</span>';b.addEventListener('click',t.run);nav.appendChild(b)});
+ document.body.appendChild(nav);
+ const original=window.showPage;
+ if(typeof original==='function')window.showPage=function(pageId){const out=original.apply(this,arguments);const student=!!localStorage.getItem('studentCode');const allowed=['homeScreen','userScreen','vocabHomeScreen','vocabReadScreen','dashboardScreen','profileScreen','mistakeScreen','leaderboardScreen','routineUserScreen','routineResultUserScreen'];nav.style.display=student&&allowed.includes(pageId)?'grid':'none';nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===pageId||(b.dataset.page==='vocabHomeScreen'&&pageId==='vocabReadScreen')||(b.dataset.page==='dashboardScreen'&&['mistakeScreen','leaderboardScreen','routineUserScreen','routineResultUserScreen'].includes(pageId))));return out;};
+ if(typeof original==='function'){const active=document.querySelector('.page-screen.active-page');if(active){const student=!!localStorage.getItem('studentCode');const allowed=['homeScreen','userScreen','vocabHomeScreen','vocabReadScreen','dashboardScreen','profileScreen','mistakeScreen','leaderboardScreen','routineUserScreen','routineResultUserScreen'];nav.style.display=student&&allowed.includes(active.id)?'grid':'none';nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===active.id));}}
+})();
+
 window.__SIMPLE_EXAM_APP_READY__ = true;
 fetchNotice().catch(e => { console.error('Notice load failed:', e); });
 loadAll().catch(e => { console.error('Initial data load failed:', e); showToast('ডেটা লোড হয়নি। ইন্টারনেট/Firestore Rules চেক করুন।', 'error', 5000); });
@@ -3784,6 +4210,15 @@ setInterval(() => {
   if (code) checkUserNotifications(code);
   checkRoutineDot();
 }, 60000);
+// Refresh last-active time while the student is actively using the app; no extra activity-log document is created.
+setInterval(async () => {
+  if (document.visibilityState !== 'visible') return;
+  const code = (localStorage.getItem('studentCode') || '').trim().toUpperCase();
+  if (!code) return;
+  const now = Date.now();
+  try { await updateDoc(doc(db, 'users', code), { lastActiveAt: now, lastActivityType: 'active_session' }); }
+  catch (e) { try { await setDoc(doc(db, 'users', code), { lastActiveAt: now, lastActivityType: 'active_session' }, { merge: true }); } catch (_) {} }
+}, 120000);
 if (localStorage.getItem('studentCode')) setupRoutineNotificationListener();
 checkRoutineDot();
 </script>
