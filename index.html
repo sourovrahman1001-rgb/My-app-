@@ -1039,15 +1039,25 @@ window.showPage = function(pageId) {
 
 window.showLoginGate = function() { showPage('loginGate'); };
 window.syncHomeRoleUI = function() {
-  const isAdmin = !!auth.currentUser && (auth.currentUser.email || '').toLowerCase() === ADMIN_EMAIL;
+  // Student-code login takes priority. Admin controls are visible only after an
+  // explicit Admin login in this browser session and a matching Firebase account.
+  const hasStudentSession = !!localStorage.getItem('studentCode');
+  const isAdmin = !hasStudentSession
+    && localStorage.getItem('isAdmin') === '1'
+    && !!auth.currentUser
+    && (auth.currentUser.email || '').toLowerCase() === ADMIN_EMAIL;
   const adminBtn = document.getElementById('menuAdminBtn');
   const userBtn = document.getElementById('menuUserBtn');
   if (adminBtn) adminBtn.style.display = isAdmin ? 'block' : 'none';
-  if (userBtn) userBtn.style.display = isAdmin ? 'none' : 'block';
+  if (userBtn) userBtn.style.display = hasStudentSession ? 'block' : 'none';
 };
 window.goHome = function() {
-  if (localStorage.getItem('studentCode') || (auth.currentUser && (auth.currentUser.email || '').toLowerCase() === ADMIN_EMAIL)) showPage('homeScreen');
+  const hasStudentSession = !!localStorage.getItem('studentCode');
+  const isAdmin = localStorage.getItem('isAdmin') === '1' && !!auth.currentUser
+    && (auth.currentUser.email || '').toLowerCase() === ADMIN_EMAIL;
+  if (hasStudentSession || isAdmin) showPage('homeScreen');
   else showPage('loginGate');
+  syncHomeRoleUI();
 };
 window.goToStudentLoginPage = function() { showPage('studentLoginScreen'); };
 
@@ -1130,6 +1140,8 @@ window.loginStudent = async function() {
     if (u.disabled === true) { msg.textContent = 'এই অ্যাকাউন্টটি Admin সাময়িকভাবে বন্ধ রেখেছেন।'; return; }
     if (String(u.name || '').trim().toLowerCase() !== name.toLowerCase()) { msg.textContent = 'নাম ও Code মিলছে না।'; return; }
     const studentId = await ensureStudentId(u.name || name, code);
+    // Switching to a student account clears any previous Admin UI role.
+    localStorage.removeItem('isAdmin');
     localStorage.setItem('studentId', studentId);
     localStorage.setItem('studentName', u.name || name);
     localStorage.setItem('studentCode', code);
@@ -1147,7 +1159,9 @@ window.loginStudent = async function() {
 window.studentLogout = function() {
   ['studentName','studentCode','studentId','studentClass','studentGroup'].forEach(k => localStorage.removeItem(k));
   stopRoutineNotificationListener();
+  localStorage.removeItem('isAdmin');
   showPage('loginGate');
+  syncHomeRoleUI();
   showToast('Logout হয়েছে।', 'info');
 };
 window.goToUserPage = function() {
@@ -1161,7 +1175,14 @@ window.goToUserPage = function() {
   if (banner) banner.style.display = resume && resume.active ? 'block' : 'none';
 };
 window.goToAdminLoginPage = function() { showPage('adminLoginScreen'); };
-window.goToAdminPage = function() { if (auth.currentUser && (auth.currentUser.email || '').toLowerCase() === ADMIN_EMAIL) { showPage('adminPanel'); window.loadAdminDashboardFn(); checkAdminNotifications(); } else showPage('adminLoginScreen'); };
+window.goToAdminPage = function() {
+  const isAdmin = localStorage.getItem('isAdmin') === '1'
+    && !localStorage.getItem('studentCode')
+    && !!auth.currentUser
+    && (auth.currentUser.email || '').toLowerCase() === ADMIN_EMAIL;
+  if (isAdmin) { showPage('adminPanel'); window.loadAdminDashboardFn(); checkAdminNotifications(); }
+  else showPage('adminLoginScreen');
+};
 window.showDashboardPage = function() { showPage('dashboardScreen'); window.loadDashboardFn(); };
 window.showLeaderboardPage = function() { showPage('leaderboardScreen'); window.loadLeaderboardFn(); };
 
@@ -1258,6 +1279,9 @@ window.doLogin = async function() {
       msg.innerText = '❌ এই Google অ্যাকাউন্টটি Admin হিসেবে অনুমোদিত নয়।';
       return;
     }
+    // An explicit Admin login replaces any previous student role on this device.
+    ['studentName','studentCode','studentId','studentClass','studentGroup'].forEach(k => localStorage.removeItem(k));
+    stopRoutineNotificationListener();
     localStorage.setItem('isAdmin', '1');
     showPage('homeScreen');
     syncHomeRoleUI();
@@ -1268,21 +1292,26 @@ window.doLogout = async function() {
   try { await signOut(auth); } catch(e) { console.warn('Admin sign-out:', e); }
   localStorage.removeItem('isAdmin');
   showPage('loginGate');
+  syncHomeRoleUI();
   showToast(currentLang === 'en' ? 'Logged out' : 'লগআউট হয়েছে', 'info');
 };
 onAuthStateChanged(auth, (user) => {
   const validAdmin = !!user && (user.email || '').toLowerCase() === ADMIN_EMAIL;
-  if (validAdmin) {
-    localStorage.setItem('isAdmin', '1');
+  // Do not promote a lingering Firebase session to Admin automatically.
+  // The explicit Admin login handler is the only place that sets isAdmin=1.
+  const hasAdminRole = validAdmin && localStorage.getItem('isAdmin') === '1'
+    && !localStorage.getItem('studentCode');
+  if (hasAdminRole) {
     if (currentActivePage === 'loginGate' || currentActivePage === 'adminLoginScreen') {
       showPage('homeScreen');
     }
     syncHomeRoleUI();
     if (currentActivePage === 'adminPanel') { window.loadAdminDashboardFn(); checkAdminNotifications(); }
   } else {
-    localStorage.removeItem('isAdmin');
-    if (user) signOut(auth).catch(()=>{});
+    if (!validAdmin) localStorage.removeItem('isAdmin');
+    if (user && !validAdmin) signOut(auth).catch(()=>{});
     if (!localStorage.getItem('studentCode') && (currentActivePage === 'homeScreen' || currentActivePage === 'adminLoginScreen')) showPage('loginGate');
+    syncHomeRoleUI();
   }
 });
 
@@ -4202,8 +4231,11 @@ if(typeof _oldDashboardFn==='function')window.loadDashboardFn=async function(){a
 window.__SIMPLE_EXAM_APP_READY__ = true;
 fetchNotice().catch(e => { console.error('Notice load failed:', e); });
 loadAll().catch(e => { console.error('Initial data load failed:', e); showToast('ডেটা লোড হয়নি। ইন্টারনেট/Firestore Rules চেক করুন।', 'error', 5000); });
-if (localStorage.getItem('studentCode')) showPage('homeScreen');
-else if (!auth.currentUser) showPage('loginGate');
+if (localStorage.getItem('studentCode')) {
+  localStorage.removeItem('isAdmin');
+  showPage('homeScreen');
+} else if (!auth.currentUser || localStorage.getItem('isAdmin') !== '1') showPage('loginGate');
+syncHomeRoleUI();
 setInterval(() => {
   if (document.visibilityState !== 'visible') return;
   const code = localStorage.getItem('studentCode');
