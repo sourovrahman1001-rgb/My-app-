@@ -1,4 +1,4 @@
-const CACHE = 'exam-app-v49';
+const CACHE = 'exam-app-v52';
 const APP_SHELL = [
   './',
   './index.html',

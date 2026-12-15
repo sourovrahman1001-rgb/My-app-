@@ -78,7 +78,7 @@
   .chat-input-area { display: flex; gap: 8px; padding: 10px; background: #f0f2f5; border-top: 1px solid #ddd; }
   body.dark-mode .chat-input-area { background: #202c33 !important; border-color: #333 !important; }
   
-  #pwaInstallBtn { max-width:calc(100vw - 32px); display: flex; position: fixed; bottom: 20px; left: 20px; background: linear-gradient(135deg, #2563eb, #4a00e0); color: white; border: none; padding: 12px 20px; border-radius: 30px; font-size: 15px; font-weight: bold; box-shadow: 0 8px 20px rgba(37,99,235,0.4); z-index: 9999; cursor: pointer; align-items: center; gap: 8px; }
+  #pwaInstallBtn { display:none !important; max-width:calc(100vw - 32px); position: fixed; bottom: 20px; left: 20px; background: linear-gradient(135deg, #2563eb, #4a00e0); color: white; border: none; padding: 12px 20px; border-radius: 30px; font-size: 15px; font-weight: bold; box-shadow: 0 8px 20px rgba(37,99,235,0.4); z-index: 9999; cursor: pointer; align-items: center; gap: 8px; }
   .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
   .admin-btn { padding: 12px 5px; border: none; border-radius: 12px; color: white; font-weight: bold; font-size: 14px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; position: relative; }
   .notice-container { background: #fef08a; padding: 12px; border-radius: 12px; margin-bottom: 12px; border-left: 5px solid #d97706; max-height: 100px; overflow-y: auto; white-space: pre-wrap; color: #b45309; font-weight: bold; font-size: 14px; }
@@ -145,7 +145,7 @@
   .exam-opt-btn { min-height:48px; border-color:#dbe3f0; transition:border-color .15s ease,background-color .15s ease,transform .15s ease; }
   input,select,textarea { max-width:100%; }
   .notice-container { box-shadow:0 4px 14px rgba(217,119,6,.08); }
-  #pwaInstallBtn { padding:11px 17px; box-shadow:0 8px 22px rgba(37,99,235,.28); }
+  #pwaInstallBtn { display:none !important; padding:11px 17px; box-shadow:0 8px 22px rgba(37,99,235,.28); }
   @media (hover:hover) and (pointer:fine) {
     .admin-btn:hover { transform:translateY(-2px); box-shadow:0 9px 20px rgba(15,23,42,.13); }
     .exam-opt-btn:not(:disabled):hover { border-color:#93c5fd; background:#eff6ff; }
@@ -153,7 +153,7 @@
   @media (max-width:520px) {
     .login-gate { margin:5vh 12px 24px; padding:22px 16px; border-radius:20px; }
     .modal-content { width:calc(100% - 24px); max-height:88dvh; padding:16px; }
-    #pwaInstallBtn { left:12px; bottom:calc(12px + env(safe-area-inset-bottom)); }
+    #pwaInstallBtn { display:none !important; left:12px; bottom:calc(12px + env(safe-area-inset-bottom)); }
   }
   @media (prefers-reduced-motion:reduce) {
     *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
@@ -289,12 +289,7 @@ body.dark-mode #homeScreen > div:first-child{
 }
 body.dark-mode #homeScreen > div:first-child h2{color:#fff !important;}
 body.dark-mode #homeScreen > div:first-child p{color:#ffd54f !important;opacity:1 !important;}
-body.dark-mode #homeExamBtn{
-  background:linear-gradient(135deg,#ffd21a,#f4a900) !important;
-  color:#171717 !important;
-  border:1px solid #ffe27a !important;
-  box-shadow:0 5px 16px rgba(245,176,0,.24) !important;
-}
+body.dark-mode
 
 
 /* Final responsive polish: prevent admin/user panels from overlapping on phones. */
@@ -304,7 +299,6 @@ body.dark-mode #homeExamBtn{
 #homeScreen>div:first-child{padding:16px 14px!important;border-radius:18px!important;margin-bottom:12px;}
 #homeScreen>div:first-child>div:first-child{font-size:38px!important;line-height:1.1}
 #homeWelcomeTitle{font-size:22px!important;margin:7px 0 3px!important;line-height:1.25}
-#homeExamBtn{margin-top:11px!important;padding:10px 18px!important;font-size:15px!important}
 #homeScreen>div:nth-child(2){padding:14px!important;margin-top:12px!important;border-radius:18px!important}
 #homeScreen>div:nth-child(2)>div{gap:7px!important}
 #homeScreen>div:nth-child(2) button{padding:10px 10px!important;min-height:42px;line-height:1.25;font-size:13px!important;white-space:normal;overflow-wrap:anywhere}
@@ -320,6 +314,8 @@ body.dark-mode #homeExamBtn{
 @media(max-width:380px){.app-shell{padding:9px}#homeWelcomeTitle{font-size:20px!important}.admin-btn{min-height:66px!important;font-size:11px!important}.admin-grid{gap:7px!important}}
 @media(min-width:700px){.app-shell{max-width:760px}.admin-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.admin-btn{min-height:76px!important}}
 
+
+.admission-university-list{display:grid;gap:10px}.admission-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:9px 0;padding:14px 16px;border-radius:12px;text-align:left}.admission-choice small{opacity:.8}.admission-note{padding:12px;border-radius:10px;background:rgba(120,120,120,.12);line-height:1.6}.admission-back{margin:8px 0 14px;padding:9px 13px;border-radius:9px}
 </style>
 
 <style id="sourov-modern-visual-v3">
@@ -381,10 +377,7 @@ body:not(.dark-mode) #homeScreen>div:first-child{
 }
 body:not(.dark-mode) #homeScreen>div:first-child h2{color:#171717!important}
 body:not(.dark-mode) #homeScreen>div:first-child p{color:#9a6700!important}
-body:not(.dark-mode) #homeExamBtn{
-  background:linear-gradient(135deg,#ffc928,#f5a900)!important;color:#171717!important;
-  border:1px solid #e9a900!important;box-shadow:0 5px 15px rgba(245,169,0,.2)!important
-}
+body:not(.dark-mode)
 
 /* Full-app dark navy + black + gold visual language. */
 body.dark-mode,body.dark-mode html{
@@ -510,15 +503,22 @@ body.dark-mode a{color:#f5c542!important}
 body.dark-mode hr{border-color:#34445d!important}
 </style>
 
+
+<style id="dark-mode-contrast-fix">
+body.dark-mode{background:#111827!important;color:#f9fafb!important}
+body.dark-mode .page-screen,body.dark-mode .modal-content,body.dark-mode [style*="background:white"],body.dark-mode [style*="background: white"],body.dark-mode [style*="background:#fff"],body.dark-mode [style*="background: #fff"],body.dark-mode [style*="background:#f8"],body.dark-mode [style*="background: #f8"]{background-color:#1f2937!important;color:#f9fafb!important;border-color:#475569!important}
+body.dark-mode p,body.dark-mode span,body.dark-mode label,body.dark-mode small,body.dark-mode h1,body.dark-mode h2,body.dark-mode h3,body.dark-mode h4,body.dark-mode h5,body.dark-mode li,body.dark-mode td,body.dark-mode th,body.dark-mode b,body.dark-mode strong{color:#f9fafb!important}
+body.dark-mode input,body.dark-mode textarea,body.dark-mode select{background:#111827!important;color:#f9fafb!important;border-color:#64748b!important}
+body.dark-mode input::placeholder,body.dark-mode textarea::placeholder{color:#cbd5e1!important}
+body.dark-mode table,body.dark-mode tr,body.dark-mode td,body.dark-mode th{border-color:#475569!important}
+</style>
+
 </head>
 <body>
 
-<button id="pwaInstallBtn" onclick="installPWA()" style="display:none;">Update App</button>
+
 
 <div class="app-header" style="background:#2563eb;padding:16px 12px 20px;text-align:center;color:white;border-radius:0 0 20px 20px; position: relative;">
-  <div style="position: absolute; left: 15px; top: 15px;">
-    <button id="headerUpdateAppBtn" onclick="handleHeaderUpdateAction()" class="no-dark" title="Update App" aria-label="Update App" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:white;border-radius:50%;font-size:21px;font-weight:700;">↻</button>
-  </div>
   <div style="position: absolute; right: 15px; top: 15px;">
     <button onclick="toggleTheme()" class="no-dark" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 12px; border-radius: 50%; font-size: 18px;">🌙</button>
   </div>
@@ -528,7 +528,7 @@ body.dark-mode hr{border-color:#34445d!important}
 
 <div class="app-shell" style="max-width:520px;margin:auto;padding:12px">
 
-<div id="noticeBoard" class="notice-container" style="display:none;"><span id="noticeText"></span></div>
+<div id="noticeBoard" class="notice-container" style="display:none;margin:0;padding:0;border:0;max-height:0;overflow:hidden;"><span id="noticeText"></span></div>
 
 <div id="loginGate" class="page-screen active-page">
   <div class="login-gate">
@@ -554,17 +554,16 @@ body.dark-mode hr{border-color:#34445d!important}
 </div>
 
 <div id="homeScreen" class="page-screen">
-  <div style="background:#0f3d2e;padding:24px 16px;border-radius:20px;text-align:center;color:white">
-    <div style="font-size:50px">📗</div>
-    <h2 id="homeWelcomeTitle" style="font-size:26px;margin:10px 0 4px">Welcome to My App</h2>
-    <p style="opacity:.8;margin:0">— Sourov R.</p>
-    <button id="homeExamBtn" onclick="goToUserPage()" style="margin-top:16px;padding:12px 22px;border:none;border-radius:12px;background:#2563eb;color:white;font-weight:bold;font-size:17px">Take an Exam</button>
+  <div class="home-welcome-card" style="background:#0f3d2e;padding:12px 14px;border-radius:18px;text-align:center;color:white">
+    <div style="font-size:34px;line-height:1.05">📗</div>
+    <h2 id="homeWelcomeTitle" style="font-size:22px;margin:6px 0 2px">Welcome to My App</h2>
+    <p style="opacity:.8;margin:0">🫠</p>
   </div>
   <div style="background:white;padding:18px;border-radius:20px;margin-top:14px">
     <h2 id="homeMenuTitle" style="margin:0 0 12px">My Menu</h2>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
-      <button id="menuUserBtn" onclick="goToUserPage()" style="display:none;padding:12px 14px;border:none;border-radius:12px;background:#3b82f6;color:white;font-weight:bold;flex:1 1 45%">👨‍🎓 User</button>
-
+      <button id="menuAcademicBtn" onclick="openExamChoices()" style="padding:14px 10px;border:none;border-radius:12px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:white;font-weight:bold;flex:1 1 45%;min-height:52px">📘 Academic</button>
+      <button id="menuAdmissionBtn" onclick="openAdmission()" style="padding:14px 10px;border:none;border-radius:12px;background:linear-gradient(135deg,#0d9488,#0f766e);color:white;font-weight:bold;flex:1 1 45%;min-height:52px">🎓 Admission</button>
       <button id="menuVocabBtn" onclick="showVocabularyHome()" style="padding:12px 14px;border:none;border-radius:12px;background:#10b981;color:white;font-weight:bold;flex:1 1 45%">📖 Vocabulary</button>
       <button id="menuLeaderboardBtn" onclick="showLeaderboardPage()" style="padding:12px 14px;border:none;border-radius:12px;background:#f59e0b;color:white;font-weight:bold;flex:1 1 45%">🏆 Leaderboard</button>
       <button id="menuProfileBtn" onclick="showProfilePage()" style="padding:12px 14px;border:none;border-radius:12px;background:#0ea5e9;color:white;font-weight:bold;flex:1 1 45%">👤 Profile</button>
@@ -606,7 +605,7 @@ body.dark-mode hr{border-color:#34445d!important}
   <h2 style="text-align:center">New Registration</h2>
   <div style="background:white;padding:20px;border-radius:20px;">
     <input id="regName" placeholder="Enter your name" style="width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:12px;">
-    <input id="regCode" placeholder="Unique Code" maxlength="20" style="width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:12px;">
+    <input id="regCode" placeholder="Unique Code (A-Z, 0-9, _ or -)" maxlength="40" autocomplete="off" maxlength="20" style="width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:12px;">
     <select id="regClass" style="width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:12px;">
       <option value="SSC">SSC</option><option value="HSC" selected>HSC</option>
     </select>
@@ -752,8 +751,6 @@ body.dark-mode hr{border-color:#34445d!important}
     </div>
     <div id="profViewMode">
       <h3 id="profName" style="margin:5px 0; color:#0ea5e9;"></h3>
-      <p id="profStudentId" style="margin:0; font-weight:bold; color:#2563eb;"></p>
-      <button type="button" onclick="copyStudentId()" style="margin-top:6px;padding:6px 12px;border:0;border-radius:8px;background:#dbeafe;color:#1d4ed8;font-weight:bold;font-size:12px;">🆔 Student ID Copy</button>
       <p id="profGroup" style="margin:5px 0; font-weight:bold; color:#f59e0b;"></p>
       <p id="profStreak" style="margin:5px 0; font-weight:bold; color:#ef4444; display:none;"></p>
       <button onclick="toggleEditProfile()" style="padding:5px 15px;margin-top:10px;border:none;border-radius:8px;background:#3b82f6;color:white;font-size:12px">Edit</button>
@@ -851,6 +848,27 @@ body.dark-mode hr{border-color:#34445d!important}
   <button onclick="goToAdminPage()" style="padding:8px 12px;border:1px solid #eee;border-radius:12px;background:#f8f9ff;margin-bottom:15px">⬅️ Admin Menu</button>
   <div id="adminSubContent"></div>
 </div>
+
+
+<div id="examChoiceScreen" class="page-screen"><button onclick="goHome()" class="admission-back">⬅️ Back</button><h2 style="text-align:center">📘 Academic Exams</h2><button class="admission-choice" onclick="goToUserPage()">📚 Subject-wise Exams</button></div>
+<div id="admissionScreen" class="page-screen"><button onclick="goHome()" class="admission-back">⬅️ Back to My Menu</button><h2>🎓 Admission Preparation</h2><div id="admissionContent"></div></div>
+<style>
+.admission-choice{display:block;width:100%;padding:14px;margin:8px 0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#172033;text-align:left;font-weight:700}
+.admission-option{display:block;width:100%;padding:10px;margin:6px 0;text-align:left;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#172033}.admission-option:disabled{opacity:.8}.admission-feedback{margin-top:10px;padding:10px;border-radius:9px;background:#ecfdf5;color:#14532d}.admission-q{padding:14px;margin:12px 0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#172033;line-height:1.7}
+.admission-back{padding:9px 14px;margin:8px 0;border:1px solid #ddd;border-radius:10px;background:#f8fafc}
+.admission-setting{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #ddd}
+body.dark-mode .admission-choice,body.dark-mode .admission-q,body.dark-mode .admission-option{background:#1f2937;color:#f9fafb;border-color:#64748b}
+.admission-admin-panel{background:#f0fdfa;border:2px solid #0d9488;padding:15px;border-radius:12px;margin:15px 0;color:#172033}
+.admission-admin-panel h3,.admission-admin-panel h4,.admission-admin-panel p,.admission-admin-panel label{color:#172033}
+.admission-admin-panel input,.admission-admin-panel textarea,.admission-admin-panel select{background:#fff;color:#111827;border:1px solid #64748b}
+.admission-admin-panel pre{color:#172033}
+body.dark-mode .admission-admin-panel{background:#111827!important;color:#f9fafb!important;border-color:#2dd4bf!important}
+body.dark-mode .admission-admin-panel h3,body.dark-mode .admission-admin-panel h4,body.dark-mode .admission-admin-panel p,body.dark-mode .admission-admin-panel label,body.dark-mode .admission-admin-panel pre{color:#f9fafb!important}
+body.dark-mode .admission-admin-panel input,body.dark-mode .admission-admin-panel textarea,body.dark-mode .admission-admin-panel select{background:#1f2937!important;color:#f9fafb!important;border-color:#64748b!important}
+body.dark-mode .admission-admin-panel input::placeholder,body.dark-mode .admission-admin-panel textarea::placeholder{color:#cbd5e1!important}
+.admission-admin-panel button{color:#fff!important}
+
+</style>
 
 <div id="adminChatScreen" class="page-screen">
   <button onclick="showAdminPage('messagesBox')" style="padding:8px 12px;border:1px solid #eee;border-radius:12px;background:#f8f9ff;margin-bottom:15px">⬅️ Chat List</button>
@@ -953,6 +971,14 @@ function playSound(type) {
     osc.connect(gainNode);
     gainNode.connect(audioCtx.destination);
     const now = audioCtx.currentTime;
+    if (type === 'select') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, now);
+      gainNode.gain.setValueAtTime(0.07, now);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.start(now); osc.stop(now + 0.09);
+      return;
+    }
     if (type === 'correct') {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(587.33, now);
@@ -1073,7 +1099,7 @@ window.syncHomeRoleUI = function() {
   const adminBtn = document.getElementById('menuAdminBtn');
   const userBtn = document.getElementById('menuUserBtn');
   if (adminBtn) adminBtn.style.display = 'none';
-  if (userBtn) userBtn.style.display = hasStudentSession ? 'block' : 'none';
+  if (userBtn) userBtn.remove();
 };
 window.goHome = function() {
   const hasStudentSession = !!localStorage.getItem('studentCode');
@@ -1085,88 +1111,27 @@ window.goHome = function() {
 };
 window.goToStudentLoginPage = function() { showPage('studentLoginScreen'); };
 
-// Stable public Student ID: first 3 English letters + 6 digits.
-window.makeStudentIdPrefix = function(name) {
-  const letters = String(name || '').normalize('NFKD').replace(/[^A-Za-z]/g, '').toLowerCase();
-  return (letters + 'stu').slice(0, 3);
-};
-window.ensureStudentId = async function(name, code) {
-  const cleanCode = String(code || '').trim().toUpperCase();
-  if (!cleanCode) throw new Error('Login code not found.');
-  const userRef = doc(db, 'users', cleanCode);
-  const userSnap = await getDoc(userRef);
-  if (!userSnap.exists()) throw new Error('Student profile not found.');
-  const oldId = String(userSnap.data().studentId || '').trim().toLowerCase();
-  if (/^[a-z]{3}\d{6}$/.test(oldId)) return oldId;
-  const prefix = makeStudentIdPrefix(name);
-  // Do not scan/query the whole users collection for every candidate.
-  // The reservation document is the uniqueness lock and is checked atomically.
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const candidate = prefix + String(Math.floor(100000 + Math.random() * 900000));
-    const reservationRef = doc(db, 'student_id_reservations', candidate);
-    try {
-      const assigned = await runTransaction(db, async (tx) => {
-        const freshUser = await tx.get(userRef);
-        if (!freshUser.exists()) throw new Error('Student profile not found.');
-        const currentId = String(freshUser.data().studentId || '').trim().toLowerCase();
-        if (/^[a-z]{3}\d{6}$/.test(currentId)) return currentId;
-        const reservation = await tx.get(reservationRef);
-        if (reservation.exists()) return null;
-        tx.set(reservationRef, { studentId: candidate, userCode: cleanCode, createdAt: Date.now() });
-        tx.update(userRef, { studentId: candidate, studentIdCreatedAt: Date.now() });
-        return candidate;
-      });
-      if (assigned) return assigned;
-    } catch (e) {
-      if (e && (e.code === 'permission-denied' || String(e.message || '').toLowerCase().includes('permission'))) {
-        // Compatibility fallback for older Firestore Rules without reservation access.
-        await updateDoc(userRef, { studentId: candidate, studentIdCreatedAt: Date.now() });
-        return candidate;
-      }
-      console.error('Student ID transaction failed:', e);
-      throw e;
-    }
-  }
-  throw new Error('Could not generate a unique Student ID. Try again.');
-};
-
-// New registration is one atomic transaction: profile + Student ID + reservation.
-// This avoids separate profile reads/writes and any users-collection scan.
+//  feature retired. Student login continues to use the unique login Code.
+window.makeStudentIdPrefix = function(){ return ''; };
+window.ensureStudentId = async function(){ return ''; };
 window.registerStudentProfile = async function(name, code, cls, grp) {
-  const cleanCode = String(code || '').trim().toUpperCase();
-  const userRef = doc(db, 'users', cleanCode);
-  const prefix = makeStudentIdPrefix(name);
-
-  // Keep registration lightweight: one profile lookup and at most one write.
-  // The previous transaction also read/wrote a reservation document, increasing
-  // Firestore operations and making registration more sensitive to quota limits.
-  const existing = await getDoc(userRef);
-  if (existing.exists()) {
-    const old = existing.data();
-    if (String(old.name || '') !== name) {
-      throw new Error('This code is already assigned to another user!');
-    }
-    const oldId = String(old.studentId || '').trim().toLowerCase();
-    if (/^[a-z]{3}\d{6}$/.test(oldId)) return oldId;
-  }
-
-  const studentId = prefix + String(Math.floor(100000 + Math.random() * 900000));
-  const profileData = {
-    name, code: cleanCode, class: cls, group: grp,
-    time: new Date().toLocaleString('bn-BD'),
-    timestamp: Date.now(),
-    studentId,
-    studentIdCreatedAt: Date.now()
-  };
-  await setDoc(userRef, profileData, { merge: true });
-  return studentId;
+  const cleanName=String(name||'').trim();
+  const cleanCode=String(code||'').trim().toUpperCase();
+  if(!cleanName)throw new Error('Name is required.');
+  if(!/^[A-Z0-9_-]{3,40}$/.test(cleanCode))throw new Error('Login code must be 3–40 characters and use only letters, numbers, _ or -.');
+  const userRef=doc(db,'users',cleanCode);
+  await runTransaction(db,async tx=>{
+    const existing=await tx.get(userRef);
+    if(existing.exists())throw new Error('This login code is already registered. Please choose another code.');
+    tx.set(userRef,{
+      name:cleanName,code:cleanCode,class:cls,group:grp,
+      time:new Date().toLocaleString('bn-BD'),timestamp:Date.now(),createdAt:Date.now(),disabled:false
+    });
+  });
+  localStorage.removeItem('sourovAppDataAt_users');localStorage.removeItem('sourovAdminCountsCache');
+  return cleanCode;
 };
-window.copyStudentId = async function() {
-  const id = localStorage.getItem('studentId') || '';
-  if (!id) { showToast('Student ID not found. Open your profile again.', 'warn'); return; }
-  try { await navigator.clipboard.writeText(id); showToast('Student ID copied.', 'success'); }
-  catch (e) { showToast('Could not copy: ' + id, 'info'); }
-};
+window.copyStudentId = function(){ showToast(' has been removed. Use your login Code.','info'); };
 window.trackStudentActivity = async function(){ /* Activity logging disabled to reduce database writes. */ };
 window.loginStudent = async function() {
   const name = (document.getElementById('studentLoginName')?.value || '').trim();
@@ -1177,23 +1142,18 @@ window.loginStudent = async function() {
   try {
     let lookupCode = code;
     let snap = await getDoc(doc(db, 'users', lookupCode));
-    if (!snap.exists() && localStorage.getItem('adminActingAsStudent') === '1' && localStorage.getItem('isAdmin') === '1') {
-      const byStudentId = await getDocs(query(collection(db,'users'), where('studentId','==',code.toLowerCase())));
-      if (!byStudentId.empty) { snap = byStudentId.docs[0]; lookupCode = snap.id; }
-    }
-    if (!snap.exists()) { msg.textContent = 'Code / Student ID not found.'; return; }
+    if (!snap.exists()) { msg.textContent = 'Login Code not found.'; return; }
     const u = snap.data();
     if (u.disabled === true) { msg.textContent = 'This account has been disabled by the Admin.'; return; }
     if (String(u.name || '').trim().toLowerCase() !== name.toLowerCase()) { msg.textContent = 'Name and code do not match.'; return; }
-    const studentId = await ensureStudentId(u.name || name, lookupCode);
     // Preserve verified Admin identity only when Admin explicitly entered User Site.
     if (!(localStorage.getItem('adminActingAsStudent') === '1' && localStorage.getItem('isAdmin') === '1' && auth.currentUser && (auth.currentUser.email || '').toLowerCase() === ADMIN_EMAIL)) localStorage.removeItem('isAdmin');
-    localStorage.setItem('studentId', studentId);
+    localStorage.removeItem('studentId');
     localStorage.setItem('studentName', u.name || name);
     localStorage.setItem('studentCode', lookupCode);
     localStorage.setItem('studentClass', u.class || 'HSC');
     localStorage.setItem('studentGroup', u.group || 'Science');
-    await trackStudentActivity(lookupCode, 'login', { studentId });
+    await trackStudentActivity(lookupCode, 'login');
     setupRoutineNotificationListener();
     msg.textContent = '';
     document.getElementById('studentLoginCode').value = '';
@@ -1203,7 +1163,7 @@ window.loginStudent = async function() {
   } catch (e) { msg.textContent = 'Login failed: ' + (e.message || 'Please try again.'); }
 };
 window.studentLogout = function() {
-  ['studentName','studentCode','studentId','studentClass','studentGroup'].forEach(k => localStorage.removeItem(k));
+  ['studentName','studentCode','studentClass','studentGroup'].forEach(k => localStorage.removeItem(k));
   stopRoutineNotificationListener();
   if (localStorage.getItem('adminActingAsStudent') === '1' && localStorage.getItem('isAdmin') === '1' && auth.currentUser && (auth.currentUser.email || '').toLowerCase() === ADMIN_EMAIL) {
     showPage('adminPanel'); window.loadAdminDashboardFn(); checkAdminNotifications(); syncHomeRoleUI();
@@ -1266,6 +1226,13 @@ window.addEventListener('popstate', () => {
   if (currentActivePage === 'instructionsScreen') { cancelInstructions(); history.pushState({ inApp: true }, '', ''); return; }
   if (currentActivePage === 'routineUserScreen' || currentActivePage === 'routineResultUserScreen') { goToUserPage(); history.pushState({ inApp: true }, '', ''); return; }
   if (['userChatScreen', 'reviewScreen'].includes(currentActivePage)) { goToUserPage(); history.pushState({ inApp: true }, '', ''); return; }
+  if (currentActivePage === 'admissionScreen') {
+    const step=Number(window.admissionState?.step||0);
+    if(step>=3){ window.selectAdmissionUnit(window.admissionState.unit); history.pushState({inApp:true},'',''); return; }
+    if(step===2){ window.selectAdmissionUniversity(window.admissionState.university); history.pushState({inApp:true},'',''); return; }
+    if(step===1){ window.openAdmission(); history.pushState({inApp:true},'',''); return; }
+    goHome(); return;
+  }
   if (currentActivePage !== 'homeScreen') goHome();
 });
 if (history.state === null) history.replaceState({ page: 'loginGate' }, '', '');
@@ -1276,9 +1243,10 @@ function updateAppLanguageUI() {
   const isEn = (currentLang === 'en');
   if (document.getElementById('headerTitle')) document.getElementById('headerTitle').innerText = isEn ? 'Simple Exam App' : 'Simple Exam App';
   if (document.getElementById('headerSub')) document.getElementById('headerSub').innerText = isEn ? 'by Sourov • Quiz & Vocabulary' : 'by Sourov • Quiz & Vocabulary';
-  if (document.getElementById('homeWelcomeTitle')) document.getElementById('homeWelcomeTitle').innerText = isEn ? 'Welcome to my App' : 'Welcome to My App';
-  if (document.getElementById('homeExamBtn')) document.getElementById('homeExamBtn').innerText = isEn ? 'Take an Exam' : 'Take an Exam';
+  if (document.getElementById('homeWelcomeTitle')) document.getElementById('homeWelcomeTitle').innerText = isEn ? 'Welcome to My  App' : 'Welcome to My App';
   if (document.getElementById('homeMenuTitle')) document.getElementById('homeMenuTitle').innerText = isEn ? 'My Menu' : 'My Menu';
+  if (document.getElementById('menuAcademicBtn')) document.getElementById('menuAcademicBtn').innerText = isEn ? '📘 Academic' : '📘 Academic';
+  if (document.getElementById('menuAdmissionBtn')) document.getElementById('menuAdmissionBtn').innerText = isEn ? '🎓 Admission' : '🎓 Admission';
 
   if (document.getElementById('menuUserBtn')) document.getElementById('menuUserBtn').innerHTML = isEn ? '👨‍🎓 User' : '👨‍🎓 User';
   if (document.getElementById('menuAdminText')) document.getElementById('menuAdminText').innerText = isEn ? '🔐 Admin' : '🔐 Admin';
@@ -1311,22 +1279,20 @@ window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
   updateInstallButtonState();
-  const btn = document.getElementById('pwaInstallBtn');
-  if (btn) btn.style.display = 'flex';
 });
 window.installPWA = async function() {
-  if (!deferredPrompt) { if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) { await checkAppUpdate(); } else { showToast('Install prompt is not available in this browser. Use Install App from the Chrome menu.','info',5000); } return; }
+  if (!deferredPrompt) { showToast('Install App is available from your browser menu.','info',5000); return; }
   deferredPrompt.prompt();
   const { outcome } = await deferredPrompt.userChoice;
-  if (outcome === 'accepted') { const btn = document.getElementById('pwaInstallBtn'); if (btn) btn.style.display = 'none'; }
+
   deferredPrompt = null;
 };
 let appSwRegistration = null;
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').then(reg=>{ appSwRegistration=reg; updateInstallButtonState(); }).catch(()=>{});
-function updateInstallButtonState(){ const b=document.getElementById('pwaInstallBtn'); if(!b)return; if(window.matchMedia('(display-mode: standalone)').matches || navigator.standalone){ b.style.display='flex'; b.innerText='🔄 Update App'; } else if(deferredPrompt){ b.style.display='flex'; b.innerText='📥 Install App'; } }
+function updateInstallButtonState(){ /* No install/update button is shown in the user site. */ }
 window.checkAppUpdate = async function(){ try { const reg=appSwRegistration || (await navigator.serviceWorker?.getRegistration()); if(!reg){showToast('Update service is unavailable.','info');return;} await reg.update(); if(reg.waiting){reg.waiting.postMessage({action:'SKIP_WAITING'});window.addEventListener('controllerchange',()=>location.reload(),{once:true});showToast('A new version is available — updating now.','success');} else {showToast('The app is up to date.','success');} }catch(e){showToast('Update check failed: '+e.message,'error');} };
 window.handleHeaderUpdateAction=function(){if(deferredPrompt){installPWA();}else{checkAppUpdate();}};
-window.addEventListener('appinstalled',()=>{const b=document.getElementById('pwaInstallBtn');if(b){b.style.display='flex';b.innerText='🔄 Update App';}});
+
 
 
 
@@ -1343,7 +1309,7 @@ window.doLogin = async function() {
       return;
     }
     // An explicit Admin login replaces any previous student role on this device.
-    ['studentName','studentCode','studentId','studentClass','studentGroup'].forEach(k => localStorage.removeItem(k));
+    ['studentName','studentCode','studentClass','studentGroup'].forEach(k => localStorage.removeItem(k));
     stopRoutineNotificationListener();
     localStorage.setItem('isAdmin', '1');
     showPage('adminPanel');
@@ -1394,8 +1360,8 @@ window.registerUser = async function() {
   if (registerButton) registerButton.disabled = true;
   msg.innerText = currentLang === 'en' ? 'Please wait...' : 'অপেক্ষা করুন...';
   try {
-    const studentId = await registerStudentProfile(name, code, cls, grp);
-    localStorage.setItem('studentId', studentId);
+    await registerStudentProfile(name, code, cls, grp);
+    localStorage.removeItem('studentId');
     localStorage.setItem('studentName', name);
     localStorage.setItem('studentCode', code);
     localStorage.setItem('studentClass', cls);
@@ -1444,13 +1410,14 @@ window.renderUserSubjects = function() {
   const subMap = {};
   filtered.forEach(q => { const s = q.subject || 'Physics'; subMap[s] = (subMap[s] || 0) + 1; });
   const catalog = (window.SUBJECT_CATALOG[cls] && window.SUBJECT_CATALOG[cls][grp]) || Object.keys(subMap).sort();
-  const subjects = [...new Set([...catalog, ...Object.keys(subMap)])].filter(subject => !window.isSubjectEnabled || window.isSubjectEnabled(cls, grp, subject));
+  const subjects = [...new Set([...catalog, ...Object.keys(subMap)])];
   let html = `<p style="text-align:center;color:#64748b;font-size:13px;margin:0 0 12px;">${currentLang === 'en' ? 'Choose a subject. Subjects without questions will unlock when questions are added.' : 'Choose a subject. Subjects without questions will become available after questions are added.'}</p>`;
   html += '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;">';
   subjects.forEach(s => {
-    const count = subMap[s] || 0;
-    html += `<button ${count ? `onclick="startSubjectExam('${esc(s)}')"` : 'disabled'} style="min-width:0;padding:13px 9px;border:none;border-radius:13px;background:${count ? 'linear-gradient(135deg,#3b82f6,#2563eb)' : '#e2e8f0'};color:${count ? 'white' : '#64748b'};font-weight:bold;font-size:13px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:76px;opacity:${count ? '1' : '.9'};">
-      <span>📘 ${esc(s)}</span><span style="font-size:11px;font-weight:600;">${count ? `${count} ${currentLang === 'en' ? 'Questions' : 'questions'}` : (currentLang === 'en' ? 'Coming soon' : 'No questions added yet')}</span>
+    const isEnabled = !window.isSubjectEnabled || window.isSubjectEnabled(cls,grp,s);
+    const count = isEnabled ? (subMap[s] || 0) : 0;
+    html += `<button ${count && isEnabled ? `onclick="startSubjectExam('${esc(s)}')"` : 'disabled'} style="min-width:0;padding:13px 9px;border:none;border-radius:13px;background:${count ? 'linear-gradient(135deg,#3b82f6,#2563eb)' : '#e2e8f0'};color:${count ? 'white' : '#64748b'};font-weight:bold;font-size:13px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:76px;opacity:${count ? '1' : '.9'};">
+      <span>📘 ${esc(s)}</span><span style="font-size:11px;font-weight:600;">${count ? `${count} ${currentLang === 'en' ? 'Questions' : 'questions'}` : (!isEnabled ? (currentLang === 'en' ? 'Data OFF' : 'ডেটা বন্ধ') : (currentLang === 'en' ? 'Coming soon' : 'No questions added yet'))}</span>
     </button>`;
   });
   html += '</div>';
@@ -1582,6 +1549,7 @@ window.cancelInstructions = function() {
   document.getElementById('normalNegMarkBox').style.display = 'none';
   if (pendingExamMode === 'vocab_practice' || pendingExamMode === 'letter_practice') showVocabularyHome();
   else if (pendingExamMode === 'routine') showRoutineListForUser();
+  else if (pendingExamMode === 'admission_exam') window.selectAdmissionUnit(window.admissionState.unit);
   else goToUserPage();
 };
 
@@ -1650,9 +1618,11 @@ function showQuestion() {
       const correctAns = getCorrectAnswer(q);
       userAnswers[current] = letter;
       
-      if (pendingExamMode !== 'routine') {
+      if (pendingExamMode === 'vocab_practice' || pendingExamMode === 'admission_practice' || pendingExamMode === 'practice') {
         if (letter === correctAns) playSound('correct');
         else playSound('wrong');
+      } else {
+        playSound('select');
       }
       
       Array.from(optDiv.children).forEach(c => c.classList.remove('selected-opt'));
@@ -1825,11 +1795,9 @@ async function saveResult(timeTakenSec = 0) {
   const grp = localStorage.getItem('studentGroup') || 'Science';
   try {
     const stamp = Date.now();
-    const studentId = localStorage.getItem('studentId') || await ensureStudentId(name, code);
-    localStorage.setItem('studentId', studentId);
-    await addDoc(collection(db, 'results'), { name, studentId, code, pic, subject: currentSubject, marks, total: questions.length, class: cls, group: grp, timeTaken: timeTakenSec, time: new Date().toLocaleString('bn-BD'), timestamp: stamp });
+    await addDoc(collection(db, 'results'), { name, code, pic, subject: currentSubject, marks, total: questions.length, class: cls, group: grp, timeTaken: timeTakenSec, time: new Date().toLocaleString('bn-BD'), timestamp: stamp });
     const my = JSON.parse(localStorage.getItem('myResults') || '[]');
-    my.push({ subject: currentSubject, marks, total: questions.length, studentId, code, pic, class: cls, group: grp, time: new Date().toLocaleString('bn-BD'), timestamp: stamp });
+    my.push({ subject: currentSubject, marks, total: questions.length, code, pic, class: cls, group: grp, time: new Date().toLocaleString('bn-BD'), timestamp: stamp });
     try { localStorage.setItem('myResults', JSON.stringify(my)); } catch (storageError) { console.warn(storageError); }
     resultSaved = true;
     await trackStudentActivity(code, 'exam', { subject: currentSubject, marks, total: questions.length, timestamp: stamp });
@@ -1933,12 +1901,6 @@ window.showProfilePage = function() {
   const pic = localStorage.getItem('studentPic');
   if (!code) { goToUserPage(); return; }
   document.getElementById('profName').innerText = name || '';
-  document.getElementById('profStudentId').innerText = 'Student ID: ' + (localStorage.getItem('studentId') || 'Loading...');
-  ensureStudentId(name, code).then(id => {
-    localStorage.setItem('studentId', id);
-    const el = document.getElementById('profStudentId');
-    if (el) el.innerText = 'Student ID: ' + id;
-  }).catch(err => console.warn('Student ID load failed:', err));
   document.getElementById('profGroup').innerText = cls + ' - ' + grp;
   if (pic) { document.getElementById('profPicImg').src = pic; document.getElementById('profPicImg').style.display = 'block'; document.getElementById('profPicPlaceholder').style.display = 'none'; }
   else { document.getElementById('profPicImg').style.display = 'none'; document.getElementById('profPicPlaceholder').style.display = 'block'; }
@@ -2014,14 +1976,13 @@ window.saveProfileEdit = async function() {
     if (oldCode && oldCode !== c) {
       const target = await getDoc(doc(db, 'users', c));
       if (target.exists()) { showToast('This code is already in use.', 'error'); return; }
-      await setDoc(doc(db, 'users', c), { name: n, code: c, class: cls, group: grp, studentId: localStorage.getItem('studentId') || '', updatedAt: Date.now() });
+      await setDoc(doc(db, 'users', c), { name: n, code: c, class: cls, group: grp, updatedAt: Date.now() });
       await deleteDoc(doc(db, 'users', oldCode));
     } else if (c) {
       await setDoc(doc(db, 'users', c), { name: n, code: c, class: cls, group: grp, updatedAt: Date.now() }, { merge: true });
     }
-    const stableStudentId = await ensureStudentId(n, c);
+    localStorage.removeItem('studentId');
     localStorage.setItem('studentName', n); localStorage.setItem('studentCode', c);
-    localStorage.setItem('studentId', stableStudentId);
     localStorage.setItem('studentClass', cls); localStorage.setItem('studentGroup', grp);
     showToast('Profile updated ✅', 'success'); showProfilePage(); renderUserSubjects();
     setupRoutineNotificationListener();
@@ -2295,17 +2256,30 @@ async function loadAll(force = false) {
   })();
   return appDataLoadPromise;
 }
-window.loadAdminDashboardFn = async function () {
-  try {
-    const [rS, rrS, uS] = await Promise.all([
-      getCountFromServer(collection(db, 'results')),
-      getCountFromServer(collection(db, 'routine_results')),
-      getCountFromServer(collection(db, 'users'))
-    ]);
-    const usersEl=document.getElementById('adminTotalUsers'), examsEl=document.getElementById('adminTotalExams');
-    if(usersEl) usersEl.innerText = uS.data().count;
-    if(examsEl) examsEl.innerText = rS.data().count + rrS.data().count;
-  } catch (e) { console.warn('Admin dashboard counts unavailable:', e); const u=document.getElementById('adminTotalUsers'),r=document.getElementById('adminTotalExams'); if(u)u.innerText='—'; if(r)r.innerText='—'; showToast('Dashboard counts unavailable. Check Firestore read permissions/quota.','warn',4000); }
+window.loadAdminDashboardFn = async function(force=false) {
+  const key='sourovAdminCountsCache';
+  try{
+    let cached=null;
+    if(!force){try{cached=JSON.parse(localStorage.getItem(key)||'null');}catch(_){}}
+    let counts=cached&&Date.now()-cached.savedAt<60000?cached:null;
+    if(!counts){
+      const [rS,rrS,uS]=await Promise.all([
+        getCountFromServer(collection(db,'results')),
+        getCountFromServer(collection(db,'routine_results')),
+        getCountFromServer(collection(db,'users'))
+      ]);
+      counts={savedAt:Date.now(),users:uS.data().count,exams:rS.data().count+rrS.data().count};
+      try{localStorage.setItem(key,JSON.stringify(counts));}catch(_){}
+    }
+    const usersEl=document.getElementById('adminTotalUsers'),examsEl=document.getElementById('adminTotalExams');
+    if(usersEl)usersEl.innerText=counts.users;
+    if(examsEl)examsEl.innerText=counts.exams;
+  }catch(e){
+    console.warn('Admin dashboard counts unavailable:',e);
+    const u=document.getElementById('adminTotalUsers'),r=document.getElementById('adminTotalExams');
+    if(u)u.innerText='—';if(r)r.innerText='—';
+    showToast('Dashboard counts unavailable. Check Firestore read permissions/quota.','warn',4000);
+  }
 };
 
 window.showAdminPage = function(pageId) {
@@ -2484,6 +2458,13 @@ window.showAdminPage = function(pageId) {
         <h4 style="margin:16px 0 6px;">📚 Group & Subject Database Controls</h4><p style="font-size:12px;color:#64748b;">OFF করলে ওই Group/Subject-এর MCQ Firestore থেকে load হবে না। পুরোনো Data অক্ষত থাকবে।</p><div id="subjectManagementList">Loading...</div>
         <button onclick="saveServiceManagement()" style="width:100%;padding:11px;background:#0d9488;color:white;border:0;border-radius:9px;margin-top:10px;">Save Service Settings</button>
       </div>
+      <div class="admission-admin-panel" style="margin-top:12px">
+        <h3>🎓 Admission University Management</h3>
+        <p>যেসব University-তে MCQ আছে সেগুলো আগে দেখানো হবে। এখানে University যোগ, নাম পরিবর্তন ও ON/OFF করতে পারবেন।</p>
+        <input id="admissionNewUniversity" placeholder="New University name" style="width:100%;padding:10px;border-radius:8px;margin:5px 0">
+        <button onclick="addAdmissionUniversityFromSettings()" style="width:100%;padding:10px;background:#0d9488;border:0;border-radius:8px">➕ Add University</button>
+        <div id="admissionUniversitySettings" style="margin-top:10px">Loading...</div>
+      </div>
 ` }
   };
   const p = pages[pageId];
@@ -2500,7 +2481,7 @@ window.showAdminPage = function(pageId) {
   if (pageId === 'noticeBox') { loadNoticeFn(); loadNonSelectedNoticeFn(); }
   if (pageId === 'addBox') { if (window.updateAdminSubjects) window.updateAdminSubjects(); }
   if (pageId === 'settingsBox') {
-    window.loadServiceManagement(); window.loadAdminAppearanceSettings();
+    window.loadServiceManagement(); window.loadAdminAppearanceSettings(); setTimeout(()=>window.loadAdmissionUniversitySettings?.(),0);
     const bc=document.getElementById('backupClass'),bg=document.getElementById('backupGroup');
     if(bc&&bg){bc.value=localStorage.getItem('studentClass')||'HSC';bg.value=localStorage.getItem('studentGroup')||'Science';bc.onchange=window.updateBackupSubjects;bg.onchange=window.updateBackupSubjects;window.updateBackupSubjects();}
   }
@@ -2520,7 +2501,7 @@ function renderSubjectManagement(){
   html+=`<div style="padding:10px 0;border-top:1px solid #e5e7eb;"><b>${cls}</b>`;
   Object.entries(groups).forEach(([grp,subjects])=>{
    const gkey=`${cls}|${grp}`;const enabled=window.isGroupEnabled(cls,grp);
-   html+=`<div style="margin:8px 0;padding:10px;border:1px solid #e5e7eb;border-radius:10px;"><label style="display:flex;align-items:center;justify-content:space-between;font-weight:800;"><span>${grp} Group</span><input type="checkbox" data-group-key="${gkey}" ${enabled?'checked':''} style="width:20px;height:20px;"></label><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px;${enabled?'':'opacity:.55'}">`;
+   html+=`<div style="margin:8px 0;padding:10px;border:1px solid #e5e7eb;border-radius:10px;"><label style="display:flex;align-items:center;justify-content:space-between;font-weight:800;"><span>${grp} Group</span><input type="checkbox" data-group-key="${gkey}" ${enabled?'checked':''} style="width:20px;height:20px;"></label><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px;">`;
    subjects.forEach(subject=>{const skey=`${cls}|${grp}|${subject}`;html+=`<label style="display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px;border-radius:7px;background:#f8fafc;font-size:12px;"><span>${subject}</span><input type="checkbox" data-subject-key="${skey}" ${window.appSubjectFlags?.subjects?.[skey]!==false?'checked':''} style="width:17px;height:17px;"></label>`;});
    html+='</div></div>';
   });html+='</div>';
@@ -2549,8 +2530,8 @@ window.saveAdminAppearanceSettings=async function(){const t=document.getElementB
 getDoc(doc(db,'app_config','appearance')).then(s=>{if(s.exists()){const a=s.data();if(a.defaultTheme){localStorage.setItem('adminDefaultTheme',a.defaultTheme);document.body.classList.toggle('dark-mode',a.defaultTheme==='dark');localStorage.setItem('darkMode',a.defaultTheme==='dark'?'1':'0');}}}).catch(e=>console.warn('Appearance settings unavailable',e));
 function applyServiceVisibility(){
  const f=window.appServiceFlags||SERVICE_DEFAULTS;
- document.querySelectorAll('.notice-container').forEach(el=>{el.style.display=f.noticeBoard?'':'none';});
- const userEntry=document.getElementById('menuUserBtn');if(userEntry)userEntry.style.display='';
+ document.querySelectorAll('.notice-container').forEach(el=>{const hasText=!!(el.textContent||'').trim();el.style.display=(f.noticeBoard&&hasText)?'':'none';if(!hasText){el.style.margin='0';el.style.padding='0';el.style.maxHeight='0';el.style.border='0';}});
+ const userEntry=document.getElementById('menuUserBtn');if(userEntry)userEntry.remove();
  const ids={leaderboard:'menuLeaderboardBtn',mistakeBook:'menuMistakeBtn',bookmarks:'menuBookmarkBtn',studyNotes:'menuNotesBtn',vocabulary:'menuVocabBtn',routineExam:'menuRoutineBtn',userProfile:'menuProfileBtn',dashboardGraphics:'menuDashboardBtn'};
  Object.entries(ids).forEach(([k,id])=>{const el=document.getElementById(id);if(el)el.style.display='';});
  document.querySelectorAll('#sourovBottomNav [data-page]').forEach(el=>{const page=el.dataset.page;const key=page==='vocabHomeScreen'?'vocabulary':page==='profileScreen'?'userProfile':page==='dashboardScreen'?'dashboardGraphics':null;if(key)el.style.display='';});
@@ -2958,26 +2939,36 @@ window.loadRepeatedFn = async function() {
     await loadAll();
     const questionItems = Array.isArray(window._allQ) ? window._allQ : [];
     const vocabItems = Array.isArray(vocabReadList) ? vocabReadList : [];
+    const admissionRows = await getAdmissionCachedRows('admission_questions');
+    const admissionItems = admissionRows.map(d => ({...d, _id:d.id, _collection:'admission_questions'}));
     const groups = new Map();
+    const addGroupItem = (type, key, label, item) => {
+      if (!groups.has(key)) groups.set(key, {type, label, items:[]});
+      groups.get(key).items.push(item);
+    };
     questionItems.forEach(q => {
       const question = String(q.question || '').trim();
       if (!question || (search && !question.toLowerCase().includes(search))) return;
       const key = `question|${String(q.class || 'HSC').toLowerCase()}|${String(q.group || 'Science').toLowerCase()}|${String(q.subject || 'General').toLowerCase()}|${question.toLowerCase()}`;
-      if (!groups.has(key)) groups.set(key, { type: 'question', label: question, items: [] });
-      groups.get(key).items.push({ ...q, _id: q._id, _collection: 'questions' });
+      addGroupItem('question', key, question, {...q, _id:q._id, _collection:'questions'});
     });
     vocabItems.forEach(v => {
       const word = String(v.word || '').trim();
       if (!word || (search && !word.toLowerCase().includes(search) && !String(v.meaning || '').toLowerCase().includes(search))) return;
-      const key = `vocab|${word.toLowerCase()}`;
-      if (!groups.has(key)) groups.set(key, { type: 'vocab', label: word, items: [] });
-      groups.get(key).items.push({ ...v, _id: v.id, _collection: 'vocab_read' });
+      addGroupItem('vocab', `vocab|${word.toLowerCase()}`, word, {...v, _id:v.id, _collection:'vocab_read'});
+    });
+    admissionItems.forEach(q => {
+      const question = String(q.question || '').trim();
+      if (!question || (search && !question.toLowerCase().includes(search))) return;
+      const uni = String(q.university || '').trim().toLowerCase();
+      const unit = String(q.unit || '').trim().toLowerCase();
+      addGroupItem('admission', `admission|${uni}|${unit}|${question.toLowerCase()}`, question, q);
     });
     ld.innerHTML = '';
     let count = 0;
     for (const group of groups.values()) {
       let duplicates = group.items;
-      if (group.type === 'question' && duplicates.length > 1) {
+      if ((group.type === 'question' || group.type === 'admission') && duplicates.length > 1) {
         const matched = new Set();
         for (let i = 0; i < duplicates.length; i++) for (let j = i + 1; j < duplicates.length; j++) {
           let differences = 0;
@@ -2990,14 +2981,16 @@ window.loadRepeatedFn = async function() {
       }
       if (duplicates.length < 2) continue;
       count++;
-      const title = group.type === 'vocab' ? `📖 Read Vocabulary: ${esc(group.label)}` : `📝 ${esc(group.label)}`;
+      const title = group.type === 'vocab' ? `📖 Read Vocabulary: ${esc(group.label)}` : `${group.type === 'admission' ? '🎓 Admission MCQ' : '📝'} ${esc(group.label)}`;
       let html = `<div style="background:#fff0f0;padding:12px;border-radius:12px;margin-bottom:10px;border:1px solid #ef4444;">
         <div style="font-weight:bold;color:#ef4444;margin-bottom:7px;">⚠️ ${duplicates.length} টি রিপিট ${group.type === 'vocab' ? 'শব্দ' : 'প্রশ্ন'}</div>
         <b>${title}</b><div style="margin-top:8px;">`;
-      duplicates.forEach((item, index) => {
+      duplicates.forEach(item => {
         const detail = group.type === 'vocab'
           ? `অর্থ: ${esc(item.meaning || '-')}`
-          : `${esc(item.class || 'HSC')} | ${esc(item.group || 'Science')} | ${esc(item.subject || 'General')} | A: ${esc(item.optionA || '-')}`;
+          : group.type === 'admission'
+            ? `${esc(item.university || '-')} | ${esc(item.unit || '-')} | A: ${esc(item.optionA || '-')}`
+            : `${esc(item.class || 'HSC')} | ${esc(item.group || 'Science')} | ${esc(item.subject || 'General')} | A: ${esc(item.optionA || '-')}`;
         html += `<div style="background:white;padding:8px;border-radius:8px;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <div style="display:flex;align-items:center;gap:7px;min-width:0;">
             <input type="checkbox" class="rep-checkbox" data-collection="${item._collection}" value="${esc(item._id)}" style="width:18px;height:18px;flex-shrink:0;">
@@ -3049,7 +3042,7 @@ window.deleteSelectedRepeated = async function() {
   } catch (e) { showToast('ডিলিট Failed: ' + (e.message || ''), 'error'); }
 };
 window.deleteRepeatedItem = async function(collectionName, id) {
-  if (!['questions', 'vocab_read'].includes(collectionName)) return;
+  if (!['questions', 'vocab_read', 'admission_questions'].includes(collectionName)) return;
   if (!confirm('এই আইটেমটি ডিলিট করবেন?')) return;
   try {
     await deleteDoc(doc(db, collectionName, id));
@@ -3114,7 +3107,6 @@ window.downloadIndividualExamPdfSheet = async function() {
     const rSnap = await getDocs(query(collection(db, 'routine_results'), where('examId', '==', examId)));
     const results = []; rSnap.forEach(d => results.push(d.data()));
     await Promise.all(results.map(async r => {
-      if (!r.studentId && r.code) { try { r.studentId = await ensureStudentId(r.studentName, r.code); } catch (e) { r.studentId = ''; } }
     }));
     results.sort((a, b) => b.marks - a.marks || (a.timeTaken || 0) - (b.timeTaken || 0));
     
@@ -3129,7 +3121,6 @@ window.downloadIndividualExamPdfSheet = async function() {
       rowsHtml += `<tr>
         <td><b>${i+1}</b></td>
         <td>${esc(r.studentName)}</td>
-        <td>${esc(r.studentId || '—')}</td>
         <td>${esc(r.class || '')} - ${esc(r.group || '')}</td>
         <td><b>${r.marks}/${r.total}</b></td>
         <td>${pct}%</td>
@@ -3141,7 +3132,7 @@ window.downloadIndividualExamPdfSheet = async function() {
       '<style>body{font-family:sans-serif;padding:20px;color:#111;}h2,h4{text-align:center;margin:5px 0;}table{width:100%;border-collapse:collapse;margin-top:20px;}th,td{border:1px solid #ccc;padding:8px 12px;text-align:center;font-size:14px;}th{background:#f3e8ff;color:#6b21a8;}.meta{text-align:center;margin-bottom:20px;color:#555;font-size:14px;}</style>' +
       '</head><body><h2>🎓 Simple Exam App - Result Sheet</h2><h4>' + esc(ex.title || ex.subject) + '</h4>' +
       '<div class="meta">Class: ' + esc(ex.class) + ' | Group: ' + esc(Array.isArray(ex.groups) ? ex.groups.join(" + ") : (ex.group || "")) + ' | Subject: ' + esc(ex.subject) + ' | Total Students: ' + results.length + '</div>' +
-      '<table><thead><tr><th>Rank</th><th>Student Name</th><th>Student ID</th><th>Class - Group</th><th>Marks</th><th>Percentage (%)</th><th>Time</th></tr></thead><tbody>' +
+      '<table><thead><tr><th>Rank</th><th>Student Name</th><th>Class - Group</th><th>Marks</th><th>Percentage (%)</th><th>Time</th></tr></thead><tbody>' +
       rowsHtml + '</tbody></table></body></html>';
 
     win.document.open();
@@ -3283,50 +3274,65 @@ window.loadUsersFn = async function() {
       </div>`;
     });
     ld.innerHTML = h;
-  } catch (e) { ld.innerHTML = 'Failed'; }
+  } catch (e) { console.error('Users load failed:',e); ld.innerHTML = 'Failed to load users: '+esc(e.message||'Firestore permission check'); }
 };
 window.deleteAdminUser = async function(code) {
+  if(!(auth.currentUser&&(auth.currentUser.email||'').toLowerCase()===ADMIN_EMAIL&&localStorage.getItem('isAdmin')==='1')){
+    showToast('Admin access required.','error');return;
+  }
   const userCode=String(code||'').trim().toUpperCase();
-  if(!userCode || !confirm('Permanently delete this user and their personal results, activity, messages, suggestions and reports? Shared MCQs and study notes will remain.')) return;
-  try {
-    try {
-      const { getFunctions, httpsCallable } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js');
-      const deleteCallable = httpsCallable(getFunctions(app), 'deleteStudentData');
-      const result = await deleteCallable({ userCode });
-      if (result?.data?.deleted) {
-        if((localStorage.getItem('studentCode')||'').toUpperCase()===userCode){['studentName','studentCode','studentId','studentClass','studentGroup','studentPic','bookmarks','mistakes','myResults','resumeExam'].forEach(k=>localStorage.removeItem(k));}
-        showToast('User and server-side personal data permanently deleted.','success',4500);
-        await loadUsersFn(); window.loadAdminDashboardFn(); return;
-      }
-    } catch (cloudError) {
-      if (cloudError?.code !== 'functions/not-found' && cloudError?.code !== 'functions/unavailable') throw cloudError;
-      console.warn('Cloud deletion function not deployed; using client-side cleanup.', cloudError);
+  if(!userCode||!confirm('Delete this student profile and all matching personal Firestore records? Shared MCQs and study notes will remain.'))return;
+  const buttons=[...document.querySelectorAll('#usersList button')];
+  buttons.forEach(b=>{if((b.getAttribute('onclick')||'').includes('deleteAdminUser'))b.disabled=true;});
+  try{
+    // Students in this app register with a unique Firestore login code; they do not get Firebase Auth accounts.
+    // Try the optional privileged callable first for deployments that have it.
+    let serverDeleted=false;
+    try{
+      const {getFunctions,httpsCallable}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js');
+      const callable=httpsCallable(getFunctions(app),'deleteStudentData');
+      const result=await callable({userCode});
+      serverDeleted=!!result?.data?.deleted;
+    }catch(e){
+      if(!['functions/not-found','functions/unavailable','functions/permission-denied','functions/unauthenticated'].includes(e?.code))console.warn('Server delete callable unavailable:',e);
     }
-    const userSnap=await getDoc(doc(db,'users',userCode));
-    const studentId=userSnap.exists()?String(userSnap.data().studentId||''):'';
-    const ownedCollections=['results','routine_results','user_activity','suggestions','reports'];
-    const refs=[];
-    for(const name of ownedCollections){
-      const snap=await getDocs(query(collection(db,name),where('code','==',userCode)));
-      snap.docs.forEach(d=>refs.push(d.ref));
-      const byUserCode=await getDocs(query(collection(db,name),where('userCode','==',userCode)));
-      byUserCode.docs.forEach(d=>refs.push(d.ref));
-      if(studentId && (name==='results'||name==='routine_results')){
-        const byId=await getDocs(query(collection(db,name),where('studentId','==',studentId)));
-        byId.docs.forEach(d=>refs.push(d.ref));
+
+    if(!serverDeleted){
+      const ownedCollections=['results','routine_results','user_activity','suggestions','reports'];
+      const lookups=await Promise.all(ownedCollections.flatMap(name=>[
+        getDocs(query(collection(db,name),where('code','==',userCode))),
+        getDocs(query(collection(db,name),where('userCode','==',userCode))),
+        getDocs(query(collection(db,name),where('studentCode','==',userCode)))
+      ]));
+      const refs=[];
+      lookups.forEach(snap=>snap.docs.forEach(d=>refs.push(d.ref)));
+      const chatSnap=await getDocs(collection(db,'messages',userCode,'chat'));
+      chatSnap.docs.forEach(d=>refs.push(d.ref));
+      refs.push(doc(db,'messages',userCode),doc(db,'users',userCode));
+      const unique=[...new Map(refs.map(r=>[r.path,r])).values()];
+      for(let i=0;i<unique.length;i+=400){
+        const batch=writeBatch(db);
+        unique.slice(i,i+400).forEach(ref=>batch.delete(ref));
+        await batch.commit();
       }
     }
-    const chatSnap=await getDocs(collection(db,'messages',userCode,'chat'));
-    chatSnap.docs.forEach(d=>refs.push(d.ref));
-    refs.push(doc(db,'messages',userCode),doc(db,'users',userCode));
-    const reservationSnap=await getDocs(query(collection(db,'student_id_reservations'),where('userCode','==',userCode)));
-    reservationSnap.docs.forEach(d=>refs.push(d.ref));
-    const unique=[...new Map(refs.map(r=>[r.path,r])).values()];
-    for(let i=0;i<unique.length;i+=400){const batch=writeBatch(db);unique.slice(i,i+400).forEach(r=>batch.delete(r));await batch.commit();}
-    if((localStorage.getItem('studentCode')||'').toUpperCase()===userCode){['studentName','studentCode','studentId','studentClass','studentGroup','studentPic','bookmarks','mistakes','myResults','resumeExam'].forEach(k=>localStorage.removeItem(k));}
-    showToast(`User and ${Math.max(0,unique.length-2)} related records deleted. Shared content was kept.`,'success',4500);
-    await loadUsersFn(); window.loadAdminDashboardFn();
-  } catch(e) { console.error('Cascade user deletion failed',e); showToast('Delete incomplete: '+(e.message||'Check Firestore permissions/quota.'),'error',6000); }
+
+    const verify=await getDoc(doc(db,'users',userCode));
+    if(verify.exists())throw new Error('Student profile still exists after delete. Firestore Rules may be blocking deletion.');
+    if((localStorage.getItem('studentCode')||'').toUpperCase()===userCode){
+      ['studentName','studentCode','studentClass','studentGroup','studentPic','bookmarks','mistakes','myResults','resumeExam'].forEach(k=>localStorage.removeItem(k));
+    }
+    ['users','results','routine_results','user_activity','suggestions','reports'].forEach(n=>localStorage.removeItem('sourovAppDataAt_'+n));localStorage.removeItem('sourovAdminCountsCache');
+    showToast('Student profile and matching Firestore records deleted.','success',4500);
+    await loadUsersFn();
+    await window.loadAdminDashboardFn?.();
+  }catch(e){
+    console.error('Student delete failed:',e);
+    showToast('Delete failed: '+(e.message||'Firestore Rules/permission issue. Check Firebase Console.'),'error',6500);
+    buttons.forEach(b=>b.disabled=false);
+    localStorage.removeItem('sourovAppDataAt_users');
+    await loadUsersFn().catch(()=>{});
+  }
 };
 
 window.saveNoteFn = async function() {
@@ -3867,7 +3873,6 @@ window.viewRoutineResults = async function(examId) {
     const rSnap = await getDocs(query(collection(db, 'routine_results'), where('examId', '==', examId)));
     const results = []; rSnap.forEach(d => { const r = d.data(); r._id = d.id; results.push(r); });
     await Promise.all(results.map(async r => {
-      if (!r.studentId && r.code) { try { r.studentId = await ensureStudentId(r.studentName, r.code); } catch (e) { r.studentId = ''; } }
     }));
     results.sort((a, b) => b.marks - a.marks || (a.timeTaken || 0) - (b.timeTaken || 0));
     let h = `<div style="background:#f3e8ff;padding:15px;border-radius:12px;margin-bottom:15px;border-left:4px solid #8b5cf6;">
@@ -3887,7 +3892,7 @@ window.viewRoutineResults = async function(examId) {
         const m = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '';
         h += `<div style="background:white;padding:12px;border-radius:10px;margin-bottom:8px;display:flex;align-items:center;gap:10px;border-left:4px solid #8b5cf6;">
           <span class="rank-badge ${bc}">${m || rank}</span>
-          <div style="flex:1;"><b>${esc(r.studentName)}</b><br><small style="color:#666;">Student ID: ${esc(r.studentId || 'Previous result')}</small><br><small style="color:#888;">${esc(r.time || '')}</small></div>
+          <div style="flex:1;"><b>${esc(r.studentName)}</b><br><small style="color:#888;">${esc(r.time || '')}</small></div>
           <div style="text-align:right;"><b style="color:#10b981;font-size:17px;">${r.marks}/${r.total}</b><br><small>${pct}%</small></div>
         </div>`;
       });
@@ -4100,12 +4105,10 @@ async function finishRoutineExam() {
   const totalPossibleMarks = totalQ * perQuestionMark;
   
   try {
-    const studentId = localStorage.getItem('studentId') || await ensureStudentId(studentName, code);
-    localStorage.setItem('studentId', studentId);
     await addDoc(collection(db, 'routine_results'), { 
       examId: routineExamCurrentId, examGroupId: routineExamDoc.examGroupId, 
       examTitle: routineExamDoc.title, class: cls, group: grp, subject: routineExamDoc.subject, 
-      studentName, studentId, code, pic, 
+      studentName, code, pic, 
       marks: netMarks, 
       correctCount: correct,
       wrongCount: wrong,
@@ -4149,7 +4152,6 @@ window.showRoutineResultForUser = async function(examId) {
     const rSnap = await getDocs(query(collection(db, 'routine_results'), where('examId', '==', examId)));
     const all = []; rSnap.forEach(d => all.push(d.data()));
     await Promise.all(all.map(async r => {
-      if (!r.studentId && r.code) { try { r.studentId = await ensureStudentId(r.studentName, r.code); } catch (e) { r.studentId = ''; } }
     }));
     all.sort((a, b) => b.marks - a.marks || (a.timeTaken || 0) - (b.timeTaken || 0));
     
@@ -4189,7 +4191,7 @@ window.showRoutineResultForUser = async function(examId) {
       const m = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '';
       h += `<div style="background:${isMe ? '#ede9fe' : 'white'};padding:10px;border-radius:10px;margin-bottom:6px;display:flex;align-items:center;gap:10px;border-left:4px solid ${isMe ? '#8b5cf6' : '#e5e7eb'};">
         <span class="rank-badge ${bc}">${m || rank}</span>
-        <div style="flex:1;"><b>${esc(r.studentName)} ${isMe ? '(You)' : ''}</b><br><small style="color:#666;">Student ID: ${esc(r.studentId || 'Previous result')}</small></div>
+        <div style="flex:1;"><b>${esc(r.studentName)} ${isMe ? '(You)' : ''}</b></div>
         <div style="text-align:right;"><b style="color:#10b981;">${r.marks}/${r.total}</b><br><small>${p2}%</small></div>
       </div>`;
     });
@@ -4245,7 +4247,7 @@ window.checkRoutineDot = async function(){ const dot=document.getElementById('ro
 
 // Guard student feature entry points (Admin tools remain available regardless of switches).
 function showDisabledServicePage(key){const title=document.getElementById('serviceDisabledTitle');if(title)title.textContent=(SERVICE_LABELS[key]||'This service')+' is currently OFF';const raw=window.showPage; if(raw)raw('serviceDisabledScreen');}
-function guardStudentService(key, action){return function(){if(localStorage.getItem('studentCode') && !window.checkServiceEnabled(key)){showDisabledServicePage(key);return;}return action.apply(this,arguments);};}
+function guardStudentService(key, action){return function(){if(localStorage.getItem('studentCode') && !window.checkServiceEnabled(key)){const pages={bookmarks:'bookmarksScreen',studyNotes:'notesScreen',mistakeBook:'mistakeScreen',vocabulary:'vocabHomeScreen',routineExam:'routineUserScreen',userProfile:'profileScreen',dashboardGraphics:'dashboardScreen',leaderboard:'leaderboardScreen'};if(pages[key])showPage(pages[key]);return;}return action.apply(this,arguments);};}
 for (const [fn,key] of [['showBookmarksPage','bookmarks'],['showNotesPage','studyNotes'],['showMistakePage','mistakeBook'],['showVocabularyHome','vocabulary'],['showRoutineListForUser','routineExam'],['showProfilePage','userProfile'],['showDashboardPage','dashboardGraphics'],['showLeaderboardPage','leaderboard']]) {
  if(typeof window[fn]==='function' && !window[fn].__serviceGuarded){const original=window[fn];const wrapped=guardStudentService(key,original);wrapped.__serviceGuarded=true;window[fn]=wrapped;}
 }
@@ -4256,17 +4258,416 @@ window.showPage=function(pageId){
  const student=!!localStorage.getItem('studentCode');
  const checks={leaderboardScreen:'leaderboard',mistakeScreen:'mistakeBook',vocabHomeScreen:'vocabulary',vocabReadScreen:'vocabulary',routineUserScreen:'routineExam',routineResultUserScreen:'routineExam',profileScreen:'userProfile',dashboardScreen:'dashboardGraphics',userScreen:'normalExam'};
  const key=checks[pageId];
- if(student && key && !window.checkServiceEnabled(key)){const title=document.getElementById('serviceDisabledTitle');if(title)title.textContent=(SERVICE_LABELS[key]||'This service')+' is currently OFF';return _serviceGuardShowPage.call(this,'serviceDisabledScreen');}
+ if(student && key && !window.checkServiceEnabled(key)){const out=_serviceGuardShowPage.apply(this,arguments);applyServiceVisibility();return out;}
  const out=_serviceGuardShowPage.apply(this,arguments);applyServiceVisibility();
- if(student && localStorage.getItem('adminActingAsStudent')==='1'){
-   let b=document.getElementById('returnAdminBtn');if(!b){b=document.createElement('button');b.id='returnAdminBtn';b.textContent='⬅️ Return to Admin Dashboard';b.style.cssText='width:100%;padding:12px;margin:10px 0;background:#1d4ed8;color:white;border:0;border-radius:12px;font-weight:bold';b.onclick=window.returnToAdminDashboard;document.getElementById('homeScreen')?.prepend(b);}
- }
+ if(student){document.getElementById('returnAdminBtn')?.remove();}
  return out;
 };
 
+
+// Retire  generation while preserving the existing student login code.
+window.ensureStudentId = async function(){ return ''; };
+window.copyStudentId = function(){ showToast(' feature has been removed.','info'); };
+
+
+window.BANGLADESH_PUBLIC_UNIVERSITIES = ["University of Dhaka", "University of Rajshahi", "Bangladesh Agricultural University", "Bangladesh University of Engineering and Technology (BUET)", "University of Chittagong", "Jahangirnagar University", "Islamic University, Bangladesh", "Shahjalal University of Science and Technology", "Khulna University", "National University", "Bangladesh Open University", "Bangladesh Medical University", "Bangabandhu Sheikh Mujibur Rahman Agricultural University", "Hajee Mohammad Danesh Science and Technology University", "Mawlana Bhashani Science and Technology University", "Patuakhali Science and Technology University", "Sher-e-Bangla Agricultural University", "Chittagong University of Engineering and Technology", "Rajshahi University of Engineering and Technology", "Khulna University of Engineering and Technology", "Dhaka University of Engineering and Technology", "Noakhali Science and Technology University", "Jagannath University", "Comilla University", "Jatiya Kabi Kazi Nazrul Islam University", "Chittagong Veterinary and Animal Sciences University", "Jashore University of Science and Technology", "Sylhet Agricultural University", "Bangladesh University of Professionals", "Begum Rokeya University, Rangpur", "Pabna University of Science and Technology", "Gopalganj Science and Technology University", "University of Barishal", "Bangladesh University of Textiles", "Rangamati Science and Technology University", "Bangladesh Maritime University", "Islamic Arabic University", "Chittagong Medical University", "Rajshahi Medical University", "Rabindra University, Bangladesh", "Khulna Agricultural University", "Bangladesh Digital University", "Sheikh Hasina University", "Bangamata Sheikh Fojilatunnesa Mujib Science and Technology University", "Sylhet Medical University", "Aviation and Aerospace University, Bangladesh", "Chandpur Science and Technology University", "Bangabandhu Sheikh Mujibur Rahman University, Kishoreganj", "Habiganj Agricultural University", "Sheikh Hasina Medical University, Khulna", "Sunamganj Science and Technology University", "Pirojpur Science and Technology University", "Kurigram Agricultural University", "Mujibnagar University", "Bangladesh University of Health Sciences"];
+window.openExamChoices=function(){if(!localStorage.getItem("studentCode")){showPage("studentLoginScreen");return;}showPage("examChoiceScreen");};
+
+// Admission preparation: one shared Firestore question bank per university/unit.
+window.admissionState = { university:'', unit:'', questions:[], index:0, selected:null, step:0 };
+
+// Build Admission navigation buttons with DOM listeners. Never inject data into inline onclick attributes.
+function admissionNavButton(label, className, handler){
+  const button=document.createElement('button');
+  button.className=className;
+  button.textContent=label;
+  button.type='button';
+  button.addEventListener('click',handler);
+  return button;
+}
+function admissionHeading(host,text){
+  const h=document.createElement('h3');
+  h.textContent=text;
+  host.appendChild(h);
+}
+function admissionBackToUniversities(host){
+  host.appendChild(admissionNavButton('⬅️ Universities','admission-back',()=>window.openAdmission()));
+}
+function admissionBackToUnits(host){
+  host.appendChild(admissionNavButton('⬅️ Units','admission-back',()=>window.selectAdmissionUniversity(admissionState.university)));
+}
+function admissionRenderUniversities(host,names,note){
+  host.replaceChildren();
+  if(note){
+    const p=document.createElement('p');p.className='admission-note';p.textContent=note;host.appendChild(p);
+  }
+  if(!names.length){
+    const p=document.createElement('p');p.textContent='বিশ্ববিদ্যালয়ের তালিকা পাওয়া যায়নি।';host.appendChild(p);return;
+  }
+  const list=document.createElement('div');list.className='admission-university-list';
+  names.forEach(name=>{
+    const button=admissionNavButton('','admission-choice',()=>window.selectAdmissionUniversity(name));
+    const label=document.createElement('span');label.textContent=name;
+    const arrow=document.createElement('span');arrow.textContent='›';
+    button.append(label,arrow);list.appendChild(button);
+  });
+  host.appendChild(list);
+}
+// Admission data cache: navigation reuses previously loaded data until invalidated or expired.
+const ADMISSION_CACHE_TTL = 10 * 60 * 1000;
+window.invalidateAdmissionCache = function(){['admission_universities','admission_units','admission_questions'].forEach(k=>localStorage.removeItem('admissionCache_'+k));};
+window.getAdmissionCachedRows = async function(name, force=false){
+  const key='admissionCache_'+name;
+  if(!force){try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.savedAt<ADMISSION_CACHE_TTL&&Array.isArray(c.rows))return c.rows;}catch(_){}}
+  const snap=await getDocs(collection(db,name));
+  const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
+  try{localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),rows}));}catch(_){}
+  return rows;
+};
+
+window.openAdmission = async function(){
+  if(!localStorage.getItem('studentCode')){ showPage('studentLoginScreen'); return; }
+  admissionState.step=0; admissionState.university=''; admissionState.unit='';
+  showPage('admissionScreen');
+  const host=document.getElementById('admissionContent');
+  if(!host)return;
+  host.textContent='Loading universities...';
+  try{
+    const [us,qs]=await Promise.all([getAdmissionCachedRows('admission_universities'),getAdmissionCachedRows('admission_questions')]);
+    const enabled=new Map(); us.forEach(d=>enabled.set(String(d.id||d.name).trim().toLowerCase(),d));
+    const imported=[...new Set(qs.map(d=>String(d.university||'').trim()).filter(Boolean))];
+    const names=[...new Set([...(window.BANGLADESH_PUBLIC_UNIVERSITIES||[]),...us.map(d=>String(d.name||'').trim()).filter(Boolean),...imported])].filter(n=>{
+      const row=enabled.get(String(n).trim().toLowerCase()); return !row || (row.enabled!==false && row.deleted!==true);
+    });
+    const mcqCounts=new Map();qs.forEach(q=>{const k=String(q.university||'').trim().toLowerCase();if(k)mcqCounts.set(k,(mcqCounts.get(k)||0)+1);});
+    names.sort((a,b)=>(mcqCounts.get(b.toLowerCase())||0)-(mcqCounts.get(a.toLowerCase())||0)||a.localeCompare(b));
+    admissionRenderUniversities(host,names,'');
+  }catch(e){
+    const names=(window.BANGLADESH_PUBLIC_UNIVERSITIES||[]).slice().sort((a,b)=>a.localeCompare(b));
+    admissionRenderUniversities(host,names,'ডেটাবেস সংযোগ পাওয়া যায়নি; তালিকা দেখানো হচ্ছে। Unit/MCQ লোড করতে সংযোগ প্রয়োজন।');
+  }
+};
+window.selectAdmissionUniversity=async function(name){
+  admissionState.step=1;
+  admissionState.university=String(name||'').trim(); admissionState.unit=''; admissionState.questions=[];
+  const host=document.getElementById('admissionContent');
+  if(!host)return;
+  host.textContent='Loading units...';
+  try{
+    const [questions,unitRows]=await Promise.all([getAdmissionCachedRows('admission_questions'),getAdmissionCachedRows('admission_units')]);
+    const norm=v=>String(v||'').trim().replace(/\s+/g,' ').toLocaleLowerCase();
+    const matched=questions.filter(d=>norm(d.university)===norm(admissionState.university));
+    const questionUnits=matched.map(d=>String(d.unit||'').trim()).filter(Boolean);
+    const registeredUnits=unitRows.filter(x=>norm(x.university)===norm(admissionState.university)).map(x=>String(x.unit||'').trim()).filter(Boolean);
+    const units=[...new Set([...registeredUnits,...questionUnits])].sort((a,b)=>a.localeCompare(b));
+    host.replaceChildren();
+    admissionBackToUniversities(host);
+    admissionHeading(host,'🎓 '+admissionState.university);
+    if(units.length){
+      units.forEach(unit=>{
+        host.appendChild(admissionNavButton('','admission-choice',()=>window.selectAdmissionUnit(unit)));
+        const button=host.lastElementChild;
+        const label=document.createElement('span');label.textContent=unit;
+        const arrow=document.createElement('span');arrow.textContent='›';
+        button.append(label,arrow);
+      });
+    }else{
+      const p=document.createElement('p');p.className='admission-note';
+      p.textContent='এই বিশ্ববিদ্যালয়ের কোনো Unit এখনো যোগ করা হয়নি। Admin Site → Bulk Import থেকে University, Unit ও MCQ যোগ করুন।';
+      host.appendChild(p);
+    }
+  }catch(e){
+    host.replaceChildren();admissionBackToUniversities(host);admissionHeading(host,'🎓 '+admissionState.university);
+    const p=document.createElement('p');p.textContent='Unit লোড করা যায়নি। Firebase permission/connection পরীক্ষা করুন।';
+    host.appendChild(p);
+    console.error('Admission unit loading failed:',e);
+  }
+};
+window.selectAdmissionUnit=async function(unit){
+  admissionState.step=2;
+  admissionState.unit=String(unit||'').trim(); admissionState.questions=[];
+  const host=document.getElementById('admissionContent');
+  if(!host)return;
+  host.textContent='Loading MCQs...';
+  try{
+    const rows=await getAdmissionCachedRows('admission_questions');
+    const norm=v=>String(v||'').trim().replace(/\s+/g,' ').toLocaleLowerCase();
+    admissionState.questions=rows.filter(d=>norm(d.university)===norm(admissionState.university)&&norm(d.unit)===norm(admissionState.unit)).map(d=>({...d,_id:d.id}));
+  }catch(e){
+    host.replaceChildren();admissionBackToUnits(host);
+    const p=document.createElement('p');p.textContent='MCQ লোড করা যায়নি। Firebase permission/connection পরীক্ষা করুন।';host.appendChild(p);
+    console.error('Admission MCQ loading failed:',e);return;
+  }
+  host.replaceChildren();admissionBackToUnits(host);
+  admissionHeading(host,'🎓 '+admissionState.university+' — '+admissionState.unit);
+  host.appendChild(admissionNavButton('📖 Practice MCQ ('+admissionState.questions.length+')','admission-choice',()=>window.showAdmissionPractice()));
+  host.appendChild(admissionNavButton('📝 Exam MCQ ('+admissionState.questions.length+')','admission-choice',()=>window.setupAdmissionExam()));
+};
+window.showAdmissionPractice=function(){
+  admissionState.step=3;
+  const host=document.getElementById('admissionContent'), qs=admissionState.questions;
+  host.replaceChildren();
+  host.appendChild(admissionNavButton('⬅️ Back to Units','admission-back',()=>window.selectAdmissionUnit(admissionState.unit)));
+  const heading=document.createElement('h3');heading.textContent='Practice: '+admissionState.unit;host.appendChild(heading);
+  const list=document.createElement('div');
+  list.innerHTML=qs.length?qs.map((q,i)=>`<article class="admission-q" id="admission-practice-${i}"><b>${i+1}. ${esc(q.question||'')}</b><div class="admission-options">${['A','B','C','D'].map(k=>`<button onclick="admissionPracticeAnswer(${i},'${k}')" class="admission-option">${k}. ${esc(q['option'+k]||'')}</button>`).join('')}</div><div class="admission-feedback" id="admission-feedback-${i}" hidden></div></article>`).join(''):'<p>No questions available.</p>';
+  host.appendChild(list);
+};
+window.admissionPracticeAnswer=function(index,letter){
+  const q=admissionState.questions[index];if(!q)return;
+  const correct=String(q.Correct||q.correct||q.answer||'').toUpperCase();
+  const host=document.getElementById('admission-practice-'+index);if(!host||host.dataset.answered==='1')return;
+  host.dataset.answered='1';playSound('select');playSound(letter===correct?'correct':'wrong');
+  host.querySelectorAll('.admission-option').forEach(b=>{b.disabled=true;if(b.textContent.trim().startsWith(correct+'.'))b.style.borderColor='#16a34a';});
+  const fb=document.getElementById('admission-feedback-'+index);fb.hidden=false;
+  fb.innerHTML=`<p><b>${letter===correct?'✓ Correct':'✗ Incorrect'} — Answer: ${esc(correct)}</b></p><p>${esc(q.explanation||'No explanation provided.')}</p>`;
+};
+window.setupAdmissionExam=function(){
+  admissionState.step=3;
+  const qs=admissionState.questions;
+  if(!qs.length){showToast('No admission MCQs available.','warn');return;}
+  const n=Number(prompt(`Available ${qs.length} questions. How many do you want in the exam?`,Math.min(30,qs.length)));
+  if(!Number.isFinite(n)||n<1)return;
+  const shuffled=[...qs].sort(()=>Math.random()-.5).slice(0,Math.min(Math.floor(n),qs.length));
+  currentSubject=`Admission: ${admissionState.university} ${admissionState.unit}`;
+  pendingExamQuestions=shuffled; pendingExamMode='admission_exam';
+  document.getElementById('instDetails').innerHTML=`<p><b>Questions:</b> ${shuffled.length}</p><p><b>Time:</b> ${formatTime(examTime * shuffled.length)}</p><p><b>University:</b> ${esc(admissionState.university)}</p><p><b>Unit:</b> ${esc(admissionState.unit)}</p>`;
+  setupNormalExamInstructions();
+  showPage('instructionsScreen');
+};
+window.showAdmissionAdmin=function(){
+  if(!window.isAdmissionAdmin()){showToast('Admin access required.','error');return;}
+  window.showAdminPage('bulkBox');
+};
+window.isAdmissionAdmin=function(){
+  return !!(auth.currentUser&&(auth.currentUser.email||'').toLowerCase()===ADMIN_EMAIL&&localStorage.getItem('isAdmin')==='1');
+};
+window.addAdmissionUnit=async function(){
+  if(!window.isAdmissionAdmin()){showToast('Admin access required.','error');return;}
+  const university=String(document.getElementById('admissionUnitUniversity')?.value||'').trim();
+  const unit=String(document.getElementById('admissionUnitName')?.value||'').trim();
+  const msg=document.getElementById('admissionUnitMsg');
+  if(!university||!unit){if(msg)msg.textContent='University ও Unit—দুটির নাম লিখুন।';return;}
+  try{
+    const key='unit_'+encodeURIComponent(university.trim().toLocaleLowerCase()+'__'+unit.trim().toLocaleLowerCase());
+    await setDoc(doc(db,'admission_units',key),{university,unit,createdAt:Date.now()},{merge:true});
+    await setDoc(doc(db,'admission_universities',university.toLowerCase()),{name:university,enabled:true,updatedAt:Date.now()},{merge:true});
+    if(msg)msg.textContent='University ও Unit সফলভাবে যোগ হয়েছে।';
+    document.getElementById('admissionUnitName').value='';
+    window.invalidateAdmissionCache();loadAdmissionUniversitySettings();showToast('Admission Unit saved.','success');
+  }catch(e){if(msg)msg.textContent='Save failed: '+(e.message||'Firebase permission check');}
+};
+
+window.admissionStableId=function(value){
+  const text=String(value);
+  let h1=2166136261,h2=2246822519;
+  for(let i=0;i<text.length;i++){
+    const c=text.charCodeAt(i);
+    h1=Math.imul(h1^c,16777619);
+    h2=Math.imul(h2^c,3266489917);
+  }
+  return 'adm_'+(h1>>>0).toString(16).padStart(8,'0')+(h2>>>0).toString(16).padStart(8,'0');
+};
+window.importAdmissionBulk=async function(){
+  if(!window.isAdmissionAdmin()){showToast('Admin access required.','error');return;}
+  const msg=document.getElementById('admissionImportMsg');
+  const input=document.getElementById('admissionBulkJson');
+  if(!msg||!input)return;
+  let arr;
+  try{arr=JSON.parse(input.value);}catch(e){msg.textContent='Invalid JSON: '+(e.message||'');return;}
+  if(!Array.isArray(arr)||!arr.length){msg.textContent='Provide a non-empty JSON array.';return;}
+  const btn=document.querySelector('[onclick="importAdmissionBulk()"]');
+  if(btn){btn.disabled=true;btn.dataset.oldText=btn.textContent;btn.textContent='Importing…';}
+  msg.textContent='Checking existing questions…';
+  const norm=v=>String(v??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase();
+  const existingKeys=new Set();
+  try{
+    const snap=await getDocs(collection(db,'admission_questions'));
+    snap.forEach(d=>{const x=d.data();existingKeys.add([norm(x.university),norm(x.unit),norm(x.question)].join('::'));});
+  }catch(e){
+    msg.textContent='Could not check existing MCQs. Nothing was imported. '+(e.message||'Check Firestore permission.');
+    if(btn){btn.disabled=false;btn.textContent=btn.dataset.oldText||'Import';}
+    return;
+  }
+
+  const questionOps=[];
+  const unitOps=new Map();
+  const universityOps=new Map();
+  let invalid=0,duplicate=0;
+  for(const raw of arr){
+    const q=raw&&typeof raw==='object'?raw:{};
+    const university=String(q.university||'').trim();
+    const unit=String(q.unit||'').trim();
+    const question=String(q.question||'').trim();
+    const correct=String(q.Correct||q.correct||q.answer||'').trim().toUpperCase();
+    const options=['A','B','C','D'].map(k=>String(q['option'+k]??'').trim());
+    if(!university||!unit||!question||!['A','B','C','D'].includes(correct)||options.some(v=>!v)){invalid++;continue;}
+    const key=[norm(university),norm(unit),norm(question)].join('::');
+    if(existingKeys.has(key)){duplicate++;continue;}
+    existingKeys.add(key); // Also prevents duplicates within the same uploaded JSON.
+    const questionId=window.admissionStableId(key);
+    questionOps.push({
+      ref:doc(db,'admission_questions',questionId),
+      data:{university,unit,question,optionA:options[0],optionB:options[1],optionC:options[2],optionD:options[3],Correct:correct,explanation:String(q.explanation||''),createdAt:Date.now()},
+      isQuestion:true
+    });
+    const unitKey='unit_'+encodeURIComponent(norm(university)+'__'+norm(unit));
+    unitOps.set(unitKey,{ref:doc(db,'admission_units',unitKey),data:{university,unit,createdAt:Date.now()},isQuestion:false});
+    const universityKey=university.toLocaleLowerCase().replaceAll('/','%2F');
+    universityOps.set(universityKey,{ref:doc(db,'admission_universities',universityKey),data:{name:university,enabled:true,deleted:false,updatedAt:Date.now()},isQuestion:false});
+  }
+
+  const ops=[...questionOps,...unitOps.values(),...universityOps.values()];
+  let imported=0,failedQuestions=0,failedBatches=0;
+  const CHUNK_SIZE=400; // Firestore limit is 500 writes per batch; leave headroom.
+  for(let i=0;i<ops.length;i+=CHUNK_SIZE){
+    const chunk=ops.slice(i,i+CHUNK_SIZE);
+    try{
+      const batch=writeBatch(db);
+      chunk.forEach(op=>batch.set(op.ref,op.data,{merge:true}));
+      await batch.commit();
+      imported+=chunk.filter(op=>op.isQuestion).length;
+    }catch(e){
+      const count=chunk.filter(op=>op.isQuestion).length;
+      failedQuestions+=count;failedBatches++;
+      console.error('Admission import batch failed:',e);
+    }
+    msg.textContent=`Importing… ${Math.min(i+CHUNK_SIZE,ops.length)}/${ops.length} database writes`;
+  }
+  window.invalidateAdmissionCache?.();
+  localStorage.removeItem('sourovAppDataAt_admission_questions');
+  if(failedBatches===0){
+    msg.textContent=`Completed: ${imported} MCQ added, ${duplicate} duplicate skipped, ${invalid} invalid skipped.`;
+    if(imported>0)input.value='';
+  }else{
+    msg.textContent=`Partially completed: ${imported} MCQ added, ${failedQuestions} MCQ failed in ${failedBatches} batch(es), ${duplicate} duplicate skipped, ${invalid} invalid skipped. Retry only the failed MCQs; already saved ones will be skipped.`;
+  }
+  if(btn){btn.disabled=false;btn.textContent=btn.dataset.oldText||'Import';}
+};
+
+window.loadAdmissionUniversitySettings=async function(){
+  const host=document.getElementById('admissionUniversitySettings');if(!host)return;
+  try{
+    const [us,qs]=await Promise.all([getAdmissionCachedRows('admission_universities'),getAdmissionCachedRows('admission_questions')]);
+    const counts=new Map();qs.forEach(q=>{const k=String(q.university||'').trim().toLowerCase();if(k)counts.set(k,(counts.get(k)||0)+1);});
+    const byName=new Map();
+    us.forEach(u=>{const n=String(u.name||'').trim();if(n)byName.set(n.toLowerCase(),{...u,name:n});});
+    qs.forEach(q=>{const n=String(q.university||'').trim();if(n&&!byName.has(n.toLowerCase()))byName.set(n.toLowerCase(),{name:n,enabled:true});});
+    (window.BANGLADESH_PUBLIC_UNIVERSITIES||[]).forEach(n=>{if(!byName.has(n.toLowerCase()))byName.set(n.toLowerCase(),{name:n,enabled:true});});
+    const rows=[...byName.values()].sort((a,b)=>(counts.get(b.name.toLowerCase())||0)-(counts.get(a.name.toLowerCase())||0)||a.name.localeCompare(b.name));
+    host.innerHTML=rows.map(row=>{const name=row.name,deleted=row.deleted===true,enabled=row.enabled!==false,count=counts.get(name.toLowerCase())||0;const safe=JSON.stringify(name).replace(/</g,'\\u003c');return `<div class="admission-setting" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;margin:7px 0;border:1px solid #94a3b8;border-radius:10px;background:transparent;color:inherit"><span style="flex:1;min-width:140px;font-weight:700">${esc(name)} <small>(${count} MCQ)</small></span>${deleted?`<small>Deleted</small><button onclick='restoreAdmissionUniversity(${safe})' style="padding:7px;background:#0d9488;color:white;border:0;border-radius:7px">Restore</button>`:`<label><input type="checkbox" ${enabled?'checked':''} onchange='setAdmissionUniversityEnabled(${safe},this.checked)'> ON</label><button onclick='renameAdmissionUniversity(${safe})' style="padding:7px;background:#2563eb;color:white;border:0;border-radius:7px">Edit Name</button><button onclick='deleteAdmissionUniversity(${safe})' style="padding:7px;background:#dc2626;color:white;border:0;border-radius:7px">Delete</button>`}</div>`;}).join('')||'<p>No universities found.</p>';
+  }catch(e){host.textContent='Unable to load university settings: '+(e.message||'');}
+};
+window.addAdmissionUniversityFromSettings=async function(){
+ if(!window.isAdmissionAdmin())return;const el=document.getElementById('admissionNewUniversity');const name=String(el?.value||'').trim();if(!name){showToast('University name লিখুন।','warn');return;}
+ try{await setDoc(doc(db,'admission_universities',name.toLowerCase()),{name,enabled:true,deleted:false,updatedAt:Date.now()},{merge:true});window.invalidateAdmissionCache();if(el)el.value='';await loadAdmissionUniversitySettings();showToast('University added. Unit/MCQ Bulk Import থেকে যোগ করুন।','success');}catch(e){showToast('University add failed: '+(e.message||''),'error');}
+};
+window.renameAdmissionUniversity=async function(oldName){
+ if(!window.isAdmissionAdmin())return;const next=String(prompt('নতুন University name লিখুন:',oldName)||'').trim();if(!next||next===oldName)return;
+ if(!confirm(`"${oldName}" এর সব Unit ও MCQ-তে নাম "${next}" করা হবে। Continue?`))return;
+ try{const [units,questions]=await Promise.all([getDocs(collection(db,'admission_units')),getDocs(collection(db,'admission_questions'))]);const norm=v=>String(v||'').trim().replace(/\s+/g,' ').toLowerCase();const targets=[...units.docs.filter(d=>norm(d.data().university)===norm(oldName)),...questions.docs.filter(d=>norm(d.data().university)===norm(oldName))];for(let i=0;i<targets.length;i+=450){const batch=writeBatch(db);targets.slice(i,i+450).forEach(d=>batch.update(d.ref,{university:next}));await batch.commit();}await setDoc(doc(db,'admission_universities',next.toLowerCase()),{name:next,enabled:true,deleted:false,updatedAt:Date.now()},{merge:true});await deleteDoc(doc(db,'admission_universities',oldName.toLowerCase())).catch(()=>{});window.invalidateAdmissionCache();await loadAdmissionUniversitySettings();showToast('University name updated.','success');}catch(e){showToast('Rename failed: '+(e.message||''),'error');}
+};
+window.setAdmissionUniversityEnabled=async function(name,enabled){
+  if(!window.isAdmissionAdmin())return;
+  try{
+    await setDoc(doc(db,'admission_universities',name.toLowerCase()),{name,enabled,deleted:false,updatedAt:Date.now()},{merge:true});
+    window.invalidateAdmissionCache();await loadAdmissionUniversitySettings();
+    showToast(enabled?'University enabled.':'University disabled.','success');
+  }catch(e){showToast('Could not save university setting: '+(e.message||''),'error');}
+};
+window.deleteAdmissionUniversity=async function(name){
+  if(!window.isAdmissionAdmin())return;
+  if(!confirm(`"${name}" এবং এর সব Unit ও Admission MCQ স্থায়ীভাবে মুছে ফেলবেন?`))return;
+  try{
+    const norm=v=>String(v||'').trim().replace(/\s+/g,' ').toLocaleLowerCase();
+    const [units,questions]=await Promise.all([
+      getDocs(collection(db,'admission_units')),
+      getDocs(collection(db,'admission_questions'))
+    ]);
+    const targets=[
+      ...units.docs.filter(d=>norm(d.data().university)===norm(name)),
+      ...questions.docs.filter(d=>norm(d.data().university)===norm(name))
+    ];
+    // Firestore batches support at most 500 writes.
+    for(let i=0;i<targets.length;i+=450){
+      const batch=writeBatch(db);
+      targets.slice(i,i+450).forEach(d=>batch.delete(d.ref));
+      await batch.commit();
+    }
+    // Keep a small tombstone so the built-in catalogue does not show this deleted entry again.
+    await setDoc(doc(db,'admission_universities',name.toLowerCase()),{
+      name,enabled:false,deleted:true,deletedAt:Date.now(),updatedAt:Date.now()
+    },{merge:true});
+    window.invalidateAdmissionCache();await loadAdmissionUniversitySettings();
+    showToast(`Deleted ${targets.length} Unit/MCQ records for ${name}.`,'success');
+  }catch(e){showToast('Delete failed: '+(e.message||'Firebase permission check'),'error');}
+};
+window.restoreAdmissionUniversity=async function(name){
+  if(!window.isAdmissionAdmin())return;
+  try{
+    await setDoc(doc(db,'admission_universities',name.toLowerCase()),{
+      name,enabled:true,deleted:false,restoredAt:Date.now(),updatedAt:Date.now()
+    },{merge:true});
+    await loadAdmissionUniversitySettings();
+    showToast('University restored. Add Units/MCQs again if they were deleted.','success');
+  }catch(e){showToast('Restore failed: '+(e.message||''),'error');}
+};
+
+
+const _oldShowAdminPageForAdmission=window.showAdminPage;
+if(typeof _oldShowAdminPageForAdmission==='function'){
+ window.showAdminPage=function(pageId){const r=_oldShowAdminPageForAdmission.apply(this,arguments);if(pageId==='settingsBox')setTimeout(()=>window.loadAdmissionUniversitySettings?.(),50);return r;};
+}
+
+// Put Admission setup and MCQ import INSIDE the existing Admin > Bulk Import page.
+window.renderAdmissionBulkInsideMainBulk = function(){
+  const host=document.getElementById('adminSubContent');
+  if(!host || document.getElementById('admissionAdminBulkPanel')) return;
+  const panel=document.createElement('section');
+  panel.id='admissionAdminBulkPanel';
+  panel.className='admission-admin-panel';
+  panel.innerHTML=`
+    <h3 style="margin:0 0 8px;color:#0f766e">🎓 Admission University & Unit Bulk Add</h3>
+    <p style="margin:0 0 12px">আগে University ও Unit যোগ করুন। এরপর একই Bulk Import পেজে MCQ যোগ করুন।</p>
+    <h4>➕ Add University & Unit</h4>
+    <input id="admissionUnitUniversity" list="admissionUniversitySuggestions" placeholder="University name" style="width:100%;padding:11px;margin:5px 0;border:1px solid #aaa;border-radius:8px">
+    <datalist id="admissionUniversitySuggestions">${(window.BANGLADESH_PUBLIC_UNIVERSITIES||[]).map(n=>`<option value="${String(n).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}">`).join('')}</datalist>
+    <input id="admissionUnitName" placeholder="Unit name (e.g. A Unit / B Unit)" style="width:100%;padding:11px;margin:5px 0;border:1px solid #aaa;border-radius:8px">
+    <button onclick="addAdmissionUnit()" style="width:100%;padding:12px;background:#0d9488;color:white;border:0;border-radius:8px;font-weight:bold">Save University & Unit</button>
+    <p id="admissionUnitMsg"></p>
+    <hr style="margin:15px 0">
+    <h4>📥 Admission MCQ Bulk Import</h4>
+    <p>প্রতিটি প্রশ্নে university, unit, question, optionA-D ও Correct (A/B/C/D) দিতে হবে।</p>
+    <pre style="white-space:pre-wrap;background:#e2e8f0;padding:10px;border-radius:8px;font-size:11px">[
+  {
+    "university": "University of Dhaka",
+    "unit": "A Unit",
+    "question": "Question text",
+    "optionA": "Option A",
+    "optionB": "Option B",
+    "optionC": "Option C",
+    "optionD": "Option D",
+    "Correct": "A",
+    "explanation": "Explanation"
+  }
+]</pre>
+    <textarea id="admissionBulkJson" placeholder="Paste Admission MCQ JSON array here..." style="width:100%;min-height:180px;padding:10px;border:1px solid #aaa;border-radius:8px"></textarea>
+    <button onclick="importAdmissionBulk()" style="width:100%;padding:12px;background:#2563eb;color:white;border:0;border-radius:8px;font-weight:bold;margin-top:8px">Import Admission MCQs</button>
+    <p id="admissionImportMsg"></p>
+`;
+  host.appendChild(panel);
+  if(typeof loadAdmissionUniversitySettings==='function') loadAdmissionUniversitySettings();
+};
+const _showAdminWithAdmissionBulk = window.showAdminPage;
+window.showAdminPage = function(pageId){
+  const result=_showAdminWithAdmissionBulk.apply(this,arguments);
+  if(pageId==='bulkBox') setTimeout(()=>window.renderAdmissionBulkInsideMainBulk(),0);
+  return result;
+};
+
 window.__SIMPLE_EXAM_APP_READY__ = true;
-// Compact Update App control stays in the former language/globe-button position.
-const _installBtn=document.getElementById('pwaInstallBtn');if(_installBtn)_installBtn.style.display='none';
+document.getElementById('pwaInstallBtn')?.remove();
+
 currentLang='en'; localStorage.setItem('adminDefaultLanguage','en'); document.documentElement.lang='en'; if(typeof updateAppLanguageUI==='function') updateAppLanguageUI();
 fetchNotice().catch(e => { console.error('Notice load failed:', e); });
 // Defer the large MCQ/vocabulary collection reads until the relevant feature is opened.
